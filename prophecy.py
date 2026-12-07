@@ -30,7 +30,13 @@ def prophecy_panel():
         st.session_state.prophecy_topic=None
         st.rerun()
     st.title(subjects[topic])
-    if topic in ("Future","Woman"):
+    if topic == "Future":
+        from geopolitical_prophecy import geopolitical_panel
+        geopolitical_panel()
+        st.subheader("Future of Earth")
+        st.write("Daniel 2:44; Psalm 37:29; Revelation 21:3–4 — Kingdom rule and restoration.")
+        return
+    if topic == "Woman":
         passages = {"Future":[("Daniel 2:44","God's Kingdom replaces human kingdoms"),("Psalm 37:29","The righteous live on earth"),("Revelation 21:3–4","Death and suffering removed")],"Woman":[("Genesis 3:15","Promise concerning the woman and offspring"),("Galatians 3:16, 29","Christ and those belonging to him"),("Revelation 12:1–17","Symbolic woman and opposition"),("Revelation 20:1–10","Final defeat of Satan")]}[topic]
         from globe import globe
         globe(points=[],lat=32,lon=34,zoom=1)
@@ -55,6 +61,16 @@ def prophecy_panel():
     rows=data[data.topic==topic]
     st.subheader(TOPICS[topic])
     left,center,right=st.columns([1,2,1.2])
+    if topic == 'Babylon':
+        with center:
+            from historical_globes import base, territory
+            historical=go.Figure()
+            territory(historical,'Neo-Babylonian empire — schematic','#c9a568',[(35,31),(35,35),(39,37),(44,36),(48,31),(47,29),(43,30),(39,32),(35,31)])
+            historical.add_trace(go.Scattergeo(lat=[32.54,31.78,36.36],lon=[44.42,35.23,43.15],text=['Babylon','Jerusalem','Nineveh'],mode='markers+text',textposition='top center',name='Historical locations'))
+            base(historical,40,32)
+            st.plotly_chart(historical,use_container_width=True,key='babylon_historical_globe')
+            st.caption('Schematic territorial approximation, not a surveyed historical boundary.')
+            st.markdown('**Daniel 2:44–45 — God’s Kingdom replaces human kingdoms.**')
     with left:
         st.markdown('**Vertical timeline**')
         for r in rows.itertuples():
@@ -69,7 +85,7 @@ def prophecy_panel():
                 st.write(r.application)
         st.download_button('Download this research CSV',rows.to_csv(index=False),'prophecy.csv','text/csv',key='prophecy_download')
     with right:
-        if topic in ('1914','World powers'):
+        if topic in ('1914','World powers','Babylon'):
             st.markdown('**Daniel 2 — world powers**')
             if (ROOT/'kingdoms.svg').exists():
                 st.image(str(ROOT/'kingdoms.svg'),use_container_width=True)
@@ -82,6 +98,7 @@ def prophecy_panel():
         fig=go.Figure(go.Scattergeo(lat=[p[0] for p in pts],lon=[p[1] for p in pts],text=[p[2] for p in pts],mode='markers+text',textposition='top center'))
         fig.update_geos(projection_type='orthographic',projection_rotation_lon=38,projection_rotation_lat=32,showland=True)
         fig.update_layout(height=260,margin=dict(l=0,r=0,t=0,b=0))
-        st.plotly_chart(fig,use_container_width=True,key='prophecy_map')
+        if topic != 'Babylon':
+            st.plotly_chart(fig,use_container_width=True,key='prophecy_map')
         st.caption('Locations are historical context, not locations of symbolic or heavenly events.')
         st.write('Related research: '+{'1914':'Context and authorship; comparative canon','Babylon':'Isaiah; Nabonidus Chronicle; Cyrus Cylinder; Great Isaiah Scroll','World powers':'Josephus, Antiquities 11.8; comparative canon and Hellenistic history'}[topic])
