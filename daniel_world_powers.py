@@ -14,7 +14,18 @@ def world_power_panel():
     st.subheader("Daniel 2:30–44 — World powers")
     left, right = st.columns([1,3])
     with left:
-        selected = st.radio("Select a statue region", [p[0] for p in POWERS], format_func=lambda n: next(p[1]+" — "+n for p in POWERS if p[0]==n), key="daniel_metal")
+        st.markdown("""<style>
+        div[class*="st-key-metal_"] button {border-radius:4px;min-height:56px;color:#171717;font-weight:bold;}
+        .st-key-metal_0 button {background:linear-gradient(110deg,#92701c,#f8df85,#b38b30);width:48%;margin:auto;}
+        .st-key-metal_1 button {background:linear-gradient(110deg,#78828e,#f0f4fa,#aab3bd);}
+        .st-key-metal_2 button {background:linear-gradient(110deg,#814321,#e3a779,#ad693b);}
+        .st-key-metal_3 button {background:linear-gradient(110deg,#59616a,#c1c7ce,#727b86);width:75%;margin:auto;}
+        .st-key-metal_4 button {background:linear-gradient(110deg,#777e86,#c7a68e,#8b7770);}
+        </style>""",unsafe_allow_html=True)
+        for i, item in enumerate(POWERS):
+            if st.button(item[1]+" — "+item[2],key="metal_"+str(i),use_container_width=True):
+                st.session_state["daniel_metal"]=item[0]
+        selected = st.radio("Select a statue region", [p[0] for p in POWERS], format_func=lambda n: next(p[1]+" — "+n for p in POWERS if p[0]==n), key="daniel_metal",label_visibility="collapsed")
     p = next(p for p in POWERS if p[0]==selected)
     with right:
         fig = go.Figure()
