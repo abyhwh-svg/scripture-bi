@@ -33,22 +33,17 @@ def _interactive_statue():
 
 def world_power_panel():
     st.subheader("Daniel 2:30–44 — World powers")
-    left, right = st.columns([1,3])
+    q=st.query_params.get("metal")
+    if q in [p[0] for p in POWERS]:
+        st.session_state["daniel_metal"]=q
+    if "daniel_metal" not in st.session_state:
+        st.session_state["daniel_metal"]="Babylon"
+    left, right = st.columns([1,3],gap="large")
     with left:
-        st.markdown("""<style>
-        div[class*="st-key-metal_"] button {min-height:60px;color:#171717;font-weight:bold;border:1px solid #6e6254;}
-        .st-key-metal_0 button {background:linear-gradient(110deg,#92701c,#f8df85,#b38b30);width:46%;margin:auto;border-radius:45% 45% 25% 25%;min-height:90px;}
-        .st-key-metal_1 button {background:linear-gradient(110deg,#78828e,#f0f4fa,#aab3bd);clip-path:polygon(18% 0,82% 0,100% 25%,86% 100%,14% 100%,0 25%);min-height:100px;}
-        .st-key-metal_2 button {background:linear-gradient(110deg,#814321,#e3a779,#ad693b);width:72%;margin:auto;min-height:85px;}
-        .st-key-metal_3 button {background:linear-gradient(110deg,#59616a,#c1c7ce,#727b86);width:64%;margin:auto;min-height:120px;}
-        .st-key-metal_4 button {background:linear-gradient(110deg,#777e86,#c7a68e,#8b7770);width:82%;margin:auto;}
-        </style>""",unsafe_allow_html=True)
-        if "daniel_metal" not in st.session_state:
-            st.session_state["daniel_metal"] = POWERS[0][0]
-        for i, item in enumerate(POWERS):
-            if st.button(item[1]+" — "+item[2],key="metal_"+str(i),use_container_width=True):
-                st.session_state["daniel_metal"]=item[0]
-        selected = st.session_state["daniel_metal"]
+        import streamlit.components.v1 as components
+        components.html(_interactive_statue(),height=630,scrolling=False)
+        st.caption("Select a metal. Animal silhouettes are engraved into the reflective metal surface.")
+    selected=st.session_state["daniel_metal"]
     p = next(p for p in POWERS if p[0]==selected)
     with right:
         fig = go.Figure()
