@@ -223,27 +223,63 @@ def geopolitical_panel():
     view_title, view_layers, view_lon, view_lat, view_note = historical_views[chosen]
     st.markdown("**Historical globe focus: " + view_title + "**")
     historical_fig = go.Figure()
-    for layer_label, layer_codes, layer_color in view_layers:
+    # Fixed three trace slots let Plotly animate changing numbers of geopolitical groups.
+    for slot in range(3):
+        if slot < len(view_layers):
+            layer_label,layer_codes,layer_color=view_layers[slot]
+        else:
+            layer_label,layer_codes,layer_color="No additional category",[],"#8b929b"
         historical_fig.add_trace(go.Choropleth(
-            locations=layer_codes, z=[1] * len(layer_codes), locationmode="ISO-3",
-            colorscale=[[0,layer_color],[1,layer_color]], showscale=False,
-            marker_line_color="#f3dfad", marker_line_width=1.2,
-            name=layer_label, hovertemplate="%{location}<extra>" + layer_label + "</extra>"
-        ))
+            locations=layer_codes,z=[1]*len(layer_codes),locationmode="ISO-3",
+            colorscale=[[0,layer_color],[1,layer_color]],showscale=False,
+            marker_line_color="#f3dfad",marker_line_width=1.2,
+            name=layer_label,hovertemplate="%{location}<extra>"+layer_label+"</extra>"))
+    frames=[]
+    for frame_name,(frame_title,frame_layers,frame_lon,frame_lat,frame_note) in historical_views.items():
+        frame_data=[]
+        for slot in range(3):
+            if slot < len(frame_layers):
+                label,codes,color=frame_layers[slot]
+            else:
+                label,codes,color="No additional category",[],"#8b929b"
+            frame_data.append(go.Choropleth(
+                locations=codes,z=[1]*len(codes),locationmode="ISO-3",
+                colorscale=[[0,color],[1,color]],showscale=False,
+                marker_line_color="#f3dfad",marker_line_width=1.2,
+                name=label,hovertemplate="%{location}<extra>"+label+"</extra>"))
+        frames.append(go.Frame(name=frame_name,data=frame_data,
+            traces=[0,1,2],
+            layout=go.Layout(geo=dict(projection=dict(
+                type="orthographic",rotation=dict(lon=frame_lon,lat=frame_lat))))))
+    historical_fig.frames=frames
     historical_fig.update_geos(
         projection_type="orthographic",
         projection_rotation=dict(lon=view_lon,lat=view_lat),
         showland=True,landcolor="#929aa2",
         showcountries=True,countrycolor="#344354",countrywidth=.65,
         showocean=True,oceancolor="#142b44",
-        showcoastlines=True,coastlinecolor="#344354",showframe=False
-    )
+        showcoastlines=True,coastlinecolor="#344354",showframe=False)
     historical_fig.update_layout(
-        height=480,margin=dict(l=0,r=0,t=0,b=0),
+        height=500,margin=dict(l=0,r=0,t=12,b=0),
         paper_bgcolor="#0a1725",font_color="#eee4ce",
-        transition=dict(duration=1100,easing="cubic-in-out")
-    )
-    st.plotly_chart(historical_fig,use_container_width=True,key="historical_kings_globe_"+str(labels.index(chosen)))
+        updatemenus=[dict(type="buttons",showactive=False,
+            x=0.02,y=0.02,xanchor="left",yanchor="bottom",
+            buttons=[
+                dict(label="▶ Play timeline",method="animate",
+                    args=[None,{"frame":{"duration":1300,"redraw":True},
+                                "transition":{"duration":850},
+                                "fromcurrent":True,"mode":"immediate"}]),
+                dict(label="Ⅱ Pause",method="animate",
+                    args=[[None],{"frame":{"duration":0,"redraw":False},
+                                  "mode":"immediate","transition":{"duration":0}}])
+            ])],
+        sliders=[dict(active=labels.index(chosen),x=0.12,y=0.02,len=.84,
+            currentvalue=dict(prefix="Historical period: "),
+            steps=[dict(label=label,method="animate",
+                args=[[label],{"frame":{"duration":700,"redraw":True},
+                               "transition":{"duration":700},
+                               "mode":"immediate"}]) for label in labels])])
+    st.plotly_chart(historical_fig,use_container_width=True,key="historical_kings_animated_globe")
     st.caption(view_note + " Select another timeline period above to change the globe's focus.")
 
     with st.expander("View all historical milestones"):
