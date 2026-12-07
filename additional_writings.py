@@ -32,8 +32,8 @@ def additional_map():
     fig=go.Figure()
     for kind,group in rows.groupby("Location type"):
         fig.add_trace(go.Scattergeo(lat=group.Latitude,lon=group.Longitude,text=group["Writing or manuscript"]+" — "+group.Location,customdata=group[["Period","Historical context"]].values,hovertemplate="%{text}<br>%{customdata[0]}<br>%{customdata[1]}<extra></extra>",mode="markers",name=kind,marker=dict(size=11,color=COLORS[kind])))
-    fig.update_geos(projection_type="natural earth",showland=True,landcolor="#a8ad96",showocean=True,oceancolor="#143e56",bgcolor="#0a1725",showcountries=True)
-    fig.update_layout(height=480,paper_bgcolor="#0a1725",font_color="#eef2f5",legend=dict(orientation="h"),margin=dict(l=0,r=0,t=10,b=10))
+    fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon=30,lat=25),showland=True,landcolor="#a8ad96",showocean=True,oceancolor="#143e56",bgcolor="#0a1725",showcountries=True)
+    fig.update_layout(height=600,paper_bgcolor="#0a1725",font_color="#eef2f5",legend=dict(orientation="h"),margin=dict(l=0,r=0,t=10,b=10))
     st.plotly_chart(fig,use_container_width=True,key="additional_world_map")
     st.dataframe(rows.drop(columns=["Latitude","Longitude"]),hide_index=True,use_container_width=True)
     st.download_button("Download historical locations",rows.to_csv(index=False),"additional_writings_locations.csv","text/csv")
