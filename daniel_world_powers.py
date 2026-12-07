@@ -49,6 +49,40 @@ def _add_beast_overlay(fig, power):
             showlegend=False, hoverinfo="skip"
         ))
 
+def _engrave_territory(fig, features, power):
+    """Fit a symbolic line drawing to the largest polygon and clip every stroke."""
+    from shapely.geometry import shape, LineString
+    from shapely.ops import unary_union
+    from shapely.affinity import scale, translate
+    from shapely import make_valid
+    motifs = {
+        "Babylon": [[(1,3),(2,4),(4,4),(5,5),(6,5),(7,4),(6,3),(5,3),(5,1),(4,1),(4,3),(2,3),(2,1),(1,1),(1,3),(0,4),(0,5)],[(2,4),(1,7),(4,6),(5,4)],[(3,4),(3,6),(5,5)],[(6,4),(6.3,4.2)]],
+        "Medo-Persia": [[(0,3),(1,4),(2,5),(4,5),(5,4),(6,5),(7,4),(7,3),(6,2),(6,0),(5,0),(5,2),(2,2),(2,0),(1,0),(1,2),(0,3)],[(5,4),(5,5.5),(6,5.5),(6,4.5)],[(6,3.8),(6.3,4)]],
+        "Greece": [[(0,4),(1,5),(3,4),(5,4),(6,3),(6,1),(5,1),(5,3),(2,3),(2,1),(1,1),(1,3),(0,4)],[(2,4),(1,7),(4,6),(4,4)],[(4,4),(4,5),(3.5,6),(4.5,6),(5,5),(5,4)],[(5,4),(5,6),(6,7),(7,6),(6,5),(6,4)],[(3,4),(3,5),(2,6),(3,7),(4,6)],[(6,4),(7,5),(8,5),(8,4),(7,3),(6,4)],[(2.5,3.5),(2.7,3.7)],[(4,3.5),(4.2,3.7)]],
+        "Rome": [[(0,3),(1,5),(2,4),(3,6),(4,4),(5,6),(6,4),(7,5),(8,3),(7,1),(6,2),(5,1),(4,2),(3,1),(2,2),(1,1),(0,3)],[(2,3),(3,2),(4,3),(5,2),(6,3)],[(2,4),(3,4)],[(5,4),(6,4)]],
+        "Anglo-American": [[(0,3),(1,4),(2,4),(3,5),(4,4),(6,4),(7,3),(6,2),(6,0),(5,0),(5,2),(2,2),(2,0),(1,0),(1,2),(0,3)],[(3,5),(2,7),(4,6),(5,7),(4,5)]]
+    }
+    polygons = []
+    for feature in features:
+        geom = make_valid(shape(feature["geometry"]))
+        polygons.extend([geom] if geom.geom_type == "Polygon" else [g for g in getattr(geom,"geoms",[]) if g.geom_type == "Polygon"])
+    if not polygons:
+        return
+    region = max(polygons, key=lambda g:g.area)
+    x0,y0,x1,y1 = region.bounds
+    center = region.representative_point()
+    lines = [LineString(s) for s in motifs[power]]
+    bounds = unary_union(lines).bounds
+    factor = min((x1-x0)/(bounds[2]-bounds[0]),(y1-y0)/(bounds[3]-bounds[1]))*.65
+    for line in lines:
+        line = translate(scale(line,xfact=factor,yfact=factor,origin=(0,0)),xoff=center.x-factor*(bounds[0]+bounds[2])/2,yoff=center.y-factor*(bounds[1]+bounds[3])/2)
+        clipped = line.intersection(region)
+        for segment in ([clipped] if clipped.geom_type=="LineString" else getattr(clipped,"geoms",[])):
+            if segment.geom_type!="LineString" or segment.is_empty:
+                continue
+            xs,ys=segment.xy
+            fig.add_trace(go.Scattergeo(lon=list(xs),lat=list(ys),mode="lines",line=dict(color="rgba(255,239,195,0.65)",width=2.5),hoverinfo="skip",showlegend=False))
+
 def world_power_panel():
     st.subheader("Daniel 2:30–44 — World powers")
     q=st.query_params.get("metal")
@@ -142,6 +176,7 @@ def world_power_panel():
                 marker_line_color="#f5e6c5",marker_line_width=.8,
                 customdata=[feature["properties"]["_display_name"] for feature in visible],
                 hovertemplate="%{customdata}<extra>"+selected+" historical polity</extra>"))
+            _engrave_territory(empire_fig, visible, selected)
             empire_fig.update_geos(projection_type="orthographic",
                 projection_rotation=dict(lon=p[4],lat=p[5]),showland=True,
                 landcolor="#929aa2",showocean=True,oceancolor="#142b44",
