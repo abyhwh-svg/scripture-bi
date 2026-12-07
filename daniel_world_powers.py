@@ -105,10 +105,32 @@ def world_power_panel():
             if value in names:
                 st.session_state["daniel_metal"] = value
     left, right = st.columns([1,3],gap="large")
+    def choose_from_statue():
+        points = st.session_state.get("daniel_statue_picker", {}).get("selection", {}).get("points", [])
+        if points:
+            value = points[-1].get("customdata")
+            if value in names:
+                st.session_state["daniel_metal"] = value
     with left:
-        import streamlit.components.v1 as components
-        # Avoid iframe top-level navigation, which resets the atlas session.
-        components.html(_interactive_statue(st.session_state["daniel_metal"]).replace('target="_top"', 'target="_self"').replace('<a href="?metal=', '<a data-metal="'),height=630,scrolling=False)
+        import base64
+        svg = _interactive_statue(st.session_state["daniel_metal"])
+        svg = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
+        import re
+        svg = re.sub(r'<a href="[^"]+" target="_top">|</a>', '', svg)
+        source = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+        statue = go.Figure()
+        statue.add_layout_image(dict(source=source,x=0,y=415,sizex=240,sizey=415,xref="x",yref="y",sizing="stretch",layer="below"))
+        # Transparent selectable points cover each metal region, not just its label.
+        bands = [(86,154,345,400),(65,175,280,338),(82,158,195,255),(82,158,70,175),(55,185,20,55)]
+        for name,(x0,x1,y0,y1) in zip(names,bands):
+            coords=[(x,y) for x in range(x0,x1+1,12) for y in range(y0,y1+1,12)]
+            statue.add_trace(go.Scatter(x=[v[0] for v in coords],y=[v[1] for v in coords],mode="markers",
+                customdata=[name]*len(coords),marker=dict(size=24,color="rgba(255,230,160,0.015)"),
+                hovertemplate=name+"<extra></extra>",showlegend=False))
+        statue.update_xaxes(range=[0,240],visible=False,fixedrange=True)
+        statue.update_yaxes(range=[0,415],visible=False,fixedrange=True,scaleanchor="x")
+        statue.update_layout(height=620,margin=dict(l=0,r=0,t=0,b=0),paper_bgcolor="#0a1725",plot_bgcolor="#0a1725",clickmode="event+select",dragmode=False)
+        st.plotly_chart(statue,use_container_width=True,key="daniel_statue_picker",on_select=choose_from_statue,selection_mode="points",config={"displayModeBar":False})
         st.radio("Select a statue metal", names, key="daniel_metal",
                  format_func=lambda name: next(p[1]+" — "+p[0] for p in POWERS if p[0]==name))
     selected=st.session_state["daniel_metal"]
