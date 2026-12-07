@@ -83,7 +83,7 @@ def _engrave_territory(fig, features, power):
         factor *= .8
     for line in lines:
         line = translate(scale(line,xfact=factor,yfact=factor,origin=(0,0)),xoff=center.x-factor*(bounds[0]+bounds[2])/2,yoff=center.y-factor*(bounds[1]+bounds[3])/2)
-        clipped = line.intersection(region)
+        clipped = line if region.covers(line) else line.intersection(region)
         for segment in ([clipped] if clipped.geom_type=="LineString" else getattr(clipped,"geoms",[])):
             if segment.geom_type!="LineString" or segment.is_empty:
                 continue
