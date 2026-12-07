@@ -8,6 +8,8 @@ COLORS={'1914':'#b99b60','Babylon':'#a78bfa','World powers':'#60a5fa'}
 def prophecy_panel():
     st.header('Prophecy and fulfillment')
     st.info('Context determines meaning: examine surrounding verses, language, audience, history and related passages. Distinguish explicit explanations from interpretive applications.')
+    if st.button("King of the north and king of the south",key="geopolitical_topic",use_container_width=True):
+        st.session_state.prophecy_topic="Geopolitics"
     if 'prophecy_topic' not in st.session_state: st.session_state.prophecy_topic='1914'
     for col,(key,desc) in zip(st.columns(3),TOPICS.items()):
         with col:
@@ -15,6 +17,10 @@ def prophecy_panel():
             if st.button(key,key='prophecy_'+key,use_container_width=True): st.session_state.prophecy_topic=key
             st.caption(desc)
     topic=st.session_state.prophecy_topic
+    if topic == 'Geopolitics':
+        from geopolitical_prophecy import geopolitical_panel
+        geopolitical_panel()
+        return
     data=pd.read_csv(ROOT/'prophecy.csv',keep_default_na=False)
     rows=data[data.topic==topic]
     st.subheader(TOPICS[topic])
