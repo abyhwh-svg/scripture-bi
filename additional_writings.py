@@ -60,12 +60,14 @@ def additional_departments():
     selected=st.session_state.get("additional_department")
     if selected not in DEPARTMENTS:
         st.markdown("**Choose one of the three collections below.**")
+        st.markdown("""<style>div[class*="st-key-department_"] button {min-height:110px;border:2px solid #b99b61;background:#172b3d;color:#e8c98d;font-weight:700;white-space:normal;} </style>""",unsafe_allow_html=True)
         for col,(key,(label,description)) in zip(st.columns(3),DEPARTMENTS.items()):
             with col:
                 if st.button(label,key="department_"+key,type="primary",use_container_width=True):
                     st.session_state.additional_department=key
                     st.rerun()
-                st.write(description)
+                for example in description.split(" • "):
+                    st.markdown("- "+example)
         return None
     if st.button("← RETURN TO ADDITIONAL WRITINGS",key="department_return",type="primary",use_container_width=True):
         st.session_state.additional_department=None
