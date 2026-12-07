@@ -178,6 +178,41 @@ def geopolitical_panel():
     st.subheader("Historical boundary data — load scholarly GeoJSON")
     st.write("For genuine historical territorial extents, this viewer accepts a GeoJSON FeatureCollection with polygon geometries and per-feature name and date fields. It does not substitute modern country outlines for ancient imperial borders.")
     st.markdown("[Cliopatria historical polity dataset (3400 BCE–2024 CE)](https://www.nature.com/articles/s41597-025-04516-9) — open research dataset; cite the dataset and retain its attribution. Its authors note that many premodern borders are approximate and uncertain.")
+
+    from historical_data import load_cliopatria, filter_cliopatria, CLIOPATRIA_ATTRIBUTION
+    if st.button("Load official Cliopatria historical map",key="load_cliopatria_global"):
+        with st.spinner("Downloading the official historical polity dataset. The first download may take a little while."):
+            try:
+                st.session_state["global_cliopatria"]=load_cliopatria()
+                st.success("Official historical boundary data loaded.")
+            except Exception as exc:
+                st.error("Could not load the official dataset: "+str(exc))
+    official_data=st.session_state.get("global_cliopatria")
+    if official_data is not None:
+        official_year=st.select_slider("Explore world political boundaries by year (BCE negative; CE positive)",
+            options=[-539,-330,-100,100,500,1000,1500,1800,1900,1945,1991,2024],
+            value=2024,key="official_cliopatria_year")
+        official_features=filter_cliopatria(official_data,official_year,[""])
+        if official_features:
+            official_geo={"type":"FeatureCollection","features":official_features}
+            official_fig=go.Figure(go.Choropleth(
+                geojson=official_geo,locations=[x["id"] for x in official_features],
+                z=[1]*len(official_features),featureidkey="id",
+                colorscale=[[0,"#b58c55"],[1,"#b58c55"]],showscale=False,
+                marker_line_color="#f3dfad",marker_line_width=.35,
+                customdata=[x["properties"]["_display_name"] for x in official_features],
+                hovertemplate="%{customdata}<extra>Historical polity</extra>"))
+            official_fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon=25,lat=30),
+                showland=True,landcolor="#929aa2",showocean=True,oceancolor="#142b44",
+                showcountries=False,showcoastlines=True,coastlinecolor="#344354",showframe=False)
+            official_fig.update_layout(height=560,margin=dict(l=0,r=0,t=0,b=0),
+                paper_bgcolor="#0a1725",font_color="#eee4ce")
+            st.plotly_chart(official_fig,use_container_width=True,key="official_cliopatria_world_globe")
+            st.caption(str(len(official_features))+" polity polygons active in "+str(official_year)+".")
+        else:
+            st.info("No polygons are recorded for this year in the downloaded dataset.")
+        st.caption(CLIOPATRIA_ATTRIBUTION)
+
     boundary_upload=st.file_uploader("Upload a historical polity GeoJSON file",type=["geojson","json"],key="historical_polity_geojson")
     if boundary_upload is not None:
         try:
