@@ -21,8 +21,14 @@ def additional_map():
     st.write("Historical and religious writings that various systems regard as sacred or authoritative, but which are not recognized as inspired by Almighty God within this website's 66-book biblical framework. Included for historical research, not as inspired Scripture.")
     st.caption("Religious communities differ in their beliefs about inspiration. Traditional claims, physical discoveries and documented publication are distinct. Preliminary catalog; individual source verification pending.")
     data=pd.read_csv(StringIO(RECORDS),sep="|")
-    collection=st.selectbox("Religious collection",["All"]+data.Collection.unique().tolist(),key="additional_collection")
+    data["Tradition"] = data["Collection"].replace({"Christendom":"Catholic and Orthodox historical context","Latter-day Saint":"Latter-day Saints — Mormonism"})
+    data["Collection"] = data["Collection"].replace({"Latter-day Saint":"Christendom"})
+    collection=st.selectbox("Religious collection",["All","Christendom","Islam","Other ancient writings"],key="additional_collection")
     rows=data if collection=="All" else data[data.Collection==collection]
+    if collection=="Christendom":
+        tradition=st.selectbox("Christian tradition",["All"]+rows.Tradition.unique().tolist(),key="additional_tradition")
+        if tradition!="All":
+            rows=rows[rows.Tradition==tradition]
     fig=go.Figure()
     for kind,group in rows.groupby("Location type"):
         fig.add_trace(go.Scattergeo(lat=group.Latitude,lon=group.Longitude,text=group["Writing or manuscript"]+" — "+group.Location,customdata=group[["Period","Historical context"]].values,hovertemplate="%{text}<br>%{customdata[0]}<br>%{customdata[1]}<extra></extra>",mode="markers",name=kind,marker=dict(size=11,color=COLORS[kind])))
@@ -35,5 +41,5 @@ def additional_map():
         st.write("Christendom: Tobit, Judith, Wisdom, Sirach, Baruch, Maccabees, Greek additions to Daniel and Esther, Psalm 151.")
         st.write("Other ancient writings: Enoch, Jubilees, Gospel of Thomas, Gospel of Judas, Gospel of Peter, Gospel of Mary.")
         st.write("Islam: Quran, Hadith collections and early biographies of Muhammad.")
-        st.write("Latter-day Saint: Book of Mormon, Doctrine and Covenants, Pearl of Great Price.")
+        st.write("Christendom — Latter-day Saints (Mormonism): Book of Mormon, Doctrine and Covenants, Pearl of Great Price.")
         st.caption("Unverified or unknown locations are not plotted.")
