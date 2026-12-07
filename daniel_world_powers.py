@@ -28,7 +28,7 @@ def _motif_svg(power, cx, cy, width, height):
         f"{cx+(x-(min(xs)+max(xs))/2)*factor:.2f} {cy-(y-(min(ys)+max(ys))/2)*factor:.2f}"
         for x,y in stroke) for stroke in strokes)
 
-def _interactive_statue():
+def _interactive_statue(selected=None):
     # One continuous figure; animal silhouettes are etched into each reflective metal.
     parts = [
       ("Babylon","gold","M82 12 Q120 -2 158 12 L154 70 Q120 86 86 70Z","M93 42 Q106 20 126 31 L144 25 137 42 153 50 135 55 125 70 113 57 95 59Z M86 38 L67 27 81 48 91 53"),
@@ -41,7 +41,7 @@ def _interactive_statue():
     placements = {"Babylon":(120,40,55,49),"Medo-Persia":(120,108,92,48),"Greece":(120,190,65,49),"Rome":(98,290,27,68),"Anglo-American":(83,375,49,28)}
     for name,metal,path,animal in parts:
         animal = _motif_svg(name, *placements[name])
-        links.append(f'<a href="?metal={name}" target="_top"><path d="{path}" fill="url(#{metal})" stroke="#f5e6c5" stroke-width="2.5"/><path d="{animal}" fill="none" stroke="#27313b" stroke-opacity=".78" stroke-width="2.2"/><path d="{animal}" fill="none" stroke="#fff4d0" stroke-opacity=".48" stroke-width="1.1"/></a>')
+        links.append(f'<a href="?metal={name}" target="_top"><path d="{path}" fill="url(#{metal})" stroke="#f5e6c5" stroke-width="{4 if name == selected else 2.5}"/><path d="{animal}" fill="none" stroke="#27313b" stroke-opacity=".78" stroke-width="2.2"/><path d="{animal}" fill="none" stroke="#fff4d0" stroke-opacity=".48" stroke-width="1.1"/></a>')
     return """<svg viewBox="0 0 240 415" style="width:100%;max-height:620px" role="img" aria-label="Clickable Daniel 2 statue with engraved animal silhouettes">
     <defs>
     <linearGradient id="gold"><stop stop-color="#8c681d"/><stop offset=".48" stop-color="#ffe69a"/><stop offset="1" stop-color="#a77e2d"/></linearGradient>
@@ -92,16 +92,25 @@ def _engrave_territory(fig, features, power):
 
 def world_power_panel():
     st.subheader("Daniel 2:30–44 — World powers")
-    q=st.query_params.get("metal")
-    if q in [p[0] for p in POWERS]:
-        st.session_state["daniel_metal"]=q
-    if "daniel_metal" not in st.session_state:
-        st.session_state["daniel_metal"]="Babylon"
+    names = [p[0] for p in POWERS]
+    if st.session_state.get("daniel_metal") not in names:
+        st.session_state["daniel_metal"] = names[0]
+    def choose_from_globe():
+        event = st.session_state.get("daniel_power_picker", {})
+        points = event.get("selection", {}).get("points", [])
+        if points:
+            value = points[-1].get("customdata")
+            if isinstance(value, (list, tuple)):
+                value = value[0]
+            if value in names:
+                st.session_state["daniel_metal"] = value
     left, right = st.columns([1,3],gap="large")
     with left:
         import streamlit.components.v1 as components
-        components.html(_interactive_statue(),height=630,scrolling=False)
-        st.caption("Select a metal. Animal silhouettes are engraved into the reflective metal surface.")
+        # Avoid iframe top-level navigation, which resets the atlas session.
+        components.html(_interactive_statue(st.session_state["daniel_metal"]).replace('target="_top"', 'target="_self"').replace('<a href="?metal=', '<a data-metal="'),height=630,scrolling=False)
+        st.radio("Select a statue metal", names, key="daniel_metal",
+                 format_func=lambda name: next(p[1]+" — "+p[0] for p in POWERS if p[0]==name))
     selected=st.session_state["daniel_metal"]
     p = next(p for p in POWERS if p[0]==selected)
     with right:
@@ -115,9 +124,13 @@ def world_power_panel():
             fig.add_trace(go.Choropleth(locations=["USA","GBR"],locationmode="ISO-3",z=[1,1],colorscale=[[0,p[8]],[1,p[8]]],showscale=False))
         if selected != "Anglo-American" or location == "United States":
             _add_beast_overlay(fig, selected)
+        fig.add_trace(go.Scattergeo(lon=[v[4] for v in POWERS],lat=[v[5] for v in POWERS],
+            customdata=names,text=names,mode="markers",marker=dict(size=13,color=[v[8] for v in POWERS],line=dict(color="#fff1c5",width=2)),
+            hovertemplate="%{text}<extra>Select kingdom</extra>",showlegend=False))
         base(fig,lon,p[5])
-        fig.update_layout(transition=dict(duration=900,easing="cubic-in-out"))
-        st.plotly_chart(fig,use_container_width=True,key="daniel_historical_globe")
+        fig.update_layout(clickmode="event+select",uirevision=selected,transition=dict(duration=900,easing="cubic-in-out"))
+        st.plotly_chart(fig,use_container_width=True,key="daniel_power_picker",on_select=choose_from_globe,selection_mode="points")
+        st.caption("Select a kingdom marker on the globe or a metal in the statue controls.")
     st.markdown("**"+p[0]+" — "+p[1]+" — "+p[2]+"**")
     st.write(p[3])
     st.write(p[6])
