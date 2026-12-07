@@ -188,6 +188,72 @@ def geopolitical_panel():
     labels=[m[0] for m in milestones]
     chosen=st.select_slider("Move through the historical timeline",options=labels,value="2018")
     item=next(m for m in milestones if m[0]==chosen)
+
+    country_period_notes = {
+        "Russia": {
+            "World War I era":"The Russian Empire was a distinct political entity in this period. The published timeline here identifies Britain and the United States in the King of the South role; it does not identify the Russian Empire as the later Soviet or present-day Russian role.",
+            "World War II":"The cited Witness explanation identifies Nazi Germany, not the Soviet Union, as the King of the North during this period. The Soviet Union was a separate wartime state.",
+            "After World War II":"The Soviet Union is identified in the cited Witness explanation as taking the King of the North role after World War II. Russia was its largest constituent republic, but the USSR and the Russian Federation are not interchangeable state names.",
+            "1991":"The Soviet Union dissolved. The cited explanation says the current identification with Russia emerged gradually, rather than automatically on the date of dissolution.",
+            "2017":"The Russian government's ban on Jehovah's Witness activity is part of the historical reasoning discussed in the May 2020 Watchtower article.",
+            "2018":"The published explanation says the Governing Body identified Russia and its allies as the current King of the North in 2018.",
+            "2023–2025 published explanations":"The published identification remains Russia and its allies. Individual treaty partners are not thereby all assigned a prophetic role."
+        },
+        "Germany": {
+            "World War II":"The May 2020 Watchtower explanation identifies Nazi Germany as the King of the North during World War II. This is a historical interpretation; modern Germany's borders are only a locator.",
+            "After World War II":"West Germany joined NATO in 1955. Present-day Germany's NATO membership must not be confused with Nazi Germany's wartime government.",
+            "2023–2025 published explanations":"Modern Germany is a NATO member. That political fact does not make it the King of the South or transfer Nazi Germany's historical identification to today's state."
+        },
+        "United States": {
+            "World War I era":"The United States and Britain are presented in the published interpretation as the developing Anglo-American King of the South power.",
+            "After World War II":"The United States was one of NATO's 12 founding members in 1949. This is a political treaty fact, distinct from the prophetic interpretation.",
+            "2023–2025 published explanations":"The United States remains part of the Anglo-American World Power in the published Jehovah's Witness identification."
+        },
+        "United Kingdom": {
+            "World War I era":"Britain and the United States are presented as the developing Anglo-American King of the South power.",
+            "After World War II":"The United Kingdom was one of NATO's 12 founding members in 1949.",
+            "2023–2025 published explanations":"Britain remains part of the Anglo-American World Power in the published Jehovah's Witness identification."
+        },
+        "Belarus": {
+            "After World War II":"Belarus was part of the Soviet Union as the Byelorussian Soviet Socialist Republic; it was not then an independent CSTO member.",
+            "1991":"Belarus became an independent state following the dissolution of the Soviet Union.",
+            "2018":"Belarus is one example of a close Russian security partner, but the published identification of the King of the North is Russia and its allies as a group, not a separate prophetic title for Belarus."
+        },
+        "Kazakhstan": {
+            "After World War II":"Kazakhstan was part of the Soviet Union as the Kazakh Soviet Socialist Republic; it was not then an independent CSTO member.",
+            "1991":"Kazakhstan became independent as the Soviet Union dissolved.",
+            "2023–2025 published explanations":"Kazakhstan's CSTO membership is a treaty fact; it does not by itself assign Kazakhstan a distinct prophetic identity."
+        },
+        "Kyrgyzstan": {
+            "After World War II":"Kyrgyzstan was part of the Soviet Union as the Kirghiz Soviet Socialist Republic.",
+            "1991":"Kyrgyzstan became independent as the Soviet Union dissolved.",
+            "2023–2025 published explanations":"Kyrgyzstan's CSTO membership is a treaty fact, not a separate prophetic designation."
+        },
+        "Tajikistan": {
+            "After World War II":"Tajikistan was part of the Soviet Union as the Tajik Soviet Socialist Republic.",
+            "1991":"Tajikistan became independent as the Soviet Union dissolved.",
+            "2023–2025 published explanations":"Tajikistan's CSTO membership is a treaty fact, not a separate prophetic designation."
+        },
+        "China": {
+            "After World War II":"China was a separate state from the Soviet Union. Later political cooperation should not be projected backward onto the immediate postwar period.",
+            "2023–2025 published explanations":"China is shown in the current map as a strategic-cooperation relationship, not as a member of the CSTO or as a country expressly named in Daniel's prophecy."
+        },
+        "India": {
+            "2023–2025 published explanations":"India is represented as independently multi-aligned. Its relationships with Russia and the United States do not make it an exclusive member of either camp."
+        },
+        "North Korea": {
+            "2023–2025 published explanations":"The Russia–North Korea Comprehensive Strategic Partnership Treaty entered into force in December 2024. That treaty is a documented bilateral relationship, not a direct prophetic identification."
+        }
+    }
+    country_period_detail=country_period_notes.get(selected_country,{}).get(chosen)
+    st.markdown("**Country + period research connection**")
+    st.markdown("**"+selected_country+" · "+chosen+"**")
+    if country_period_detail:
+        st.write(country_period_detail)
+    else:
+        st.write("No country-specific historical note has been entered for this combination yet. The country profile and period summary remain available separately; no relationship is inferred where the source record does not support one.")
+    st.caption("This combined view separates the cited Jehovah's Witness prophetic explanation from independently dated political and treaty history.")
+
     st.markdown("### "+item[0])
     st.markdown("**"+item[1]+"**")
     st.write(item[2])
