@@ -65,21 +65,15 @@ def prophecy_panel():
     rows=data[data.topic==topic]
     st.subheader(TOPICS[topic])
     left,center,right=st.columns([1,2,1.2])
-    if topic == 'Babylon':
-        with center:
-            from historical_globes import base, territory
-            historical=go.Figure()
-            territory(historical,'Neo-Babylonian empire — schematic','#c9a568',[(35,31),(35,35),(39,37),(44,36),(48,31),(47,29),(43,30),(39,32),(35,31)])
-            historical.add_trace(go.Scattergeo(lat=[32.54,31.78,36.36],lon=[44.42,35.23,43.15],text=['Babylon','Jerusalem','Nineveh'],mode='markers+text',textposition='top center',name='Historical locations'))
-            base(historical,40,32)
-            st.plotly_chart(historical,use_container_width=True,key='babylon_historical_globe')
-            st.caption('Schematic territorial approximation, not a surveyed historical boundary.')
-            st.markdown('**Daniel 2:44–45 — God’s Kingdom replaces human kingdoms.**')
-    with left:
-        st.markdown('**Vertical timeline**')
-        for r in rows.itertuples():
-            st.markdown(f'**{r.period}**  \n{r.subject}')
-            st.caption(r.kind)
+    if topic == "Babylon":
+        from babylon_prophecy import babylon_timeline_globe
+        babylon_timeline_globe(rows, left, center)
+    else:
+        with left:
+            st.markdown('**Vertical timeline**')
+            for r in rows.itertuples():
+                st.markdown(f'**{r.period}**  \n{r.subject}')
+                st.caption(r.kind)
     with center:
         st.markdown('**Scripture connections**')
         for r in rows.itertuples():
