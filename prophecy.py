@@ -32,10 +32,12 @@ def prophecy_panel():
         st.rerun()
     st.title(subjects[topic])
     if topic == "Future":
+        from future_of_earth import future_of_earth_panel
         from geopolitical_prophecy import geopolitical_panel
+
+        future_of_earth_panel(ROOT / "assets" / "prophecy" / "Future.jpg")
+        st.divider()
         geopolitical_panel()
-        st.subheader("Future of Earth")
-        st.write("Daniel 2:44; Psalm 37:29; Revelation 21:3–4 — Kingdom rule and restoration.")
         return
     if topic == "Woman":
         from woman_offspring import woman_offspring_panel
