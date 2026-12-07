@@ -1,5 +1,6 @@
 import streamlit as st
 import plotly.graph_objects as go
+import json
 
 def geopolitical_panel():
     st.subheader("King of the north and king of the south")
@@ -172,6 +173,76 @@ def geopolitical_panel():
         st.write("Gray means this map does not assign the country to one of these selected relationship categories. It does not mean neutral, uninvolved, or outside the worldwide scope of the prophecy discussion.")
         st.caption("These are present-day political relationship categories, not direct identifications stated by Daniel. Membership and treaty status should be checked against current official records before publication.")
 
+
+    st.divider()
+    st.subheader("Historical boundary data — load scholarly GeoJSON")
+    st.write("For genuine historical territorial extents, this viewer accepts a GeoJSON FeatureCollection with polygon geometries and per-feature name and date fields. It does not substitute modern country outlines for ancient imperial borders.")
+    st.markdown("[Cliopatria historical polity dataset (3400 BCE–2024 CE)](https://www.nature.com/articles/s41597-025-04516-9) — open research dataset; cite the dataset and retain its attribution. Its authors note that many premodern borders are approximate and uncertain.")
+    boundary_upload=st.file_uploader("Upload a historical polity GeoJSON file",type=["geojson","json"],key="historical_polity_geojson")
+    if boundary_upload is not None:
+        try:
+            boundary_data=json.load(boundary_upload)
+            if boundary_data.get("type")!="FeatureCollection" or not isinstance(boundary_data.get("features"),list):
+                st.error("This file is not a GeoJSON FeatureCollection.")
+            else:
+                raw_features=boundary_data["features"]
+                prepared=[]
+                def _field(props, names):
+                    lookup={str(k).lower():v for k,v in props.items()}
+                    for candidate in names:
+                        if candidate.lower() in lookup:
+                            return lookup[candidate.lower()]
+                    return None
+                for idx,feature in enumerate(raw_features):
+                    props=feature.get("properties") or {}
+                    geom=feature.get("geometry") or {}
+                    if geom.get("type") not in ("Polygon","MultiPolygon"):
+                        continue
+                    name=_field(props,["name","polity","entity","name_en","polity_name"])
+                    start=_field(props,["start","startyear","start_year","from","year_start"])
+                    end=_field(props,["end","endyear","end_year","to","year_end"])
+                    if name is None or start is None:
+                        continue
+                    try:
+                        start_year=int(float(start))
+                        end_year=int(float(end)) if end not in (None,"", "null") else 9999
+                    except (TypeError,ValueError):
+                        continue
+                    item=dict(feature)
+                    item["id"]=str(idx)
+                    item["properties"]=dict(props,name=str(name),_start_year=start_year,_end_year=end_year)
+                    prepared.append(item)
+                if not prepared:
+                    st.warning("No polygon features with recognizable name and start/end year fields were found. Check the GeoJSON schema before importing.")
+                else:
+                    years=sorted({year for feature in prepared for year in (feature["properties"]["_start_year"],feature["properties"]["_end_year"]) if -3400<=year<=2026})
+                    if not years:
+                        st.warning("No usable dates were found in the imported boundary records.")
+                    else:
+                        selected_boundary_year=st.select_slider("Historical year for boundary layer",options=years,value=years[-1],key="historical_boundary_year")
+                        visible=[feature for feature in prepared if feature["properties"]["_start_year"]<=selected_boundary_year<=feature["properties"]["_end_year"]]
+                        if visible:
+                            layer_geojson={"type":"FeatureCollection","features":visible}
+                            boundary_fig=go.Figure(go.Choropleth(
+                                geojson=layer_geojson,locations=[feature["id"] for feature in visible],
+                                z=[1]*len(visible),featureidkey="id",
+                                colorscale=[[0,"#b58c55"],[1,"#b58c55"]],showscale=False,
+                                marker_line_color="#f3dfad",marker_line_width=.55,
+                                customdata=[feature["properties"]["name"] for feature in visible],
+                                hovertemplate="%{customdata}<extra>Historical polity</extra>"))
+                            boundary_fig.update_geos(projection_type="orthographic",
+                                projection_rotation=dict(lon=25,lat=30),showland=True,
+                                landcolor="#929aa2",showocean=True,oceancolor="#142b44",
+                                showcountries=False,showcoastlines=True,coastlinecolor="#344354",
+                                showframe=False)
+                            boundary_fig.update_layout(height=560,margin=dict(l=0,r=0,t=0,b=0),
+                                paper_bgcolor="#0a1725",font_color="#eee4ce")
+                            st.plotly_chart(boundary_fig,use_container_width=True,key="uploaded_historical_polity_globe")
+                            st.caption(str(len(visible))+" historical polity polygons shown for "+str(selected_boundary_year)+". Historical frontiers are scholarly reconstructions and may be uncertain.")
+                        else:
+                            st.info("No polity polygons in this file are recorded for the selected year.")
+        except (json.JSONDecodeError,TypeError,ValueError) as exc:
+            st.error("The GeoJSON could not be read: "+str(exc))
 
     st.divider()
     st.subheader("Historical progression — how the two roles developed")
