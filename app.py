@@ -31,18 +31,18 @@ if not st.session_state.atlas_open:
     .welcome-topics svg {{display:block;margin:0 auto 5px;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.5;}}
     </style>""", unsafe_allow_html=True)
     st.markdown('<div style="text-align:center;letter-spacing:.2em;color:#c8b58e">AN INTERACTIVE HISTORICAL ATLAS</div><h1 style="text-align:center;letter-spacing:.28em;font-size:clamp(2rem,6vw,4rem)">SCRIPTURE</h1>', unsafe_allow_html=True)
-    globe(welcome=True)
-    st.markdown('<p style="text-align:center;color:#e4cca0">Discover the geographical and historical world of the Bible.</p>', unsafe_allow_html=True)
+    import streamlit.components.v1 as components
+    entrance = components.declare_component("scripture_entrance", path=str(ROOT / "entrance_component"))
+    if entrance(config={"lon":34}, texture=base64.b64encode((ROOT / "earth_texture.jpg").read_bytes()).decode(), key="welcome_entrance_"+str(st.session_state.get("entrance_generation",0)), default=False):
+        st.session_state.atlas_open = True
+        st.rerun()
+    st.markdown('<p style="text-align:center;color:#e4cca0">Click the globe to discover the geographical and historical world of the Bible.</p>', unsafe_allow_html=True)
     st.markdown('''<div class="welcome-topics"><span><svg viewBox="0 0 24 24"><path d="M12 5Q6 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 0v15"/></svg>Scripture</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="5" ry="10"/><path d="M2 12h20M5 6h14M5 18h14"/></svg>Geography</span><span><svg viewBox="0 0 24 24"><path d="M2 8l10-6 10 6H2zm2 12h16M2 22h20M6 9v10m6-10v10m6-10v10"/></svg>Archaeology</span></div>''', unsafe_allow_html=True)
-    _, center, _ = st.columns([1,2,1])
-    with center:
-        if st.button("Explore the living atlas →", type="primary", use_container_width=True):
-            st.session_state.atlas_open=True
-            st.rerun()
     st.stop()
 
 if st.button("← Home", key="atlas_home"):
     st.session_state.atlas_open = False
+    st.session_state.entrance_generation = st.session_state.get("entrance_generation",0)+1
     st.rerun()
 
 @st.cache_data
@@ -96,7 +96,7 @@ with filters:
     show_writing = st.checkbox("Where books were written", value=True)
     show_events = st.checkbox("Where events occurred", value=True)
     focus = st.selectbox("Focus location", ["Eastern Mediterranean (overview)"] + places["name"].tolist())
-    view = "Globe"
+    view = st.radio("Map view", ["Globe", "World map"])
     zoom = st.slider("Map zoom", 0.7, 12.0, 1.0, 0.1)
     if st.button("Reset map view"):
         st.session_state["map_reset"] = st.session_state.get("map_reset", 0) + 1
@@ -124,6 +124,11 @@ focus_arch = focus.split(" (")[0] if arch_place == "Follow globe focus" else arc
 if focus_arch in ("Eastern Mediterranean", "All regions"): focus_arch = ""
 event_ids = selected_events.loc[selected_events.event_name == arch_event, "event_id"].tolist()
 arch_filtered = filter_evidence(arch, selected["Book Name"].tolist(), focus_arch, event_ids)
+from history import history_controls, history_timeline
+with filters:
+    historical_period = st.slider("Historical period (BCE / CE)", -1500, 100, (-1500, 100))
+    local_only = st.checkbox("Historical records near focus")
+    historical, historical_markers = history_controls(ROOT, divisions, focus, historical_period, center_lat, center_lon, local_only)
 fig = go.Figure()
 if show_writing:
     plotted = selected[selected["writer_place_id"].isin(places_by_id.index)].copy()
@@ -131,13 +136,13 @@ if show_writing:
         plotted["latitude"] = plotted["writer_place_id"].map(places_by_id["latitude"])
         plotted["longitude"] = plotted["writer_place_id"].map(places_by_id["longitude"])
         plotted["details"] = plotted.apply(lambda r: f"<b>{r['Book Name']}</b><br>Writer(s): {r['Writer(s)']}<br>Written: {r['Place Written']}<br>Completed: {r['Writing Completed (BCE/CE by division)']} ({'BCE' if r['Scripture Division']=='Hebrew Scriptures' else 'CE'})", axis=1)
-        fig.add_trace(go.Scattergeo(lat=plotted["latitude"], lon=plotted["longitude"], text=plotted["details"], hoverinfo="text", mode="markers", name="Writing location", marker=dict(size=9, color="#ef9c3d", opacity=.8, line=dict(width=1, color="white"))))
+        fig.add_trace(go.Scattergeo(lat=plotted["latitude"], lon=plotted["longitude"], text=plotted["details"], hoverinfo="text", mode="markers", name="Writing location", marker=dict(size=9, color="#3cbbe6", opacity=.8, line=dict(width=1, color="white"))))
 if show_events and not selected_events.empty:
     mapped = selected_events[selected_events["place_id"].isin(places_by_id.index)].copy()
     mapped["latitude"] = mapped["place_id"].map(places_by_id["latitude"])
     mapped["longitude"] = mapped["place_id"].map(places_by_id["longitude"])
     mapped["details"] = mapped.apply(lambda r: f"<b>{r['event_name']}</b><br>{r['reference']}<br>{r['period_label']}<br>{r['summary']}", axis=1)
-    fig.add_trace(go.Scattergeo(lat=mapped["latitude"], lon=mapped["longitude"], text=mapped["details"], hoverinfo="text", mode="markers", name="Event location", marker=dict(size=12, color="#3cbbe6", opacity=.85, symbol="diamond", line=dict(width=1, color="white"))))
+    fig.add_trace(go.Scattergeo(lat=mapped["latitude"], lon=mapped["longitude"], text=mapped["details"], hoverinfo="text", mode="markers", name="Event location", marker=dict(size=12, color="#ef9c3d", opacity=.85, symbol="diamond", line=dict(width=1, color="white"))))
 if show_arch:
     add_evidence_layer(fig, arch_filtered)
 geo = dict(projection_type="natural earth" if view == "World map" else "orthographic", projection_scale=zoom, showland=True, landcolor="#b2b59a", showocean=True, oceancolor="#143e56", showlakes=True, lakecolor="#143e56", showcountries=True, countrycolor="#738779", showcoastlines=True, coastlinecolor="#83938a", bgcolor="#0a1725", showframe=False)
@@ -156,9 +161,16 @@ with map_panel:
             marker=trace.marker
             txt=trace.text[i] if trace.text is not None else trace.name
             markers.append(dict(lat=float(la),lon=float(lo),color=marker.color if isinstance(marker.color,str) else "#e8c98d",symbol=marker.symbol or "circle",text=re.sub(r"<[^>]+>"," ",str(txt))))
-    globe(points=markers,lat=center_lat,lon=center_lon,zoom=zoom)
+    markers.extend(historical_markers)
+    for m in historical_markers:
+        fig.add_trace(go.Scattergeo(lat=[m["lat"]],lon=[m["lon"]],text=[m["text"]],mode="markers",marker=dict(color=m["color"],size=10),showlegend=False))
+    if view == "Globe":
+        globe(points=markers,lat=center_lat,lon=center_lon,zoom=zoom)
+    else:
+        st.plotly_chart(fig, use_container_width=True)
     st.caption("Drag to explore • scroll to zoom • switch to flat map. Gold star = selected focus. Hover over markers for details. Coordinates are approximate.")
     st.subheader("Historical timeline")
+    history_timeline(historical, selected_events, period=historical_period)
     if not selected_events.empty:
         st.dataframe(selected_events.sort_values("year_sort")[["period_label","event_name","reference"]],hide_index=True)
 with insights:
@@ -205,6 +217,34 @@ with insights:
             st.caption("No video attached.")
 
 research_panel(arch_filtered, arch)
+
+st.header("Additional research workspaces")
+workspace = st.selectbox("Choose research area", ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources"])
+if workspace == "Context and authorship":
+    from context_research import context_panel, authorship_panel
+    context_panel()
+    authorship_panel()
+elif workspace == "Religious traditions":
+    from traditions import traditions_panel
+    traditions_panel()
+elif workspace == "Kingdoms and royal history":
+    from royal_history import royal_history_panel
+    royal_history_panel()
+elif workspace == "Comparative canon":
+    from canon import canon_panel
+    canon_panel()
+elif workspace == "Prophecy":
+    from prophecy import prophecy_panel
+    prophecy_panel()
+elif workspace == "Bible writers":
+    from writers import writers_panel
+    writers_panel()
+elif workspace == "Historical sources":
+    from historical_sources import historical_sources_panel
+    historical_sources_panel()
+else:
+    from people_research import people_panel
+    people_panel()
 
 st.subheader("📊 Research tables")
 with st.expander("Bible books — filterable data", expanded=False):
