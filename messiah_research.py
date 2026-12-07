@@ -224,4 +224,26 @@ def messiah_panel():
         ("Restoration and return of Kingdom authority","Revelation 21:3–4; 1 Corinthians 15:24–28")]:
         with st.expander(title):
             st.write(refs)
+    with st.expander("Manuscripts and historical evidence"):
+        from pathlib import Path
+        sources = pd.read_csv(Path(__file__).with_name("historical_sources.csv"), keep_default_na=False)
+        selected_sources = sources[sources["name"].isin(["Great Isaiah Scroll (1QIsaᵃ)","Tacitus","Josephus","Codex Vaticanus","Codex Sinaiticus"])]
+        st.caption("Existing Scripture historical-source catalog. Research links are starting points; source verification remains pending.")
+        for _, source in selected_sources.iterrows():
+            st.markdown("**" + source["name"] + " — " + source["record"] + "**")
+            st.write(source["date"] + " | " + source["location"])
+            st.write(source["evidence_and_limits"])
+            if source["name"] == "Great Isaiah Scroll (1QIsaᵃ)":
+                st.write("Related Messiah passages: Isaiah 7:14; 9:1–2; 35:5–6; 53; 61:1–2. This pre-Christian copy establishes textual antiquity, not the fulfillment of these passages.")
+            st.link_button("Research source: " + source["name"] + " — " + source["record"],source["research_portal"])
+        st.markdown("**Additional archaeological research leads**")
+        leads = pd.DataFrame([
+            ["Pilate inscription","Caesarea Maritima","Luke 3:1; John 19:1–16","Attests Pontius Pilate and his office; not a record of Jesus' trial."],
+            ["Pool of Siloam","Jerusalem","John 9:1–11","Historical setting of the account; not evidence of the healing itself."],
+            ["Caiaphas ossuary","Jerusalem","Matthew 26:57","Possible identification with the high priest's family; identification is not certain."],
+            ["Josephus, Antiquities 20.9.1","Literary testimony","Galatians 1:19","Mentions James, brother of Jesus called Christ; later testimony."],
+            ["Josephus, Antiquities 18.3.3","Literary testimony","Jesus' ministry and death","Surviving wording contains disputed Christian additions; original wording debated."]
+        ],columns=["Research lead","Setting","Related passage","Evidence limits"])
+        st.dataframe(leads,hide_index=True,use_container_width=True)
+        st.caption("Additional leads are provisional and have not yet been checked against primary publications.")
     st.link_button("Study Bible source collection", "https://www.jw.org/en/library/bible/study-bible/")
