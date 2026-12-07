@@ -31,14 +31,13 @@ if not st.session_state.atlas_open:
     .welcome-topics svg {{display:block;margin:0 auto 5px;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.5;}}
     </style>""", unsafe_allow_html=True)
     st.markdown('<div style="text-align:center;letter-spacing:.2em;color:#c8b58e">AN INTERACTIVE HISTORICAL ATLAS</div><h1 style="text-align:center;letter-spacing:.28em;font-size:clamp(2rem,6vw,4rem)">SCRIPTURE</h1>', unsafe_allow_html=True)
-    globe(welcome=True)
-    st.markdown('<p style="text-align:center;color:#e4cca0">Discover the geographical and historical world of the Bible.</p>', unsafe_allow_html=True)
+    import streamlit.components.v1 as components
+    entrance = components.declare_component("scripture_entrance", path=str(ROOT / "entrance_component"))
+    if entrance(config={"lon":34}, texture=base64.b64encode((ROOT / "earth_texture.jpg").read_bytes()).decode(), key="welcome_entrance", default=False):
+        st.session_state.atlas_open = True
+        st.rerun()
+    st.markdown('<p style="text-align:center;color:#e4cca0">Click the globe to discover the geographical and historical world of the Bible.</p>', unsafe_allow_html=True)
     st.markdown('''<div class="welcome-topics"><span><svg viewBox="0 0 24 24"><path d="M12 5Q6 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 0v15"/></svg>Scripture</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="5" ry="10"/><path d="M2 12h20M5 6h14M5 18h14"/></svg>Geography</span><span><svg viewBox="0 0 24 24"><path d="M2 8l10-6 10 6H2zm2 12h16M2 22h20M6 9v10m6-10v10m6-10v10"/></svg>Archaeology</span></div>''', unsafe_allow_html=True)
-    _, center, _ = st.columns([1,2,1])
-    with center:
-        if st.button("Explore the living atlas →", type="primary", use_container_width=True):
-            st.session_state.atlas_open=True
-            st.rerun()
     st.stop()
 
 if st.button("← Home", key="atlas_home"):
