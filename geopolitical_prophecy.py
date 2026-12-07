@@ -83,6 +83,35 @@ def geopolitical_panel():
         st.markdown("**Unclassified / gray**")
         st.write("Gray means this map does not assign the country to one of these selected relationship categories. It does not mean neutral, uninvolved, or outside the worldwide scope of the prophecy discussion.")
         st.caption("These are present-day political relationship categories, not direct identifications stated by Daniel. Membership and treaty status should be checked against current official records before publication.")
+
+    st.divider()
+    st.subheader("Historical progression — how the two roles developed")
+    st.caption("This timeline summarizes the published Jehovah’s Witness explanation. It distinguishes earlier occupants of the king-of-the-north role from the current identification; it is not a claim that one modern country occupied the role continuously.")
+    milestones = [
+        ("World War I era","Britain and the United States form a special partnership","The Anglo-American alliance develops as the king-of-the-south power. The 2024 study material describes the alliance as coming into existence during World War I.","Daniel 11:5, 6 (historical background); Daniel 2:41–43 (later symbolic application)","https://wol.jw.org/en/wol/s/r1/lp-e?q=Anglo-American+alliance+World+War+I"),
+        ("World War II","Nazi Germany fills the king-of-the-north role","The May 2020 Watchtower explains that Nazi Germany filled this role, particularly during World War II, and persecuted God’s people.","Daniel 11: Nazi Germany discussion in the May 2020 study article","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("After World War II","The Soviet Union takes the role","The same article describes the Soviet Union taking the role after the war, persecuting and exiling Jehovah’s Witnesses. NATO is described in that article as the rival king’s military alliance formed in response to Soviet influence.","Daniel 11:40–43; May 2020 Watchtower, paragraphs 6 and 8","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("1991","The Soviet Union collapses","Witnesses in the former Soviet region experience a period of greater freedom, described in the article as “a little help.” The current role is not assigned to Russia immediately at this point; the article says it emerged gradually.","Daniel 11:34; May 2020 Watchtower, paragraph 3","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("2017","Russia bans the work of Jehovah’s Witnesses","The article records the ban, imprisonment of some Witnesses, and confiscation of branch and meeting properties as part of the evidence considered in identifying the current king of the north.","Daniel 11:41; May 2020 Watchtower, paragraph 9","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("2018","Current identification is stated","The May 2020 article says that after the 2017 actions, the Governing Body identified Russia and its allies as the king of the north in 2018.","Daniel 11:40–45; May 2020 Watchtower, paragraph 9","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("2023–2025 published explanations","Current identification reaffirmed","Published explanations identify Russia and its allies as the king of the north and the Anglo-American World Power as the king of the south. The articles also caution that some future details are not yet understood.","Daniel 11:40; Daniel 12:8, 9; August 2023 Watchtower, paragraph 15; 2025 daily text","https://www.jw.org/en/library/magazines/watchtower-study-august-2023/Learn-From-Bible-Prophecy/")
+    ]
+    labels=[m[0] for m in milestones]
+    chosen=st.select_slider("Move through the historical timeline",options=labels,value="2018")
+    item=next(m for m in milestones if m[0]==chosen)
+    st.markdown("### "+item[0])
+    st.markdown("**"+item[1]+"**")
+    st.write(item[2])
+    st.caption("Scripture / publication context: "+item[3])
+    st.markdown("[Open the supporting publication]("+item[4]+")")
+    with st.expander("View all historical milestones"):
+        for date,title,detail,refs,url in milestones:
+            st.markdown("**"+date+" — "+title+"**")
+            st.write(detail)
+            st.caption(refs)
+            st.markdown("[Supporting publication]("+url+")")
+    st.info("Interpretive boundary: this timeline presents the published identification and its historical reasoning. It does not assign every modern country to a prophetic king, and it does not turn today’s treaty or strategic partners into a permanent prophetic roster.")
+
     st.divider()
     st.subheader("Daniel 12:1 — Worldwide setting")
     st.write("Daniel 12:1 specifically describes Michael standing up and a time of distress. This globe is a separate worldwide-context view; it does not claim that Daniel 12:1 itself names modern states or assigns each country to either king.")
