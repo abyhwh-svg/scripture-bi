@@ -70,3 +70,29 @@ def geopolitical_panel():
     st.info("Gray or mixed map colors describe uncertain or overlapping political relationships only. They do not indicate exemption from the broader prophetic application. Political governments and individual inhabitants must not be conflated.")
     st.markdown("**Research references:** Daniel 2:44; 11:40–45; 12:1; Revelation 12:9–12; 16:14,16; 19:19; Acts 10:34–35.")
     st.markdown("[Read the Bible passages](https://www.jw.org/en/library/bible/)")
+
+
+    st.divider()
+    st.subheader("Daniel 12:1 — Worldwide setting")
+    st.write("Daniel 12:1 specifically describes Michael standing up and a time of distress. This globe is a separate worldwide-context view; it does not claim that Daniel 12:1 itself names modern states or assigns each country to either king.")
+    world=go.Figure()
+    for label,codes,color in groups:
+        world.add_trace(go.Choropleth(
+            locations=codes,z=[1]*len(codes),locationmode="ISO-3",
+            colorscale=[[0,color],[1,color]],showscale=False,name=label,
+            showlegend=True,hovertemplate="%{location}<extra>"+label+"</extra>",
+            marker_line_width=.8,marker_line_color="#344354"))
+    world.update_geos(
+        projection_type="orthographic",
+        projection_rotation=dict(lon=0,lat=18),
+        showland=True,landcolor="#929aa2",
+        showcountries=True,countrycolor="#344354",countrywidth=.7,
+        showcoastlines=True,coastlinecolor="#344354",
+        showocean=True,oceancolor="#142b44",showframe=False)
+    world.update_layout(
+        height=570,margin=dict(l=0,r=0,t=0,b=0),
+        legend=dict(orientation="h",y=-.08),
+        transition=dict(duration=1100,easing="cubic-in-out"),
+        dragmode="pan")
+    st.plotly_chart(world,use_container_width=True,key="daniel_12_worldwide_context")
+    st.caption("This is a separate global overview from the rotating King of the North / King of the South / Allies focus map. Colors show the illustrative relationship categories described above; gray countries are not classified here.")
