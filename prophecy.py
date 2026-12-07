@@ -38,13 +38,8 @@ def prophecy_panel():
         st.write("Daniel 2:44; Psalm 37:29; Revelation 21:3–4 — Kingdom rule and restoration.")
         return
     if topic == "Woman":
-        passages = {"Future":[("Daniel 2:44","God's Kingdom replaces human kingdoms"),("Psalm 37:29","The righteous live on earth"),("Revelation 21:3–4","Death and suffering removed")],"Woman":[("Genesis 3:15","Promise concerning the woman and offspring"),("Galatians 3:16, 29","Christ and those belonging to him"),("Revelation 12:1–17","Symbolic woman and opposition"),("Revelation 20:1–10","Final defeat of Satan")]}[topic]
-        from globe import globe
-        globe(points=[],lat=32,lon=34,zoom=1)
-        for ref,description in passages:
-            with st.expander(ref):
-                st.write(description)
-        st.caption("Interpretive overview; symbolic events are not assigned physical coordinates.")
+        from woman_offspring import woman_offspring_panel
+        woman_offspring_panel(ROOT / "assets" / "prophecy" / "Woman.jpg")
         return
     if topic == "Alexander":
         from historical_globes import alexander_panel
