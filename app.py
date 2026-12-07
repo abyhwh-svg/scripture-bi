@@ -233,7 +233,9 @@ with map_panel:
         globe(points=markers,lat=center_lat,lon=center_lon,zoom=zoom)
     else:
         st.plotly_chart(fig, use_container_width=True)
-    st.caption("Drag to explore • scroll to zoom • switch to flat map. Gold star = selected focus. Hover over markers for details. Coordinates are approximate.")
+    if view == "Globe":
+        st.caption("Drag with a mouse or finger to turn the globe. It stays where you leave it. Select Rotate globe to resume spinning. Scroll or use + and − to zoom.")
+    st.caption("Gold star = selected focus. Hover over markers for details. Coordinates are approximate.")
 st.subheader("Entire Bible — horizontal chronology")
 from chronology import completion_range
 timeline = go.Figure()
