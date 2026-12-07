@@ -93,6 +93,45 @@ Ministry period|Ministry|Teaching and healing in Galilee|Matthew 4:12–25|Galil
 33 CE, Nisan 16|Resurrection and exaltation|Resurrection|Matthew 28:1–10; John 20:1–18|Jerusalem
 33 CE, forty days after resurrection|Resurrection and exaltation|Ascension|Acts 1:3–12|Mount of Olives"""
 
+EVIDENCE = """Offspring of the woman|Prophetic synthesis|Not a single earthly event
+Abraham's offspring|Explicit apostolic identification|Lineage testimony
+Judah's tribe|Genealogical connection|Lineage testimony
+David's heir|Explicit narrative connection|Gabriel's announcement
+Bethlehem|Explicit fulfillment|Birth in Bethlehem
+Virgin birth|Explicit fulfillment|Birth in Bethlehem
+Preparing the way|Explicit fulfillment|John's preparatory ministry
+Messiah's appearance|Chronological interpretation|Baptism and anointing
+Galilee ministry|Explicit fulfillment|Teaching and healing in Galilee
+Healing|Narrative parallel|Teaching and healing in Galilee
+Good news|Explicit self-application|Reading Isaiah in Nazareth
+Illustrations|Explicit fulfillment|Teaching and healing in Galilee
+Entry into Jerusalem|Explicit fulfillment|Entry into Jerusalem
+Betrayal|Explicit self-application|Final meal, arrest, trial and death
+Thirty silver pieces|Textual parallel|Final meal, arrest, trial and death
+Silence before accusers|Narrative parallel|Final meal, arrest, trial and death
+Suffering for sins|Apostolic application|Final meal, arrest, trial and death
+Garments divided|Explicit fulfillment|Final meal, arrest, trial and death
+Unbroken bones|Explicit fulfillment|Final meal, arrest, trial and death
+Pierced|Explicit fulfillment|Final meal, arrest, trial and death
+Buried with the rich|Narrative parallel|Burial
+Resurrection|Explicit apostolic identification|Resurrection
+Exaltation|Explicit apostolic identification|Heavenly exaltation
+High priest|Explicit apostolic identification|Continuing priesthood
+Kingdom authority|Prophetic synthesis|Heavenly kingship
+End of human rulership|Prophetic synthesis|Future
+Restored earth|Prophetic synthesis|Future
+Called out of Egypt|Explicit typological application|Flight to Egypt and return
+Children mourned|Explicit typological application|Children killed near Bethlehem
+Zeal for God's house|Explicit narrative connection|Temple cleansing
+Rejected stone|Explicit self-application|Temple teaching
+Hated without cause|Explicit self-application|Final meal, arrest, trial and death
+Shepherd struck|Explicit self-application|Final meal, arrest, trial and death
+Numbered with transgressors|Explicit self-application|Final meal, arrest, trial and death
+Offered sour wine|Narrative parallel|Final meal, arrest, trial and death
+Light to nations|Prophetic synthesis|Simeon's testimony and later preaching
+Prophet like Moses|Explicit apostolic identification|Peter's testimony
+Gentiles hope in him|Explicit apostolic identification|Paul's testimony"""
+
 def messiah_panel():
     st.header("Jesus Christ — the promised Messiah")
     st.caption("Preliminary scriptural cross-reference catalog. Status follows Christian and Jehovah's Witness interpretation; not independent historical verification.")
@@ -100,6 +139,9 @@ def messiah_panel():
     df = pd.read_csv(StringIO(RECORDS), sep="|", names=["Expectation","Hebrew Scriptures","Greek Scriptures","Status","Context"])
     meta = pd.read_csv(StringIO(METADATA), sep="|", names=["Expectation","Stage","Event region","Hebrew writer","Greek writer"])
     df = df.merge(meta, on="Expectation", validate="one_to_one")
+    evidence = pd.read_csv(StringIO(EVIDENCE), sep="|", names=["Expectation","Evidence type","Specific event"])
+    df = df.merge(evidence, on="Expectation", validate="one_to_one")
+    st.caption("Evidence types distinguish explicit biblical applications from parallels and interpretive synthesis. They do not indicate independent archaeological confirmation.")
     st.caption("Writer attributions follow traditional Bible book attributions where indicated. Regions are approximate event locations, not writing locations.")
     cols = st.columns(3)
     for col, status in zip(cols, ["Fulfilled","Continuing","Future"]):
@@ -109,6 +151,9 @@ def messiah_panel():
     stage = st.selectbox("Historical stage", ["All"] + list(df.Stage.unique()), key="messiah_stage")
     if stage != "All":
         rows = rows[rows.Stage == stage]
+    evidence_type = st.selectbox("Evidence type", ["All"] + sorted(df["Evidence type"].unique()), key="messiah_evidence")
+    if evidence_type != "All":
+        rows = rows[rows["Evidence type"] == evidence_type]
     places = {"Nazareth":(32.70,35.30),"Bethlehem":(31.70,35.20),"Jordan region":(31.84,35.55),"Galilee":(32.85,35.55),"Jerusalem":(31.78,35.23),"Egypt":(30.0,31.0)}
     counts = rows["Event region"].value_counts()
     mapped = [(name, places[name], int(count)) for name,count in counts.items() if name in places]
@@ -131,8 +176,12 @@ def messiah_panel():
         selected_event = events[events.Event == event].iloc[0]
         st.write(selected_event.Date + " — " + selected_event.Region)
         st.write(selected_event.Scriptures)
-        st.caption("Related expectations from the same stage (not necessarily fulfilled at this specific event):")
-        st.dataframe(rows[rows.Stage == selected_event.Stage][["Expectation","Hebrew Scriptures","Greek Scriptures","Status"]],hide_index=True,use_container_width=True)
+        st.caption("Directly linked expectations for this event:")
+        linked = rows[rows["Specific event"] == event]
+        if linked.empty:
+            st.caption("No specific fulfillment link in the current selection.")
+        else:
+            st.dataframe(linked[["Expectation","Hebrew Scriptures","Greek Scriptures","Evidence type","Status"]],hide_index=True,use_container_width=True)
     else:
         st.info("No earthly events in the selected stage.")
     with st.expander("Gospel writing chronology — separate from event dates"):
@@ -147,6 +196,8 @@ def messiah_panel():
             st.write(r.Context)
             st.write("Stage: " + r.Stage + " | Event region: " + r["Event region"])
             st.write("Writers: " + r["Hebrew writer"] + " → " + r["Greek writer"])
+            st.write("Evidence type: " + r["Evidence type"])
+            st.write("Specific event or testimony: " + r["Specific event"])
             st.caption(r.Status)
     st.download_button("Download Messiah research CSV", df.to_csv(index=False), "messiah_research.csv", "text/csv", key="messiah_csv")
     st.subheader("Christ's existence and responsibilities")
