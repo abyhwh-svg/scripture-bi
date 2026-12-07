@@ -222,6 +222,61 @@ def geopolitical_panel():
     st.info("Keep political membership evidence separate from prophetic interpretation. Treaty membership, strategic partnership, military cooperation and diplomatic alignment are different categories.")
 
     st.divider()
+    st.subheader("Compare historical membership with today's political map")
+    st.caption("This comparison is a political-history aid, not a prophetic identification tool. It compares the selected treaty milestone with the current relationship categories above.")
+    compare_choice=st.radio("Present-day comparison",[
+        "NATO / King of the South relationship category",
+        "CSTO and Russia-linked treaty category",
+        "Strategic cooperation and independent alignments"
+    ],horizontal=False,key="history_current_comparison")
+    if compare_choice=="NATO / King of the South relationship category":
+        current_codes=["USA","GBR","ALB","BEL","BGR","CAN","HRV","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","ISL","ITA","LVA","LTU","LUX","MNE","NLD","MKD","NOR","POL","PRT","ROU","SVK","SVN","ESP","SWE","TUR","AUS","JPN","KOR","PHL","THA"]
+        current_title="Selected current US/NATO treaty relationships"
+        current_color="#b94b55"
+    elif compare_choice=="CSTO and Russia-linked treaty category":
+        current_codes=["RUS","BLR","KAZ","KGZ","TJK","PRK"]
+        current_title="Selected current Russia-linked treaty relationships"
+        current_color="#426eae"
+    else:
+        current_codes=["CHN","IRN","IND"]
+        current_title="Selected strategic / independent relationships"
+        current_color="#8ca9c9"
+    old_codes=event[3]
+    old_col,new_col=st.columns(2)
+    with old_col:
+        st.markdown("**Historical selection — "+selected_event+"**")
+        old_fig=go.Figure(go.Choropleth(
+            locations=old_codes,z=[1]*len(old_codes),locationmode="ISO-3",
+            colorscale=[[0,"#b58c55"],[1,"#b58c55"]],showscale=False,
+            marker_line_color="#f3dfad",marker_line_width=1.1,
+            hovertemplate="%{location}<extra>"+event[1]+"</extra>"))
+        old_fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon=30,lat=35),
+            showland=True,landcolor="#929aa2",showcountries=True,countrycolor="#344354",
+            showocean=True,oceancolor="#142b44",showframe=False)
+        old_fig.update_layout(height=340,margin=dict(l=0,r=0,t=0,b=0),
+            paper_bgcolor="#0a1725",font_color="#eee4ce")
+        st.plotly_chart(old_fig,use_container_width=True,key="compare_old_globe")
+        st.caption("Membership / treaty parties at the selected historical milestone.")
+    with new_col:
+        st.markdown("**Present-day selected relationships**")
+        new_fig=go.Figure(go.Choropleth(
+            locations=current_codes,z=[1]*len(current_codes),locationmode="ISO-3",
+            colorscale=[[0,current_color],[1,current_color]],showscale=False,
+            marker_line_color="#f3dfad",marker_line_width=1.1,
+            hovertemplate="%{location}<extra>"+current_title+"</extra>"))
+        new_fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon=30,lat=35),
+            showland=True,landcolor="#929aa2",showcountries=True,countrycolor="#344354",
+            showocean=True,oceancolor="#142b44",showframe=False)
+        new_fig.update_layout(height=340,margin=dict(l=0,r=0,t=0,b=0),
+            paper_bgcolor="#0a1725",font_color="#eee4ce")
+        st.plotly_chart(new_fig,use_container_width=True,key="compare_current_globe")
+        st.caption(current_title+". This is not a complete alliance roster.")
+    shared=sorted(set(old_codes).intersection(current_codes))
+    st.write("Countries appearing in both selected lists: "+(", ".join(shared) if shared else "None in these selected lists."))
+    st.caption("A country's appearance in both lists only indicates overlapping geography or membership in the two selected datasets. It does not establish that its political role or prophetic interpretation remained unchanged.")
+
+
+    st.divider()
     st.subheader("Daniel 12:1 — Worldwide setting")
     st.write("Daniel 12:1 specifically describes Michael standing up and a time of distress. This globe is a separate worldwide-context view; it does not claim that Daniel 12:1 itself names modern states or assigns each country to either king.")
     world=go.Figure()
