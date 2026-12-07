@@ -52,6 +52,66 @@ def geopolitical_panel():
         }
         selected_country=st.selectbox("Choose a highlighted country",list(country_profiles.keys()),key="prophecy_country_profile")
         selected_iso,selected_category,selected_distinction,selected_source=country_profiles[selected_country]
+
+        relationship_history = {
+            "Russia": [
+                ("1992","Collective Security Treaty signed","Multilateral security treaty; later developed into the CSTO.","https://en.odkb-csto.org/25years/"),
+                ("2002","CSTO established","The Collective Security Treaty was reorganized into an international organization.","https://en.odkb-csto.org/25years/"),
+                ("2024-06-19","Russia–North Korea treaty signed","Comprehensive Strategic Partnership Treaty signed in Pyongyang.","https://en.yna.co.kr/view/AEN20241205000900315"),
+                ("2024-12-04","Russia–North Korea treaty entered into force","The treaty's entry into force was announced following exchange of ratification instruments.","https://en.yna.co.kr/view/AEN20241205000900315")
+            ],
+            "United States": [
+                ("1949-04-04","North Atlantic Treaty signed","The United States was one of the 12 founding signatories.","https://www.nato.int/en/about-us/organization/founding-treaty"),
+                ("1949-08-24","North Atlantic Treaty entered into force","The treaty established the collective-defence framework of NATO.","https://2021-2025.state.gov/north-atlantic-treaty"),
+                ("1951-09 / 1952-04","Japan–US Security Treaty","Signed in September 1951 and entered into force in April 1952; superseded by the 1960 treaty.","https://www.mod.go.jp/en/publ/w_paper/wp2024/DOJ2024_EN-Reference.pdf"),
+                ("1953-10-01 / 1954-11-17","US–Republic of Korea Mutual Defense Treaty","Signed in 1953; entered into force in 1954.","https://treaties.un.org/Pages/showDetails.aspx?objid=0800000280146bb3")
+            ],
+            "United Kingdom": [
+                ("1949-04-04","North Atlantic Treaty signed","The United Kingdom was one of the 12 founding signatories.","https://www.nato.int/en/about-us/organization/founding-treaty"),
+                ("1949-08-24","North Atlantic Treaty entered into force","The treaty established the collective-defence framework of NATO.","https://2021-2025.state.gov/north-atlantic-treaty")
+            ],
+            "Belarus": [
+                ("1993","Joined the Collective Security Treaty","Belarus joined the original treaty framework.","https://en.odkb-csto.org/25years/"),
+                ("2002","CSTO established","Belarus became one of the organization’s founding members.","https://en.odkb-csto.org/25years/")
+            ],
+            "Kazakhstan": [
+                ("1992","Collective Security Treaty signed","Kazakhstan was one of the original signatories.","https://en.odkb-csto.org/25years/"),
+                ("2002","CSTO established","The treaty framework was reorganized as the CSTO.","https://en.odkb-csto.org/25years/")
+            ],
+            "Kyrgyzstan": [
+                ("1992","Collective Security Treaty signed","Kyrgyzstan was one of the original signatories.","https://en.odkb-csto.org/25years/"),
+                ("2002","CSTO established","The treaty framework was reorganized as the CSTO.","https://en.odkb-csto.org/25years/")
+            ],
+            "Tajikistan": [
+                ("1992","Collective Security Treaty signed","Tajikistan was one of the original signatories.","https://en.odkb-csto.org/25years/"),
+                ("2002","CSTO established","The treaty framework was reorganized as the CSTO.","https://en.odkb-csto.org/25years/")
+            ],
+            "North Korea": [
+                ("2024-06-19","Russia–North Korea treaty signed","Comprehensive Strategic Partnership Treaty signed in Pyongyang.","https://en.yna.co.kr/view/AEN20241205000900315"),
+                ("2024-12-04","Russia–North Korea treaty entered into force","The treaty includes a mutual-assistance provision in the event of armed attack.","https://en.yna.co.kr/view/AEN20241205000900315")
+            ],
+            "China": [
+                ("2001-07-16","China–Russia Treaty of Good-Neighborliness and Friendly Cooperation signed","A bilateral treaty setting out principles for long-term cooperation; it is not a NATO- or CSTO-style collective-defence membership.","https://www.fmprc.gov.cn/eng/zy/gb/202405/t20240531_11367098.html")
+            ],
+            "Iran": [],
+            "India": [],
+            "Germany": [
+                ("1955-05-05","West Germany joined NATO","The Federal Republic of Germany joined NATO; this is distinct from Nazi Germany's wartime government.","https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10"),
+                ("1990-10-03","German reunification","The former East German territory became part of the unified Federal Republic; modern Germany's status is not Nazi Germany's historical role.","https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10")
+            ]
+        }
+
+        with st.expander("Historical treaty and relationship record for "+selected_country):
+            history=relationship_history.get(selected_country,[])
+            if history:
+                for date,title,detail,url in history:
+                    st.markdown("**"+date+" — "+title+"**")
+                    st.write(detail)
+                    st.markdown("[Supporting record]("+url+")")
+            else:
+                st.write("No dated treaty milestones have been added to this profile yet. The map's strategic or independent relationship label should not be mistaken for a formal treaty.")
+            st.caption("Dates distinguish signature from entry into force where known. A treaty record describes a political relationship; it does not by itself establish a prophetic identity.")
+
         active={"north":[0,3,4,5],"south":[1,2,6,7],"allies":[3,4,5,6,7],"all":list(range(len(groups)))}[focus]
         for i,(label,codes,color) in enumerate(groups):
             if i not in active:
