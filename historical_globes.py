@@ -23,7 +23,30 @@ def alexander_panel():
         for name,color,coords in REGIONS:
             territory(fig,name,color,coords)
     if manuscripts:
-        fig.add_trace(go.Scattergeo(lon=[29.92,35.46,35.46,35.23],lat=[31.2,31.74,31.74,31.78],text=["Alexandria — Greek translation tradition","Qumran — Sirach fragments","Qumran — Enoch and Jubilees fragments","Jerusalem — Maccabean historical setting"],mode="markers",marker=dict(size=10,color=["#c084fc","#4ade80","#4ade80","#e8c98d"]),name="Writings and historical context",hovertemplate="%{text}<extra></extra>"))
+        import pandas as pd
+        from pathlib import Path
+        catalog=pd.read_csv(Path(__file__).with_name("writing_catalog.csv"),sep="|")
+        catalog=catalog[catalog.Department=="Jewish"]
+        choice=st.selectbox("Highlight an ancient writing",["All ancient writings"]+catalog.Writing.tolist(),key="alexander_writing")
+        locations=[
+            ("Greek translation tradition","Alexandria",31.2,29.92,"Translation","#c084fc"),
+            ("Sirach","Qumran",31.74,35.46,"Manuscript discovery","#4ade80"),
+            ("1 Enoch","Qumran",31.74,35.46,"Manuscript discovery","#4ade80"),
+            ("Jubilees","Qumran",31.74,35.46,"Manuscript discovery","#4ade80"),
+            ("1 Maccabees","Jerusalem",31.78,35.23,"Narrative setting","#e8c98d"),
+            ("2 Maccabees","Jerusalem",31.78,35.23,"Narrative setting","#e8c98d"),
+            ("Sirach","Jerusalem",31.78,35.23,"Probable composition context","#60a5fa")]
+        if choice!="All ancient writings":
+            for label,value in catalog[catalog.Writing==choice].iloc[0].items():
+                if label not in ("Department","Writing"):
+                    st.write(f"**{label}:** {value}")
+            locations=[p for p in locations if p[0]==choice]
+        if not locations:
+            st.info("No sufficiently established location in this preliminary catalog.")
+        for kind in dict.fromkeys(p[4] for p in locations):
+            group=[p for p in locations if p[4]==kind]
+            fig.add_trace(go.Scattergeo(lat=[p[2] for p in group],lon=[p[3] for p in group],text=[p[0]+" — "+p[1]+" — "+kind for p in group],mode="markers",marker=dict(size=12,color=group[0][5],line=dict(color="white",width=1)),name=kind,hovertemplate="%{text}<extra></extra>"))
+        st.caption("Writing locations may postdate the displayed empire. Markers are preliminary historical associations, not evidence of simultaneous events.")
     base(fig)
     st.plotly_chart(fig,use_container_width=True,key="alexander_spherical")
     st.warning("Territories are hand-drawn schematic approximations, not verified historical boundaries. Successor kingdoms emerged through decades of conflict; the four-color view is not a simultaneous division in 323 BCE.")
