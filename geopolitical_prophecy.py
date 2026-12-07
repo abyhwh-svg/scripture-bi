@@ -104,6 +104,47 @@ def geopolitical_panel():
     st.write(item[2])
     st.caption("Scripture / publication context: "+item[3])
     st.markdown("[Open the supporting publication]("+item[4]+")")
+    historical_views = {
+        "World War I era": ("Anglo-American partnership", ["USA","GBR"], -45, 35,
+            "The map focuses on Britain and the United States. Borders are modern reference outlines, not a reconstruction of 1914 borders."),
+        "World War II": ("Nazi Germany in Europe", ["DEU"], 15, 51,
+            "The map focuses on Germany as the historical occupant described in the cited Witness explanation. Modern country borders are used only as geographic reference."),
+        "After World War II": ("Soviet Union and rival powers", ["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"], 60, 52,
+            "The highlighted modern states approximate the territory of the former Soviet Union; they are not a historical border layer. NATO is discussed in the historical explanation, not mapped as a complete historical membership roster."),
+        "1991": ("Former Soviet region", ["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"], 60, 52,
+            "The highlighted countries are present-day successor states in the former Soviet region, not a claim that they shared one policy after 1991."),
+        "2017": ("Russia", ["RUS"], 90, 58,
+            "The focus is Russia in connection with the 2017 ban described in the cited publication."),
+        "2018": ("Russia and its allies — current identification", ["RUS","BLR"], 70, 55,
+            "This geographic focus illustrates the published identification made in 2018. It is not an exhaustive or permanent roster of allies."),
+        "2023–2025 published explanations": ("Current identifications — both leading powers", ["RUS","BLR","USA","GBR"], 5, 35,
+            "The focus includes Russia and the Anglo-American World Power. Present-day alliance categories above remain separate from this historical interpretation.")
+    }
+    view_title, view_codes, view_lon, view_lat, view_note = historical_views[chosen]
+    st.markdown("**Historical globe focus: " + view_title + "**")
+    historical_fig = go.Figure()
+    historical_fig.add_trace(go.Choropleth(
+        locations=view_codes, z=[1] * len(view_codes), locationmode="ISO-3",
+        colorscale=[[0,"#4b78b8"],[1,"#4b78b8"]], showscale=False,
+        marker_line_color="#f3dfad", marker_line_width=1.2,
+        name=view_title, hovertemplate="%{location}<extra>" + view_title + "</extra>"
+    ))
+    historical_fig.update_geos(
+        projection_type="orthographic",
+        projection_rotation=dict(lon=view_lon,lat=view_lat),
+        showland=True,landcolor="#929aa2",
+        showcountries=True,countrycolor="#344354",countrywidth=.65,
+        showocean=True,oceancolor="#142b44",
+        showcoastlines=True,coastlinecolor="#344354",showframe=False
+    )
+    historical_fig.update_layout(
+        height=480,margin=dict(l=0,r=0,t=0,b=0),
+        paper_bgcolor="#0a1725",font_color="#eee4ce",
+        transition=dict(duration=1100,easing="cubic-in-out")
+    )
+    st.plotly_chart(historical_fig,use_container_width=True,key="historical_kings_globe_"+str(labels.index(chosen)))
+    st.caption(view_note + " Select another timeline period above to change the globe's focus.")
+
     with st.expander("View all historical milestones"):
         for date,title,detail,refs,url in milestones:
             st.markdown("**"+date+" — "+title+"**")
