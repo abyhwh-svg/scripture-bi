@@ -141,6 +141,13 @@ def messiah_panel():
     df = df.merge(meta, on="Expectation", validate="one_to_one")
     evidence = pd.read_csv(StringIO(EVIDENCE), sep="|", names=["Expectation","Evidence type","Specific event"])
     df = df.merge(evidence, on="Expectation", validate="one_to_one")
+    book_dates = {"Genesis":"1513 BCE","Exodus":"1512 BCE","Deuteronomy":"1473 BCE","2 Samuel":"c. 1040 BCE","Psalm":"c. 460 BCE (collection completion)","Isaiah":"after 732 BCE","Jeremiah":"580 BCE","Daniel":"c. 536 BCE","Hosea":"after 745 BCE","Micah":"before 717 BCE","Zechariah":"518 BCE","Malachi":"after 443 BCE"}
+    testimony_dates = {"Matthew":"c. 41 CE","Mark":"c. 60–65 CE","Luke":"c. 56–58 CE","John":"c. 98 CE","Acts":"c. 61 CE","Romans":"c. 56 CE","Galatians":"c. 50–52 CE","Hebrews":"c. 61 CE","1 Peter":"c. 62–64 CE","Revelation":"c. 96 CE"}
+    def dates_for(refs, dates):
+        return "; ".join(book + ": " + date for book,date in dates.items() if any(ref.strip().startswith(book+" ") for ref in refs.split(";")))
+    df["Hebrew book completion"] = df["Hebrew Scriptures"].map(lambda refs: dates_for(refs,book_dates))
+    df["Greek book completion"] = df["Greek Scriptures"].map(lambda refs: dates_for(refs,testimony_dates))
+    df.loc[df.Expectation == "David's heir","Hebrew writer"] = "Gad; Nathan (NWT book attribution)"
     st.caption("Evidence types distinguish explicit biblical applications from parallels and interpretive synthesis. They do not indicate independent archaeological confirmation.")
     st.caption("Writer attributions follow traditional Bible book attributions where indicated. Regions are approximate event locations, not writing locations.")
     cols = st.columns(3)
@@ -196,10 +203,17 @@ def messiah_panel():
             st.write(r.Context)
             st.write("Stage: " + r.Stage + " | Event region: " + r["Event region"])
             st.write("Writers: " + r["Hebrew writer"] + " → " + r["Greek writer"])
+            st.write("Hebrew book completion: " + r["Hebrew book completion"])
+            st.write("Greek book completion: " + r["Greek book completion"])
+            st.caption("Book completion is not necessarily the date the individual prophecy was spoken or first written.")
             st.write("Evidence type: " + r["Evidence type"])
             st.write("Specific event or testimony: " + r["Specific event"])
             st.caption(r.Status)
     st.download_button("Download Messiah research CSV", df.to_csv(index=False), "messiah_research.csv", "text/csv", key="messiah_csv")
+    with st.expander("Compare book completion with earthly fulfillment"):
+        st.caption("Elapsed years from book completion, not original prophecy. No year zero.")
+        st.table(pd.DataFrame([["Micah","before 717 BCE","2 BCE","more than 715 years"],["Daniel","c. 536 BCE","29 CE","about 564 years"],["Zechariah","518 BCE","33 CE","550 years"]],columns=["Book","Completion","Selected event year","Elapsed interval"]))
+        st.link_button("Official Bible book table","https://wol.jw.org/en/wol/d/r1/lp-e/1001070071")
     st.subheader("Christ's existence and responsibilities")
     for title, refs in [
         ("Prehuman existence","John 1:1–3; Colossians 1:15–17; John 17:5"),
