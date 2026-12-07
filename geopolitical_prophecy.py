@@ -5,13 +5,17 @@ def geopolitical_panel():
     st.subheader("King of the north and king of the south")
     st.caption("Illustrative geopolitical layer; not a live or exhaustive alliance register. Prophetic identification follows Jehovah's Witness interpretation. Political relationships are not themselves prophetic identifications.")
     st.markdown("**Interactive relationship chart — select a node to focus the globe**")
-    nodes = [("🔴 King of the north", "north"), ("🔵 King of the south", "south"), ("🟣 Overlapping partners", "mixed"), ("⚪ Other governments", "other"), ("🌐 All human rulership", "all")]
+    nodes = [("🔴 King of the north", "north"), ("🔵 King of the south", "south"), ("🌐 Allying governments", "allies")]
     if "prophecy_globe_focus" not in st.session_state:
         st.session_state.prophecy_globe_focus = "all"
-    for col,(label,value) in zip(st.columns(5),nodes):
+    if st.session_state.prophecy_globe_focus not in ("north","south","allies","all"):
+        st.session_state.prophecy_globe_focus="all"
+    for col,(label,value) in zip(st.columns(3),nodes):
         with col:
             if st.button(label,key="focus_"+value,use_container_width=True):
                 st.session_state.prophecy_globe_focus=value
+    if st.button("All human political rulership — worldwide view",key="focus_all",use_container_width=True):
+        st.session_state.prophecy_globe_focus="all"
     focus=st.session_state.prophecy_globe_focus
     st.caption("Daniel 11:40–45 → associated powers → Daniel 2:44 and Revelation 16:14,16 (worldwide scope)")
     left,center,right=st.columns([1,3,1])
@@ -30,18 +34,18 @@ def geopolitical_panel():
             ("Overlapping strategic partnerships — India",["IND"],"#a98bb8"),
             ("Other NATO members",["ALB","BEL","BGR","CAN","HRV","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","ISL","ITA","LVA","LTU","LUX","MNE","NLD","MKD","NOR","POL","PRT","ROU","SVK","SVN","ESP","SWE","TUR"],"#90b9ed"),
             ("Selected US treaty allies outside NATO",["AUS","JPN","KOR","PHL","THA"],"#b9d9fa")]
-        active={"north":[0,2,3],"south":[1,5,6],"mixed":[4],"other":[],"all":list(range(len(groups)))}[focus]
+        active={"north":[0,2,3],"south":[1,5,6],"allies":[2,3,4,5,6],"all":list(range(len(groups)))}[focus]
         for i,(label,codes,color) in enumerate(groups):
             if i not in active:
                 color="#555d69"
             fig.add_trace(go.Choropleth(locations=codes,z=[1]*len(codes),locationmode="ISO-3",colorscale=[[0,color],[1,color]],showscale=False,showlegend=True,name=label,hovertemplate="%{location}<extra>"+label+"</extra>",marker_line_width=.5))
-        fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon={"north":85,"south":-55,"mixed":78,"other":0,"all":0}[focus],lat=25),showland=True,landcolor="#a5a5a5",showcountries=True,countrycolor="#777777",showocean=True,oceancolor="#142b44",showframe=False)
+        fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon={"north":85,"south":-55,"allies":0,"all":0}[focus],lat=25),showland=True,landcolor="#a5a5a5",showcountries=True,countrycolor="#777777",showocean=True,oceancolor="#142b44",showframe=False)
         fig.update_layout(height=600,margin=dict(l=0,r=0,t=0,b=0),legend=dict(orientation="h",y=-.08),dragmode="pan")
         st.plotly_chart(fig,use_container_width=True,key="daniel_global_globe_"+focus)
         if focus == "all":
             st.info("Worldwide scope includes all governments, including unclassified countries; colors describe relationships, not exemption.")
-        elif focus == "other":
-            st.info("Other governments remain within the broader prophetic scope. Gray indicates unclassified relationships.")
+        elif focus == "allies":
+            st.info("Allying governments include associated powers and overlapping partnerships. Unclassified governments remain within the broader prophetic scope; gray does not imply an alliance.")
         st.caption("Drag to rotate the globe. Gray indicates countries not classified in this illustrative selection. Membership and partnership details require current verification; India maintains strategic partnerships with both Russia and the United States.")
         st.markdown("**Relationship evidence:** [India–Russia partnership (2025)](https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156315&lang=1&reg=3) · [India’s multiple defence partnerships (2026)](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2273854&lang=2&reg=48) · [China, Russia, Iran and North Korea (2025)](https://www.uscc.gov/annual-report/2025/chapter-3-axis-of-autocracy)")
     with right:
