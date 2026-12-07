@@ -16,14 +16,17 @@ Latter-day Saint|Doctrine and Covenants|1835|Kirtland, Ohio, USA|41.63|-81.36|Tr
 Latter-day Saint|Pearl of Great Price|1851|Liverpool, United Kingdom|53.41|-2.99|Translation or publication|First compilation published by Franklin D. Richards."""
 COLORS={"Translation or publication":"#c084fc","Manuscript discovery":"#4ade80","Traditional composition context":"#94a3b8"}
 
-def additional_map():
+def additional_map(collection=None):
     st.header("Additional Writings — historical and religious research")
     st.write("Historical and religious writings that various systems regard as sacred or authoritative, but which are not recognized as inspired by Almighty God within this website's 66-book biblical framework. Included for historical research, not as inspired Scripture.")
     st.caption("Religious communities differ in their beliefs about inspiration. Traditional claims, physical discoveries and documented publication are distinct. Preliminary catalog; individual source verification pending.")
     data=pd.read_csv(StringIO(RECORDS),sep="|")
     data["Tradition"] = data["Collection"].replace({"Christendom":"Catholic and Orthodox historical context","Latter-day Saint":"Latter-day Saints — Mormonism"})
     data["Collection"] = data["Collection"].replace({"Latter-day Saint":"Christendom"})
-    collection=st.selectbox("Religious collection",["All","Christendom","Islam","Other ancient writings"],key="additional_collection")
+    data.loc[data["Writing or manuscript"].str.contains("Enoch|Sirach|Greek translation"),"Collection"]="Jewish"
+    data.loc[data["Writing or manuscript"].str.contains("Nag Hammadi"),"Collection"]="Christendom"
+    if collection is None:
+        collection=st.selectbox("Religious collection",["All","Christendom","Islam","Jewish"],key="additional_collection")
     rows=data if collection=="All" else data[data.Collection==collection]
     if collection=="Christendom":
         tradition=st.selectbox("Christian tradition",["All"]+rows.Tradition.unique().tolist(),key="additional_tradition")
@@ -37,9 +40,38 @@ def additional_map():
     st.plotly_chart(fig,use_container_width=True,key="additional_world_map")
     st.dataframe(rows.drop(columns=["Latitude","Longitude"]),hide_index=True,use_container_width=True)
     st.download_button("Download historical locations",rows.to_csv(index=False),"additional_writings_locations.csv","text/csv")
-    with st.expander("Other writings to research"):
+    if collection=="All":
+      with st.expander("Other writings to research"):
         st.write("Christendom: Tobit, Judith, Wisdom, Sirach, Baruch, Maccabees, Greek additions to Daniel and Esther, Psalm 151.")
         st.write("Other ancient writings: Enoch, Jubilees, Gospel of Thomas, Gospel of Judas, Gospel of Peter, Gospel of Mary.")
         st.write("Islam: Quran, Hadith collections and early biographies of Muhammad.")
         st.write("Christendom — Latter-day Saints (Mormonism): Book of Mormon, Doctrine and Covenants, Pearl of Great Price.")
         st.caption("Unverified or unknown locations are not plotted.")
+
+DEPARTMENTS={
+"Jewish":("JEWISH WRITINGS","Enoch • Jubilees • Sirach • ancient Jewish literature"),
+"Christendom":("CHRISTENDOM'S WRITINGS","Catholic and Orthodox additional books • noncanonical Gospels • Book of Mormon and related writings"),
+"Islam":("ISLAMIC WRITINGS","Quran • Hadith collections • early Islamic biographies")
+}
+
+def additional_departments():
+    st.header("Additional Writings")
+    st.write("Historical and religious writings outside the 66-book inspired biblical canon used by Scripture.")
+    selected=st.session_state.get("additional_department")
+    if selected not in DEPARTMENTS:
+        st.markdown("**Choose one of the three collections below.**")
+        for col,(key,(label,description)) in zip(st.columns(3),DEPARTMENTS.items()):
+            with col:
+                if st.button(label,key="department_"+key,type="primary",use_container_width=True):
+                    st.session_state.additional_department=key
+                    st.rerun()
+                st.write(description)
+        return None
+    if st.button("← RETURN TO ADDITIONAL WRITINGS",key="department_return",type="primary",use_container_width=True):
+        st.session_state.additional_department=None
+        st.rerun()
+    st.subheader(DEPARTMENTS[selected][0])
+    st.write(DEPARTMENTS[selected][1])
+    st.caption("Some ancient Jewish writings were later adopted by Christian traditions; categories describe research context, not exclusive ownership.")
+    additional_map(selected)
+    return selected
