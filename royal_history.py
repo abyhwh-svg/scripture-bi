@@ -7,16 +7,17 @@ JUDAH = "Rehoboam,Abijah,Asa,Jehoshaphat,Jehoram,Ahaziah,Athaliah,Jehoash,Amazia
 def royal_history_panel():
     st.subheader("Israel and Judah — royal history")
     st.caption("Schematic territories, not surveyed historical borders. Boundaries changed over time.")
+    from historical_globes import base, territory
+    kingdom=st.radio("Kingdom",["Israel","Judah"],horizontal=True,key="royal_kingdom")
     fig=go.Figure()
-    for name,x,y,color in [
-        ("Israel",[0,2,3,2.5,1,0,0],[3,3.2,5,7,7.5,5,3],"#438dbd"),
-        ("Judah",[0,1,2.5,2,1,-0.5,0],[3,3,3.2,1.5,0,0.5,3],"#b68a36")]:
-        fig.add_trace(go.Scatter(x=x,y=y,fill="toself",mode="lines+markers",name=name,line=dict(color=color),fillcolor=color,hoveron="fills+points",hoverinfo="name"))
-    fig.update_layout(height=360,clickmode="event+select",dragmode="select",xaxis=dict(visible=False),yaxis=dict(visible=False,scaleanchor="x"),margin=dict(l=5,r=5,t=5,b=5))
-    selection=st.plotly_chart(fig,on_select="rerun",key="royal_map",selection_mode="points")
-    points=selection.selection.points
-    initial=int(points[0].get("curve_number",0)) if points else 0
-    kingdom=st.radio("Kingdom",["Israel","Judah"],index=min(initial,1),horizontal=True,key="royal_kingdom_"+str(initial))
+    for name,coords,color in [
+        ("Israel",[(34.9,32),(35.1,33.2),(35.7,33.2),(36,32.4),(35.5,31.85),(35,31.9),(34.9,32)],"#438dbd"),
+        ("Judah",[(35,31.9),(35.5,31.85),(35.45,31.1),(35,30.7),(34.6,31.2),(35,31.9)],"#b68a36")]:
+        territory(fig,name,color if name==kingdom else "#777d85",coords)
+    fig.add_trace(go.Scattergeo(lon=[35.23,35.19],lat=[31.78,32.28],text=["Jerusalem — Judah","Samaria — Israel"],mode="markers+text",textposition="top center",marker=dict(size=9,color="#fff1bb"),name="Royal capitals"))
+    base(fig,35,32)
+    fig.update_geos(projection_scale=7)
+    st.plotly_chart(fig,use_container_width=True,key="royal_spherical")
     ruler=st.selectbox("Ruler",ISRAEL if kingdom=="Israel" else JUDAH,key="ruler_"+kingdom)
     st.write("Selected ruler:",ruler)
     st.caption("Royal accounts: 1 and 2 Kings; for Judah also 2 Chronicles. Individual reign profiles are pending.")
