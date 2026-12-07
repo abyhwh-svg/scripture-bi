@@ -84,6 +84,47 @@ def geopolitical_panel():
         st.write("Gray means this map does not assign the country to one of these selected relationship categories. It does not mean neutral, uninvolved, or outside the worldwide scope of the prophecy discussion.")
         st.caption("These are present-day political relationship categories, not direct identifications stated by Daniel. Membership and treaty status should be checked against current official records before publication.")
 
+
+    st.divider()
+    st.subheader("Country research profiles")
+    st.caption("Choose a country to see its current map category, the type of relationship represented, and a source trail. These are selected research profiles, not an exhaustive diplomatic database.")
+    country_profiles = {
+        "Russia": ("RUS","King of the North — current identification in published Jehovah’s Witness interpretation; also a CSTO founding member and party to the 2024 treaty with North Korea.","Prophetic identification is a religious interpretation. Treaty membership and bilateral agreements are separate, verifiable political facts.","https://en.odkb-csto.org/25years/"),
+        "United States": ("USA","King of the South — part of the Anglo-American World Power in published Jehovah’s Witness interpretation; NATO founding member and treaty ally of several Indo-Pacific states.","The prophetic designation is an interpretation; NATO and bilateral treaty relationships are political facts.","https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10"),
+        "United Kingdom": ("GBR","Part of the Anglo-American World Power in published Jehovah’s Witness interpretation; NATO founding member.","The prophetic designation is an interpretation; NATO membership is a political fact.","https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10"),
+        "Belarus": ("BLR","CSTO member and a close Russian security partner; shown in the map's lighter-blue treaty category.","CSTO membership is distinct from being identified as the King of the North itself.","https://en.odkb-csto.org/25years/"),
+        "Kazakhstan": ("KAZ","CSTO member; shown in the treaty-framework category rather than as the leading power.","Membership does not mean identical foreign policy on every issue.","https://en.odkb-csto.org/25years/"),
+        "Kyrgyzstan": ("KGZ","CSTO member; shown in the treaty-framework category.","Membership does not itself establish a prophetic identity.","https://en.odkb-csto.org/25years/"),
+        "Tajikistan": ("TJK","CSTO member; shown in the treaty-framework category.","Membership does not itself establish a prophetic identity.","https://en.odkb-csto.org/25years/"),
+        "North Korea": ("PRK","Party to the Russia–North Korea Comprehensive Strategic Partnership Treaty signed in June 2024 and in force from December 2024.","A bilateral treaty relationship is not the same as CSTO membership or a direct prophetic identification.","https://en.yna.co.kr/view/AEN20241205000900315"),
+        "China": ("CHN","Shown as a strategic-cooperation relationship in the illustrative map, not as a member of the CSTO or NATO.","Strategic cooperation is not automatically a mutual-defence treaty or exclusive alignment.","https://www.uscc.gov/annual-report/2025/chapter-3-axis-of-autocracy"),
+        "Iran": ("IRN","Shown as a strategic-cooperation relationship in the illustrative map.","This category does not mean Iran belongs to a single formal mutual-defence bloc with Russia.","https://www.uscc.gov/annual-report/2025/chapter-3-axis-of-autocracy"),
+        "India": ("IND","Shown separately as an independently multi-aligned state with significant relationships with both Russia and the United States.","India is not classified here as an exclusive member of either political camp.","https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156315&lang=1&reg=3"),
+        "Germany": ("DEU","NATO member; the historical timeline separately discusses Nazi Germany's role in the published interpretation during World War II.","Present-day Germany and Nazi Germany are different historical political entities; modern borders are not a substitute for historical borders.","https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10")
+    }
+    selected_country=st.selectbox("Select a country profile",list(country_profiles.keys()),key="prophecy_country_profile")
+    iso,category,distinction,source=country_profiles[selected_country]
+    pleft,pright=st.columns([1,2])
+    with pleft:
+        profile_fig=go.Figure(go.Choropleth(
+            locations=[iso],z=[1],locationmode="ISO-3",
+            colorscale=[[0,"#b58c55"],[1,"#b58c55"]],showscale=False,
+            marker_line_color="#f3dfad",marker_line_width=1.5,
+            hovertemplate="%{location}<extra>"+selected_country+"</extra>"))
+        profile_fig.update_geos(projection_type="orthographic",
+            projection_rotation=dict(lon=25,lat=30),showland=True,
+            landcolor="#929aa2",showcountries=True,countrycolor="#344354",
+            showocean=True,oceancolor="#142b44",showframe=False)
+        profile_fig.update_layout(height=300,margin=dict(l=0,r=0,t=0,b=0),
+            paper_bgcolor="#0a1725")
+        st.plotly_chart(profile_fig,use_container_width=True,key="country_profile_globe_"+iso)
+    with pright:
+        st.markdown("### "+selected_country)
+        st.write(category)
+        st.info(distinction)
+        st.markdown("**Source trail:** [Open supporting source]("+source+")")
+        st.caption("Profile scope: one selected relationship category and a limited source trail. Confirm current status against official records before treating this as a complete or live diplomatic profile.")
+
     st.divider()
     st.subheader("Historical progression — how the two roles developed")
     st.caption("This timeline summarizes the published Jehovah’s Witness explanation. It distinguishes earlier occupants of the king-of-the-north role from the current identification; it is not a claim that one modern country occupied the role continuously.")
