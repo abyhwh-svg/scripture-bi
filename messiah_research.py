@@ -1,3 +1,4 @@
+import plotly.graph_objects as go
 import pandas as pd
 import streamlit as st
 from io import StringIO
@@ -28,24 +29,93 @@ Exaltation|Psalm 110:1|Acts 2:33–36|Fulfilled|Peter applies the psalm.
 High priest|Psalm 110:4|Hebrews 7:15–25|Continuing|Priesthood like Melchizedek.
 Kingdom authority|Daniel 7:13–14|Revelation 11:15|Continuing|Kingdom application according to Jehovah's Witness interpretation.
 End of human rulership|Daniel 2:44|Revelation 19:11–21|Future|Future prophetic application.
-Restored earth|Isaiah 11:6–9|Revelation 21:3–4|Future|Future restoration according to Jehovah's Witness interpretation."""
+Restored earth|Isaiah 11:6–9|Revelation 21:3–4|Future|Future restoration according to Jehovah's Witness interpretation.
+Called out of Egypt|Hosea 11:1|Matthew 2:14–15|Fulfilled|Matthew applies Israel's earlier history typologically to Jesus.
+Children mourned|Jeremiah 31:15|Matthew 2:16–18|Fulfilled|Matthew applies Rachel's lament to the events around Bethlehem.
+Zeal for God's house|Psalm 69:9|John 2:13–17|Fulfilled|Disciples recall the psalm.
+Rejected stone|Psalm 118:22–23|Matthew 21:42; Acts 4:11|Fulfilled|Jesus and Peter apply the stone imagery.
+Hated without cause|Psalm 35:19; 69:4|John 15:25|Fulfilled|Jesus identifies the scriptural connection.
+Shepherd struck|Zechariah 13:7|Matthew 26:31, 56|Fulfilled|Jesus applies the passage to the scattering of disciples.
+Numbered with transgressors|Isaiah 53:12|Luke 22:37|Fulfilled|Jesus explicitly applies the passage.
+Offered sour wine|Psalm 69:21|John 19:28–30|Fulfilled|Narrative and scriptural parallel.
+Light to nations|Isaiah 49:6|Luke 2:29–32; Acts 13:47|Continuing|Simeon applies light imagery to Jesus; Acts also applies the commission to preaching.
+Prophet like Moses|Deuteronomy 18:15–19|Acts 3:20–23|Fulfilled|Peter identifies the promised prophet.
+Gentiles hope in him|Isaiah 11:10|Romans 15:12|Continuing|Paul quotes Isaiah concerning hope among nations."""
+
+METADATA = """Offspring of the woman|Promise and restoration|Not mapped|Moses|Paul; John
+Abraham's offspring|Lineage|Not mapped|Moses|Paul; Matthew
+Judah's tribe|Lineage|Not mapped|Moses|Paul (traditional attribution)
+David's heir|Birth and childhood|Nazareth|Samuel tradition; attribution uncertain|Luke
+Bethlehem|Birth and childhood|Bethlehem|Micah|Matthew
+Virgin birth|Birth and childhood|Nazareth|Isaiah|Matthew
+Preparing the way|Ministry|Jordan region|Isaiah; Malachi|Matthew
+Messiah's appearance|Ministry|Jordan region|Daniel|Luke
+Galilee ministry|Ministry|Galilee|Isaiah|Matthew
+Healing|Ministry|Not mapped|Isaiah|Matthew
+Good news|Ministry|Nazareth|Isaiah|Luke
+Illustrations|Ministry|Galilee|Asaph (Psalm heading)|Matthew
+Entry into Jerusalem|Final week|Jerusalem|Zechariah|Matthew
+Betrayal|Final week|Jerusalem|David (Psalm heading)|John
+Thirty silver pieces|Final week|Jerusalem|Zechariah|Matthew
+Silence before accusers|Final week|Jerusalem|Isaiah|Matthew
+Suffering for sins|Final week|Jerusalem|Isaiah|Peter
+Garments divided|Final week|Jerusalem|David (Psalm heading)|John
+Unbroken bones|Final week|Jerusalem|David (Psalm heading); Moses|John
+Pierced|Final week|Jerusalem|Zechariah|John
+Buried with the rich|Final week|Jerusalem|Isaiah|Matthew
+Resurrection|Resurrection and exaltation|Jerusalem|David (Psalm heading)|Luke
+Exaltation|Resurrection and exaltation|Not mapped|David (Psalm heading)|Luke
+High priest|Heavenly responsibility|Not mapped|David (Psalm heading)|Paul (traditional attribution)
+Kingdom authority|Heavenly responsibility|Not mapped|Daniel|John
+End of human rulership|Future restoration|Not mapped|Daniel|John
+Restored earth|Future restoration|Not mapped|Isaiah|John
+Called out of Egypt|Birth and childhood|Egypt|Hosea|Matthew
+Children mourned|Birth and childhood|Bethlehem|Jeremiah|Matthew
+Zeal for God's house|Ministry|Jerusalem|David (Psalm heading)|John
+Rejected stone|Ministry|Jerusalem|Unknown psalmist|Matthew; Luke
+Hated without cause|Final week|Jerusalem|David (Psalm headings)|John
+Shepherd struck|Final week|Jerusalem|Zechariah|Matthew
+Numbered with transgressors|Final week|Jerusalem|Isaiah|Luke
+Offered sour wine|Final week|Jerusalem|David (Psalm heading)|John
+Light to nations|Heavenly responsibility|Not mapped|Isaiah|Luke
+Prophet like Moses|Ministry|Not mapped|Moses|Luke
+Gentiles hope in him|Heavenly responsibility|Not mapped|Isaiah|Paul"""
 
 def messiah_panel():
     st.header("Jesus Christ — the promised Messiah")
     st.caption("Preliminary scriptural cross-reference catalog. Status follows Christian and Jehovah's Witness interpretation; not independent historical verification.")
     st.caption("Art direction: short neatly groomed dark hair, groomed beard, first-century Jewish clothing; no halos or crucifixes. Exact appearance is unknown (1 Corinthians 11:14–15).")
     df = pd.read_csv(StringIO(RECORDS), sep="|", names=["Expectation","Hebrew Scriptures","Greek Scriptures","Status","Context"])
+    meta = pd.read_csv(StringIO(METADATA), sep="|", names=["Expectation","Stage","Event region","Hebrew writer","Greek writer"])
+    df = df.merge(meta, on="Expectation", validate="one_to_one")
+    st.caption("Writer attributions follow traditional Bible book attributions where indicated. Regions are approximate event locations, not writing locations.")
     cols = st.columns(3)
     for col, status in zip(cols, ["Fulfilled","Continuing","Future"]):
         col.metric(status, int((df.Status == status).sum()))
     choice = st.selectbox("Fulfillment status", ["All","Fulfilled","Continuing","Future"], key="messiah_status")
     rows = df if choice == "All" else df[df.Status == choice]
+    stage = st.selectbox("Historical stage", ["All"] + list(df.Stage.unique()), key="messiah_stage")
+    if stage != "All":
+        rows = rows[rows.Stage == stage]
+    places = {"Nazareth":(32.70,35.30),"Bethlehem":(31.70,35.20),"Jordan region":(31.84,35.55),"Galilee":(32.85,35.55),"Jerusalem":(31.78,35.23),"Egypt":(30.0,31.0)}
+    counts = rows["Event region"].value_counts()
+    mapped = [(name, places[name], int(count)) for name,count in counts.items() if name in places]
+    fig = go.Figure(go.Scattergeo(lat=[p[1][0] for p in mapped],lon=[p[1][1] for p in mapped],text=[p[0]+": "+str(p[2])+" connections" for p in mapped],mode="markers",marker=dict(size=[8+min(p[2],20) for p in mapped],color="#d4af37")))
+    fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon=35,lat=30),showland=True,showocean=True)
+    fig.update_layout(height=420,margin=dict(l=0,r=0,t=0,b=0))
+    st.plotly_chart(fig,use_container_width=True,key="messiah_globe")
+    st.caption("Approximate regions only; Egypt and Jordan markers do not establish exact sites. Heavenly and uncertain locations are not mapped.")
+    stages = list(df.Stage.unique())
+    st.markdown("**Historical sequence — selected connections**")
+    st.bar_chart(rows.Stage.value_counts().reindex(stages,fill_value=0))
     for _, r in rows.iterrows():
         mark = {"Fulfilled":"✓","Continuing":"◷","Future":"○"}[r.Status]
         with st.expander(mark + " " + r.Expectation):
             st.markdown("**Hebrew Scriptures:** " + r["Hebrew Scriptures"])
             st.markdown("**Christian Greek Scriptures:** " + r["Greek Scriptures"])
             st.write(r.Context)
+            st.write("Stage: " + r.Stage + " | Event region: " + r["Event region"])
+            st.write("Writers: " + r["Hebrew writer"] + " → " + r["Greek writer"])
             st.caption(r.Status)
     st.download_button("Download Messiah research CSV", df.to_csv(index=False), "messiah_research.csv", "text/csv", key="messiah_csv")
     st.subheader("Christ's existence and responsibilities")
