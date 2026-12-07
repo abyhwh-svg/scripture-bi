@@ -53,15 +53,15 @@ def geopolitical_panel():
         selected_country=st.selectbox("Choose a highlighted country",list(country_profiles.keys()),key="prophecy_country_profile")
         selected_iso,selected_category,selected_distinction,selected_source=country_profiles[selected_country]
         active={"north":[0,3,4,5],"south":[1,2,6,7],"allies":[3,4,5,6,7],"all":list(range(len(groups)))}[focus]
+        for i,(label,codes,color) in enumerate(groups):
+            if i not in active:
+                color="#555d69"
+            fig.add_trace(go.Choropleth(locations=codes,z=[1]*len(codes),locationmode="ISO-3",colorscale=[[0,color],[1,color]],showscale=False,showlegend=True,name=label,hovertemplate="%{location}<extra>"+label+"</extra>",marker_line_width=.65,marker_line_color="#344354"))
         fig.add_trace(go.Choropleth(locations=[selected_iso],z=[1],locationmode="ISO-3",
             colorscale=[[0,"#f2c45c"],[1,"#f2c45c"]],showscale=False,
             marker_line_color="#fff3bf",marker_line_width=2.8,
             showlegend=True,name="Selected country: "+selected_country,
             hovertemplate="%{location}<extra>Selected: "+selected_country+"</extra>"))
-        for i,(label,codes,color) in enumerate(groups):
-            if i not in active:
-                color="#555d69"
-            fig.add_trace(go.Choropleth(locations=codes,z=[1]*len(codes),locationmode="ISO-3",colorscale=[[0,color],[1,color]],showscale=False,showlegend=True,name=label,hovertemplate="%{location}<extra>"+label+"</extra>",marker_line_width=.65,marker_line_color="#344354"))
         fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon={"north":90,"south":-100,"allies":25,"all":0}[focus],lat=25),showland=True,landcolor="#a5a5a5",showcountries=True,countrycolor="#344354",countrywidth=.65,showcoastlines=True,coastlinecolor="#344354",showocean=True,oceancolor="#142b44",showframe=False)
         fig.update_layout(height=600,margin=dict(l=0,r=0,t=0,b=0),legend=dict(orientation="h",y=-.08),dragmode="pan")
         st.plotly_chart(fig,use_container_width=True,key="daniel_global_globe_"+focus)
