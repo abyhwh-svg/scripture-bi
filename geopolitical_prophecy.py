@@ -1,8 +1,9 @@
 import streamlit as st
 import plotly.graph_objects as go
 import json
+from time import monotonic
 
-def geopolitical_panel():
+def geopolitical_panel(*, synchronized_history=False):
     st.subheader("King of the north and king of the south")
     st.caption("Illustrative geopolitical layer; not a live or exhaustive alliance register. Prophetic identification follows Jehovah's Witness interpretation. Political relationships are not themselves prophetic identifications.")
     st.markdown("**Interactive relationship chart — select a node to focus the globe**")
@@ -279,209 +280,7 @@ def geopolitical_panel():
         except (json.JSONDecodeError,TypeError,ValueError) as exc:
             st.error("The GeoJSON could not be read: "+str(exc))
 
-    st.divider()
-    st.subheader("Historical progression — how the two roles developed")
-    st.caption("This timeline summarizes the published Jehovah’s Witness explanation. It distinguishes earlier occupants of the king-of-the-north role from the current identification; it is not a claim that one modern country occupied the role continuously.")
-    milestones = [
-        ("World War I era","Britain and the United States form a special partnership","The Anglo-American alliance develops as the king-of-the-south power. The 2024 study material describes the alliance as coming into existence during World War I.","Daniel 11:5, 6 (historical background); Daniel 2:41–43 (later symbolic application)","https://wol.jw.org/en/wol/s/r1/lp-e?q=Anglo-American+alliance+World+War+I"),
-        ("World War II","Nazi Germany fills the king-of-the-north role","The May 2020 Watchtower explains that Nazi Germany filled this role, particularly during World War II, and persecuted God’s people.","Daniel 11: Nazi Germany discussion in the May 2020 study article","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
-        ("After World War II","The Soviet Union takes the role","The same article describes the Soviet Union taking the role after the war, persecuting and exiling Jehovah’s Witnesses. NATO is described in that article as the rival king’s military alliance formed in response to Soviet influence.","Daniel 11:40–43; May 2020 Watchtower, paragraphs 6 and 8","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
-        ("1991","The Soviet Union collapses","Witnesses in the former Soviet region experience a period of greater freedom, described in the article as “a little help.” The current role is not assigned to Russia immediately at this point; the article says it emerged gradually.","Daniel 11:34; May 2020 Watchtower, paragraph 3","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
-        ("2017","Russia bans the work of Jehovah’s Witnesses","The article records the ban, imprisonment of some Witnesses, and confiscation of branch and meeting properties as part of the evidence considered in identifying the current king of the north.","Daniel 11:41; May 2020 Watchtower, paragraph 9","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
-        ("2018","Current identification is stated","The May 2020 article says that after the 2017 actions, the Governing Body identified Russia and its allies as the king of the north in 2018.","Daniel 11:40–45; May 2020 Watchtower, paragraph 9","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
-        ("2023–2025 published explanations","Current identification reaffirmed","Published explanations identify Russia and its allies as the king of the north and the Anglo-American World Power as the king of the south. The articles also caution that some future details are not yet understood.","Daniel 11:40; Daniel 12:8, 9; August 2023 Watchtower, paragraph 15; 2025 daily text","https://www.jw.org/en/library/magazines/watchtower-study-august-2023/Learn-From-Bible-Prophecy/")
-    ]
-    labels=[m[0] for m in milestones]
-    chosen=st.select_slider("Move through the historical timeline",options=labels,value="2018")
-    item=next(m for m in milestones if m[0]==chosen)
-
-    country_period_notes = {
-        "Russia": {
-            "World War I era":"The Russian Empire was a distinct political entity in this period. The published timeline here identifies Britain and the United States in the King of the South role; it does not identify the Russian Empire as the later Soviet or present-day Russian role.",
-            "World War II":"The cited Witness explanation identifies Nazi Germany, not the Soviet Union, as the King of the North during this period. The Soviet Union was a separate wartime state.",
-            "After World War II":"The Soviet Union is identified in the cited Witness explanation as taking the King of the North role after World War II. Russia was its largest constituent republic, but the USSR and the Russian Federation are not interchangeable state names.",
-            "1991":"The Soviet Union dissolved. The cited explanation says the current identification with Russia emerged gradually, rather than automatically on the date of dissolution.",
-            "2017":"The Russian government's ban on Jehovah's Witness activity is part of the historical reasoning discussed in the May 2020 Watchtower article.",
-            "2018":"The published explanation says the Governing Body identified Russia and its allies as the current King of the North in 2018.",
-            "2023–2025 published explanations":"The published identification remains Russia and its allies. Individual treaty partners are not thereby all assigned a prophetic role."
-        },
-        "Germany": {
-            "World War II":"The May 2020 Watchtower explanation identifies Nazi Germany as the King of the North during World War II. This is a historical interpretation; modern Germany's borders are only a locator.",
-            "After World War II":"West Germany joined NATO in 1955. Present-day Germany's NATO membership must not be confused with Nazi Germany's wartime government.",
-            "2023–2025 published explanations":"Modern Germany is a NATO member. That political fact does not make it the King of the South or transfer Nazi Germany's historical identification to today's state."
-        },
-        "United States": {
-            "World War I era":"The United States and Britain are presented in the published interpretation as the developing Anglo-American King of the South power.",
-            "After World War II":"The United States was one of NATO's 12 founding members in 1949. This is a political treaty fact, distinct from the prophetic interpretation.",
-            "2023–2025 published explanations":"The United States remains part of the Anglo-American World Power in the published Jehovah's Witness identification."
-        },
-        "United Kingdom": {
-            "World War I era":"Britain and the United States are presented as the developing Anglo-American King of the South power.",
-            "After World War II":"The United Kingdom was one of NATO's 12 founding members in 1949.",
-            "2023–2025 published explanations":"Britain remains part of the Anglo-American World Power in the published Jehovah's Witness identification."
-        },
-        "Belarus": {
-            "After World War II":"Belarus was part of the Soviet Union as the Byelorussian Soviet Socialist Republic; it was not then an independent CSTO member.",
-            "1991":"Belarus became an independent state following the dissolution of the Soviet Union.",
-            "2018":"Belarus is one example of a close Russian security partner, but the published identification of the King of the North is Russia and its allies as a group, not a separate prophetic title for Belarus."
-        },
-        "Kazakhstan": {
-            "After World War II":"Kazakhstan was part of the Soviet Union as the Kazakh Soviet Socialist Republic; it was not then an independent CSTO member.",
-            "1991":"Kazakhstan became independent as the Soviet Union dissolved.",
-            "2023–2025 published explanations":"Kazakhstan's CSTO membership is a treaty fact; it does not by itself assign Kazakhstan a distinct prophetic identity."
-        },
-        "Kyrgyzstan": {
-            "After World War II":"Kyrgyzstan was part of the Soviet Union as the Kirghiz Soviet Socialist Republic.",
-            "1991":"Kyrgyzstan became independent as the Soviet Union dissolved.",
-            "2023–2025 published explanations":"Kyrgyzstan's CSTO membership is a treaty fact, not a separate prophetic designation."
-        },
-        "Tajikistan": {
-            "After World War II":"Tajikistan was part of the Soviet Union as the Tajik Soviet Socialist Republic.",
-            "1991":"Tajikistan became independent as the Soviet Union dissolved.",
-            "2023–2025 published explanations":"Tajikistan's CSTO membership is a treaty fact, not a separate prophetic designation."
-        },
-        "China": {
-            "After World War II":"China was a separate state from the Soviet Union. Later political cooperation should not be projected backward onto the immediate postwar period.",
-            "2023–2025 published explanations":"China is shown in the current map as a strategic-cooperation relationship, not as a member of the CSTO or as a country expressly named in Daniel's prophecy."
-        },
-        "India": {
-            "2023–2025 published explanations":"India is represented as independently multi-aligned. Its relationships with Russia and the United States do not make it an exclusive member of either camp."
-        },
-        "North Korea": {
-            "2023–2025 published explanations":"The Russia–North Korea Comprehensive Strategic Partnership Treaty entered into force in December 2024. That treaty is a documented bilateral relationship, not a direct prophetic identification."
-        }
-    }
-    country_period_detail=country_period_notes.get(selected_country,{}).get(chosen)
-    st.markdown("**Country + period research connection**")
-    st.markdown("**"+selected_country+" · "+chosen+"**")
-    if country_period_detail:
-        st.write(country_period_detail)
-    else:
-        st.write("No country-specific historical note has been entered for this combination yet. The country profile and period summary remain available separately; no relationship is inferred where the source record does not support one.")
-    st.caption("This combined view separates the cited Jehovah's Witness prophetic explanation from independently dated political and treaty history.")
-
-    st.markdown("### "+item[0])
-    st.markdown("**"+item[1]+"**")
-    st.write(item[2])
-    st.caption("Scripture / publication context: "+item[3])
-    st.markdown("[Open the supporting publication]("+item[4]+")")
-    historical_views = {
-        "World War I era": ("Anglo-American partnership",
-            [("King of the South — Britain and United States",["USA","GBR"],"#991b24")], -45, 35,
-            "The red territories show the Anglo-American power in the published interpretation. Modern borders are geographic references, not 1914 boundaries."),
-        "World War II": ("Nazi Germany",
-            [("King of the North — Nazi Germany",["DEU"],"#123c83")], 15, 51,
-            "Blue marks the historical power identified in the cited Witness explanation. The present-day Germany outline is only a locator, not a reconstruction of Nazi-era borders."),
-        "After World War II": ("Soviet Union and rival powers",
-            [("King of the North — Soviet Union (approximate territory)",["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],"#123c83"),
-             ("Rival Western alliance — NATO founding members",["USA","GBR","CAN","BEL","DNK","FRA","ISL","ITA","LUX","NLD","NOR","PRT"],"#991b24")], 30, 48,
-            "Blue approximates the former Soviet Union's territory; red shows NATO's 12 founding members. These are modern country outlines, not exact historical borders."),
-        "1991": ("Former Soviet region during transition",
-            [("Former Soviet republics — historical territory, not a current bloc",["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],"#8b929b")], 60, 52,
-            "Gray marks the former Soviet republics as a historical grouping during dissolution; it does not assign every successor state to either present-day king."),
-        "2017": ("Russia and the 2017 ban",
-            [("Russia — current role emerging in published explanation",["RUS"],"#123c83")], 90, 58,
-            "Blue highlights Russia in connection with the 2017 ban discussed in the cited publication. It is not an exhaustive list of allies."),
-        "2018": ("Russia and its allies — current identification",
-            [("King of the North — Russia",["RUS"],"#123c83"),
-             ("Associated ally shown separately — Belarus",["BLR"],"#6f91c5")], 70, 55,
-            "Dark blue marks Russia; lighter blue marks one selected associated relationship for illustration. This is not a permanent or exhaustive ally roster."),
-        "2023–2025 published explanations": ("Current identifications — both leading powers",
-            [("King of the North — Russia",["RUS"],"#123c83"),
-             ("Associated relationship — Belarus",["BLR"],"#6f91c5"),
-             ("King of the South — United States and Britain",["USA","GBR"],"#991b24")], 5, 35,
-            "The map distinguishes the two leading powers with dark blue and dark red, with a lighter blue for the selected associated relationship. The current ally roster is not exhaustively defined here.")
-    }
-    view_title, view_layers, view_lon, view_lat, view_note = historical_views[chosen]
-    st.markdown("**Historical globe focus: " + view_title + "**")
-    boundary_context = st.checkbox(
-        "Overlay historical territorial context (approximate modern-country outlines)",
-        value=False,key="historical_boundary_context")
-    historical_fig = go.Figure()
-    # Fixed three trace slots let Plotly animate changing numbers of geopolitical groups.
-    for slot in range(3):
-        if slot < len(view_layers):
-            layer_label,layer_codes,layer_color=view_layers[slot]
-        else:
-            layer_label,layer_codes,layer_color="No additional category",[],"#8b929b"
-        historical_fig.add_trace(go.Choropleth(
-            locations=layer_codes,z=[1]*len(layer_codes),locationmode="ISO-3",
-            colorscale=[[0,layer_color],[1,layer_color]],showscale=False,
-            marker_line_color="#f3dfad",marker_line_width=1.2,
-            name=layer_label,hovertemplate="%{location}<extra>"+layer_label+"</extra>"))
-    frames=[]
-    for frame_name,(frame_title,frame_layers,frame_lon,frame_lat,frame_note) in historical_views.items():
-        frame_data=[]
-        for slot in range(3):
-            if slot < len(frame_layers):
-                label,codes,color=frame_layers[slot]
-            else:
-                label,codes,color="No additional category",[],"#8b929b"
-            frame_data.append(go.Choropleth(
-                locations=codes,z=[1]*len(codes),locationmode="ISO-3",
-                colorscale=[[0,color],[1,color]],showscale=False,
-                marker_line_color="#f3dfad",marker_line_width=1.2,
-                name=label,hovertemplate="%{location}<extra>"+label+"</extra>"))
-        frames.append(go.Frame(name=frame_name,data=frame_data,
-            traces=[0,1,2],
-            layout=go.Layout(geo=dict(projection=dict(
-                type="orthographic",rotation=dict(lon=frame_lon,lat=frame_lat))))))
-    if boundary_context:
-        context_codes = {
-            "World War I era":["GBR","USA"],
-            "World War II":["DEU"],
-            "After World War II":["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],
-            "1991":["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],
-            "2017":["RUS"],
-            "2018":["RUS","BLR"],
-            "2023–2025 published explanations":["RUS","BLR","USA","GBR"]
-        }.get(chosen,[])
-        historical_fig.add_trace(go.Choropleth(
-            locations=context_codes,z=[1]*len(context_codes),locationmode="ISO-3",
-            colorscale=[[0,"rgba(246,211,128,0.08)"],[1,"rgba(246,211,128,0.08)"]],
-            showscale=False,marker_line_color="#f6d380",marker_line_width=2.8,
-            name="Historical territorial context (approximate)",
-            hovertemplate="%{location}<extra>Approximate historical context</extra>"))
-
-    historical_fig.frames=frames
-    historical_fig.update_geos(
-        projection_type="orthographic",
-        projection_rotation=dict(lon=view_lon,lat=view_lat),
-        showland=True,landcolor="#929aa2",
-        showcountries=True,countrycolor="#344354",countrywidth=.65,
-        showocean=True,oceancolor="#142b44",
-        showcoastlines=True,coastlinecolor="#344354",showframe=False)
-    historical_fig.update_layout(
-        height=500,margin=dict(l=0,r=0,t=12,b=0),
-        paper_bgcolor="#0a1725",font_color="#eee4ce",
-        updatemenus=[dict(type="buttons",showactive=False,
-            x=0.02,y=0.02,xanchor="left",yanchor="bottom",
-            buttons=[
-                dict(label="▶ Play timeline",method="animate",
-                    args=[None,{"frame":{"duration":1300,"redraw":True},
-                                "transition":{"duration":850},
-                                "fromcurrent":True,"mode":"immediate"}]),
-                dict(label="Ⅱ Pause",method="animate",
-                    args=[[None],{"frame":{"duration":0,"redraw":False},
-                                  "mode":"immediate","transition":{"duration":0}}])
-            ])],
-        sliders=[dict(active=labels.index(chosen),x=0.12,y=0.02,len=.84,
-            currentvalue=dict(prefix="Historical period: "),
-            steps=[dict(label=label,method="animate",
-                args=[[label],{"frame":{"duration":700,"redraw":True},
-                               "transition":{"duration":700},
-                               "mode":"immediate"}]) for label in labels])])
-    st.plotly_chart(historical_fig,use_container_width=True,key="historical_kings_animated_globe")
-    st.caption(view_note + " Select another timeline period above to change the globe's focus.")
-
-    with st.expander("View all historical milestones"):
-        for date,title,detail,refs,url in milestones:
-            st.markdown("**"+date+" — "+title+"**")
-            st.write(detail)
-            st.caption(refs)
-            st.markdown("[Supporting publication]("+url+")")
-    st.info("Interpretive boundary: this timeline presents the published identification and its historical reasoning. It does not assign every modern country to a prophetic king, and it does not turn today’s treaty or strategic partners into a permanent prophetic roster.")
-
+    historical_king_timeline(selected_country, synchronized=synchronized_history)
 
     st.divider()
     st.subheader("Alliance history — when memberships actually changed")
@@ -629,3 +428,275 @@ def geopolitical_panel():
         dragmode="pan")
     st.plotly_chart(world,use_container_width=True,key="daniel_12_worldwide_context")
     st.caption("This is a separate global overview from the rotating King of the North / King of the South / Allies focus map. Colors show the illustrative relationship categories described above; gray countries are not classified here.")
+
+
+def historical_king_timeline(selected_country, *, synchronized):
+    st.divider()
+    st.subheader("Historical progression — how the two roles developed")
+    st.caption("This timeline summarizes the published Jehovah’s Witness explanation. It distinguishes earlier occupants of the king-of-the-north role from the current identification; it is not a claim that one modern country occupied the role continuously.")
+    milestones = [
+        ("World War I era","Britain and the United States form a special partnership","The Anglo-American alliance develops as the king-of-the-south power. The 2024 study material describes the alliance as coming into existence during World War I.","Daniel 11:5, 6 (historical background); Daniel 2:41–43 (later symbolic application)","https://wol.jw.org/en/wol/s/r1/lp-e?q=Anglo-American+alliance+World+War+I"),
+        ("World War II","Nazi Germany fills the king-of-the-north role","The May 2020 Watchtower explains that Nazi Germany filled this role, particularly during World War II, and persecuted God’s people.","Daniel 11: Nazi Germany discussion in the May 2020 study article","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("After World War II","The Soviet Union takes the role","The same article describes the Soviet Union taking the role after the war, persecuting and exiling Jehovah’s Witnesses. NATO is described in that article as the rival king’s military alliance formed in response to Soviet influence.","Daniel 11:40–43; May 2020 Watchtower, paragraphs 6 and 8","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("1991","The Soviet Union collapses","Witnesses in the former Soviet region experience a period of greater freedom, described in the article as “a little help.” The current role is not assigned to Russia immediately at this point; the article says it emerged gradually.","Daniel 11:34; May 2020 Watchtower, paragraph 3","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("2017","Russia bans the work of Jehovah’s Witnesses","The article records the ban, imprisonment of some Witnesses, and confiscation of branch and meeting properties as part of the evidence considered in identifying the current king of the north.","Daniel 11:41; May 2020 Watchtower, paragraph 9","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("2018","Current identification is stated","The May 2020 article says that after the 2017 actions, the Governing Body identified Russia and its allies as the king of the north in 2018.","Daniel 11:40–45; May 2020 Watchtower, paragraph 9","https://wol.jw.org/en/wol/d/r1/lp-e/2020401"),
+        ("2023–2025 published explanations","Current identification reaffirmed","Published explanations identify Russia and its allies as the king of the north and the Anglo-American World Power as the king of the south. The articles also caution that some future details are not yet understood.","Daniel 11:40; Daniel 12:8, 9; August 2023 Watchtower, paragraph 15; 2025 daily text","https://www.jw.org/en/library/magazines/watchtower-study-august-2023/Learn-From-Bible-Prophecy/")
+    ]
+    labels=[m[0] for m in milestones]
+    if synchronized:
+        render_synchronized_history(selected_country, milestones, labels)
+    else:
+        chosen = st.select_slider("Move through the historical timeline", options=labels, value="2018")
+        render_historical_period(selected_country, milestones, labels, chosen, synchronized=False)
+
+
+def render_synchronized_history(selected_country, milestones, labels):
+    playing_key = "daniel11_history_playing"
+    period_key = "daniel11_history_period"
+    tick_key = "daniel11_history_tick"
+    if period_key not in st.session_state:
+        st.session_state[period_key] = "2018"
+        st.session_state[playing_key] = False
+    is_playing = st.session_state.get(playing_key, False)
+    titles = {period: title for period, title, *_ in milestones}
+
+    def toggle_playback():
+        playing = not st.session_state.get(playing_key, False)
+        if playing:
+            if st.session_state[period_key] == labels[-1]:
+                st.session_state[period_key] = labels[0]
+            st.session_state[tick_key] = monotonic()
+        st.session_state[playing_key] = playing
+
+    def select_period():
+        st.session_state[playing_key] = False
+
+    @st.fragment(run_every=3 if is_playing else None)
+    def timeline():
+        if is_playing != st.session_state.get(playing_key, False):
+            st.rerun()
+        if is_playing and monotonic() - st.session_state[tick_key] >= 2.8:
+            index = labels.index(st.session_state[period_key])
+            if index == len(labels) - 1:
+                st.session_state[playing_key] = False
+                st.rerun()
+            st.session_state[period_key] = labels[index + 1]
+            st.session_state[tick_key] = monotonic()
+
+        selector, playback = st.columns([4, 1], vertical_alignment="bottom")
+        with selector:
+            chosen = st.selectbox(
+                "Daniel 11 timeline period", labels,
+                format_func=lambda period: f"{period} — {titles[period]}",
+                key=period_key, on_change=select_period,
+            )
+        with playback:
+            st.button("Pause timeline" if is_playing else "Play timeline",
+                      key="daniel11_timeline_play", on_click=toggle_playback)
+        render_historical_period(selected_country, milestones, labels, chosen, synchronized=True)
+
+    timeline()
+
+
+def render_historical_period(selected_country, milestones, labels, chosen, *, synchronized):
+    item=next(m for m in milestones if m[0]==chosen)
+
+    country_period_notes = {
+        "Russia": {
+            "World War I era":"The Russian Empire was a distinct political entity in this period. The published timeline here identifies Britain and the United States in the King of the South role; it does not identify the Russian Empire as the later Soviet or present-day Russian role.",
+            "World War II":"The cited Witness explanation identifies Nazi Germany, not the Soviet Union, as the King of the North during this period. The Soviet Union was a separate wartime state.",
+            "After World War II":"The Soviet Union is identified in the cited Witness explanation as taking the King of the North role after World War II. Russia was its largest constituent republic, but the USSR and the Russian Federation are not interchangeable state names.",
+            "1991":"The Soviet Union dissolved. The cited explanation says the current identification with Russia emerged gradually, rather than automatically on the date of dissolution.",
+            "2017":"The Russian government's ban on Jehovah's Witness activity is part of the historical reasoning discussed in the May 2020 Watchtower article.",
+            "2018":"The published explanation says the Governing Body identified Russia and its allies as the current King of the North in 2018.",
+            "2023–2025 published explanations":"The published identification remains Russia and its allies. Individual treaty partners are not thereby all assigned a prophetic role."
+        },
+        "Germany": {
+            "World War II":"The May 2020 Watchtower explanation identifies Nazi Germany as the King of the North during World War II. This is a historical interpretation; modern Germany's borders are only a locator.",
+            "After World War II":"West Germany joined NATO in 1955. Present-day Germany's NATO membership must not be confused with Nazi Germany's wartime government.",
+            "2023–2025 published explanations":"Modern Germany is a NATO member. That political fact does not make it the King of the South or transfer Nazi Germany's historical identification to today's state."
+        },
+        "United States": {
+            "World War I era":"The United States and Britain are presented in the published interpretation as the developing Anglo-American King of the South power.",
+            "After World War II":"The United States was one of NATO's 12 founding members in 1949. This is a political treaty fact, distinct from the prophetic interpretation.",
+            "2023–2025 published explanations":"The United States remains part of the Anglo-American World Power in the published Jehovah's Witness identification."
+        },
+        "United Kingdom": {
+            "World War I era":"Britain and the United States are presented as the developing Anglo-American King of the South power.",
+            "After World War II":"The United Kingdom was one of NATO's 12 founding members in 1949.",
+            "2023–2025 published explanations":"Britain remains part of the Anglo-American World Power in the published Jehovah's Witness identification."
+        },
+        "Belarus": {
+            "After World War II":"Belarus was part of the Soviet Union as the Byelorussian Soviet Socialist Republic; it was not then an independent CSTO member.",
+            "1991":"Belarus became an independent state following the dissolution of the Soviet Union.",
+            "2018":"Belarus is one example of a close Russian security partner, but the published identification of the King of the North is Russia and its allies as a group, not a separate prophetic title for Belarus."
+        },
+        "Kazakhstan": {
+            "After World War II":"Kazakhstan was part of the Soviet Union as the Kazakh Soviet Socialist Republic; it was not then an independent CSTO member.",
+            "1991":"Kazakhstan became independent as the Soviet Union dissolved.",
+            "2023–2025 published explanations":"Kazakhstan's CSTO membership is a treaty fact; it does not by itself assign Kazakhstan a distinct prophetic identity."
+        },
+        "Kyrgyzstan": {
+            "After World War II":"Kyrgyzstan was part of the Soviet Union as the Kirghiz Soviet Socialist Republic.",
+            "1991":"Kyrgyzstan became independent as the Soviet Union dissolved.",
+            "2023–2025 published explanations":"Kyrgyzstan's CSTO membership is a treaty fact, not a separate prophetic designation."
+        },
+        "Tajikistan": {
+            "After World War II":"Tajikistan was part of the Soviet Union as the Tajik Soviet Socialist Republic.",
+            "1991":"Tajikistan became independent as the Soviet Union dissolved.",
+            "2023–2025 published explanations":"Tajikistan's CSTO membership is a treaty fact, not a separate prophetic designation."
+        },
+        "China": {
+            "After World War II":"China was a separate state from the Soviet Union. Later political cooperation should not be projected backward onto the immediate postwar period.",
+            "2023–2025 published explanations":"China is shown in the current map as a strategic-cooperation relationship, not as a member of the CSTO or as a country expressly named in Daniel's prophecy."
+        },
+        "India": {
+            "2023–2025 published explanations":"India is represented as independently multi-aligned. Its relationships with Russia and the United States do not make it an exclusive member of either camp."
+        },
+        "North Korea": {
+            "2023–2025 published explanations":"The Russia–North Korea Comprehensive Strategic Partnership Treaty entered into force in December 2024. That treaty is a documented bilateral relationship, not a direct prophetic identification."
+        }
+    }
+    historical_views = {
+        "World War I era": ("Anglo-American partnership",
+            [("King of the South — Britain and United States",["USA","GBR"],"#991b24")], -45, 35,
+            "The red territories show the Anglo-American power in the published interpretation. Modern borders are geographic references, not 1914 boundaries."),
+        "World War II": ("Nazi Germany",
+            [("King of the North — Nazi Germany",["DEU"],"#123c83")], 15, 51,
+            "Blue marks the historical power identified in the cited Witness explanation. The present-day Germany outline is only a locator, not a reconstruction of Nazi-era borders."),
+        "After World War II": ("Soviet Union and rival powers",
+            [("King of the North — Soviet Union (approximate territory)",["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],"#123c83"),
+             ("Rival Western alliance — NATO founding members",["USA","GBR","CAN","BEL","DNK","FRA","ISL","ITA","LUX","NLD","NOR","PRT"],"#991b24")], 30, 48,
+            "Blue approximates the former Soviet Union's territory; red shows NATO's 12 founding members. These are modern country outlines, not exact historical borders."),
+        "1991": ("Former Soviet region during transition",
+            [("Former Soviet republics — historical territory, not a current bloc",["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],"#8b929b")], 60, 52,
+            "Gray marks the former Soviet republics as a historical grouping during dissolution; it does not assign every successor state to either present-day king."),
+        "2017": ("Russia and the 2017 ban",
+            [("Russia — current role emerging in published explanation",["RUS"],"#123c83")], 90, 58,
+            "Blue highlights Russia in connection with the 2017 ban discussed in the cited publication. It is not an exhaustive list of allies."),
+        "2018": ("Russia and its allies — current identification",
+            [("King of the North — Russia",["RUS"],"#123c83"),
+             ("Associated ally shown separately — Belarus",["BLR"],"#6f91c5")], 70, 55,
+            "Dark blue marks Russia; lighter blue marks one selected associated relationship for illustration. This is not a permanent or exhaustive ally roster."),
+        "2023–2025 published explanations": ("Current identifications — both leading powers",
+            [("King of the North — Russia",["RUS"],"#123c83"),
+             ("Associated relationship — Belarus",["BLR"],"#6f91c5"),
+             ("King of the South — United States and Britain",["USA","GBR"],"#991b24")], 5, 35,
+            "The map distinguishes the two leading powers with dark blue and dark red, with a lighter blue for the selected associated relationship. The current ally roster is not exhaustively defined here.")
+    }
+    view_title, view_layers, view_lon, view_lat, view_note = historical_views[chosen]
+    if synchronized:
+        details, globe_column = st.columns([1, 2], gap="large")
+    else:
+        details = globe_column = st.container()
+    with details:
+        country_period_detail=country_period_notes.get(selected_country,{}).get(chosen)
+        st.markdown("**Country + period research connection**")
+        st.markdown("**"+selected_country+" · "+chosen+"**")
+        if country_period_detail:
+            st.write(country_period_detail)
+        else:
+            st.write("No country-specific historical note has been entered for this combination yet. The country profile and period summary remain available separately; no relationship is inferred where the source record does not support one.")
+        st.caption("This combined view separates the cited Jehovah's Witness prophetic explanation from independently dated political and treaty history.")
+
+        st.markdown("### "+item[0])
+        st.markdown("**"+item[1]+"**")
+        st.write(item[2])
+        st.caption("Scripture / publication context: "+item[3])
+        st.markdown("[Open the supporting publication]("+item[4]+")")
+    with globe_column:
+        st.markdown("**Historical globe focus: " + view_title + "**")
+        boundary_context = st.checkbox(
+            "Overlay historical territorial context (approximate modern-country outlines)",
+            value=False, key="historical_boundary_context")
+    historical_fig = go.Figure()
+    # Fixed three trace slots let Plotly animate changing numbers of geopolitical groups.
+    for slot in range(3):
+        if slot < len(view_layers):
+            layer_label,layer_codes,layer_color=view_layers[slot]
+        else:
+            layer_label,layer_codes,layer_color="No additional category",[],"#8b929b"
+        historical_fig.add_trace(go.Choropleth(
+            locations=layer_codes,z=[1]*len(layer_codes),locationmode="ISO-3",
+            colorscale=[[0,layer_color],[1,layer_color]],showscale=False,
+            marker_line_color="#f3dfad",marker_line_width=1.2,
+            name=layer_label,hovertemplate="%{location}<extra>"+layer_label+"</extra>"))
+    if not synchronized:
+        frames=[]
+        for frame_name,(frame_title,frame_layers,frame_lon,frame_lat,frame_note) in historical_views.items():
+            frame_data=[]
+            for slot in range(3):
+                if slot < len(frame_layers):
+                    label,codes,color=frame_layers[slot]
+                else:
+                    label,codes,color="No additional category",[],"#8b929b"
+                frame_data.append(go.Choropleth(
+                    locations=codes,z=[1]*len(codes),locationmode="ISO-3",
+                    colorscale=[[0,color],[1,color]],showscale=False,
+                    marker_line_color="#f3dfad",marker_line_width=1.2,
+                    name=label,hovertemplate="%{location}<extra>"+label+"</extra>"))
+            frames.append(go.Frame(name=frame_name,data=frame_data,
+                traces=[0,1,2],
+                layout=go.Layout(geo=dict(projection=dict(
+                    type="orthographic",rotation=dict(lon=frame_lon,lat=frame_lat))))))
+        historical_fig.frames = frames
+    if boundary_context:
+        context_codes = {
+            "World War I era":["GBR","USA"],
+            "World War II":["DEU"],
+            "After World War II":["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],
+            "1991":["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],
+            "2017":["RUS"],
+            "2018":["RUS","BLR"],
+            "2023–2025 published explanations":["RUS","BLR","USA","GBR"]
+        }.get(chosen,[])
+        historical_fig.add_trace(go.Choropleth(
+            locations=context_codes,z=[1]*len(context_codes),locationmode="ISO-3",
+            colorscale=[[0,"rgba(246,211,128,0.08)"],[1,"rgba(246,211,128,0.08)"]],
+            showscale=False,marker_line_color="#f6d380",marker_line_width=2.8,
+            name="Historical territorial context (approximate)",
+            hovertemplate="%{location}<extra>Approximate historical context</extra>"))
+
+    historical_fig.update_geos(
+        projection_type="orthographic",
+        projection_rotation=dict(lon=view_lon,lat=view_lat),
+        showland=True,landcolor="#929aa2",
+        showcountries=True,countrycolor="#344354",countrywidth=.65,
+        showocean=True,oceancolor="#142b44",
+        showcoastlines=True,coastlinecolor="#344354",showframe=False)
+    historical_fig.update_layout(
+        height=500, margin=dict(l=0, r=0, t=12, b=0),
+        paper_bgcolor="#0a1725", font_color="#eee4ce")
+    if synchronized:
+        historical_fig.update_layout(uirevision=chosen)
+    else:
+        historical_fig.update_layout(
+            updatemenus=[dict(type="buttons",showactive=False,
+                x=0.02,y=0.02,xanchor="left",yanchor="bottom",
+                buttons=[
+                    dict(label="▶ Play timeline",method="animate",
+                        args=[None,{"frame":{"duration":1300,"redraw":True},
+                                    "transition":{"duration":850},
+                                    "fromcurrent":True,"mode":"immediate"}]),
+                    dict(label="Ⅱ Pause",method="animate",
+                        args=[[None],{"frame":{"duration":0,"redraw":False},
+                                      "mode":"immediate","transition":{"duration":0}}])
+                ])],
+            sliders=[dict(active=labels.index(chosen),x=0.12,y=0.02,len=.84,
+                currentvalue=dict(prefix="Historical period: "),
+                steps=[dict(label=label,method="animate",
+                    args=[[label],{"frame":{"duration":700,"redraw":True},
+                                   "transition":{"duration":700},
+                                   "mode":"immediate"}]) for label in labels])])
+    with globe_column:
+        st.plotly_chart(historical_fig, use_container_width=True, key="historical_kings_animated_globe")
+        st.caption(view_note if synchronized else view_note + " Select another timeline period above to change the globe's focus.")
+
+    with st.expander("View all historical milestones"):
+        for date,title,detail,refs,url in milestones:
+            st.markdown("**"+date+" — "+title+"**")
+            st.write(detail)
+            st.caption(refs)
+            st.markdown("[Supporting publication]("+url+")")
+    st.info("Interpretive boundary: this timeline presents the published identification and its historical reasoning. It does not assign every modern country to a prophetic king, and it does not turn today’s treaty or strategic partners into a permanent prophetic roster.")

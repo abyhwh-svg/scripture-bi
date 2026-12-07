@@ -51,7 +51,7 @@ def prophecy_panel():
         return
     if topic == 'Geopolitics':
         from geopolitical_prophecy import geopolitical_panel
-        geopolitical_panel()
+        geopolitical_panel(synchronized_history=True)
         return
     if topic == "1914":
         from daniel_world_powers import world_power_panel
