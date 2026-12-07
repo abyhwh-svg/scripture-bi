@@ -4,8 +4,10 @@ from pathlib import Path
 ROOT=Path(__file__).parent
 
 def canon_panel():
-    from additional_writings import additional_map
-    additional_map()
+    from additional_writings import additional_departments
+    selected=additional_departments()
+    if selected != 'Christendom':
+        return
     st.header("Comparative canon history")
     with st.expander("Terminology: Torah, Apocrypha and Deuterocanon", expanded=False):
         glossary = pd.read_csv(ROOT / "glossary.csv").fillna("")
