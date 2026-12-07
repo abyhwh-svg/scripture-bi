@@ -39,10 +39,14 @@ def geopolitical_panel():
         for i,(label,codes,color) in enumerate(groups):
             if i not in active:
                 color="#555d69"
-            fig.add_trace(go.Choropleth(locations=codes,z=[1]*len(codes),locationmode="ISO-3",colorscale=[[0,color],[1,color]],showscale=False,showlegend=True,name=label,hovertemplate="%{location}<extra>"+label+"</extra>",marker_line_width=.5))
-        fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon={"north":85,"south":-55,"allies":0,"all":0}[focus],lat=25),showland=True,landcolor="#a5a5a5",showcountries=True,countrycolor="#777777",showocean=True,oceancolor="#142b44",showframe=False)
+            fig.add_trace(go.Choropleth(locations=codes,z=[1]*len(codes),locationmode="ISO-3",colorscale=[[0,color],[1,color]],showscale=False,showlegend=True,name=label,hovertemplate="%{location}<extra>"+label+"</extra>",marker_line_width=.65,marker_line_color="#344354",marker_opacity=1))
+        fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon={"north":85,"south":-55,"allies":0,"all":0}[focus],lat=25),showland=True,landcolor="#a5a5a5",showcountries=True,countrycolor="#344354",countrywidth=.65,showcoastlines=True,coastlinecolor="#344354",showocean=True,oceancolor="#142b44",showframe=False)
         fig.update_layout(height=600,margin=dict(l=0,r=0,t=0,b=0),legend=dict(orientation="h",y=-.08),dragmode="pan")
         st.plotly_chart(fig,use_container_width=True,key="daniel_global_globe_"+focus)
+        st.caption("Full territorial fills use ISO-3 country polygons, not point markers. Rotate to view the opposite hemisphere.")
+        with st.expander("Country-by-country map key"):
+            for label,codes,color in groups:
+                st.markdown(f"**{label}** — " + ", ".join(codes))
         if focus == "all":
             st.info("Worldwide scope includes all governments, including unclassified countries; colors describe relationships, not exemption.")
         elif focus == "allies":
