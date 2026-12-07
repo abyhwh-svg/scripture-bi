@@ -29,11 +29,12 @@ def geopolitical_panel():
             ("King of the north — Russia",["RUS"],"#123c83"),
             ("King of the south — Anglo-American",["USA"],"#991b24"),
             ("King of the south — Britain",["GBR"],"#c44950"),
-            ("Selected Russian security partners",["BLR","KAZ","KGZ","TJK","PRK"],"#3668ac"),
-            ("Selected Russian strategic partners",["CHN","IRN"],"#7da6d8"),
-            ("Overlapping strategic partnerships — India",["IND"],"#c0d3ed"),
-            ("Other NATO members",["ALB","BEL","BGR","CAN","HRV","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","ISL","ITA","LVA","LTU","LUX","MNE","NLD","MKD","NOR","POL","PRT","ROU","SVK","SVN","ESP","SWE","TUR"],"#df8388"),
-            ("Selected US treaty allies outside NATO",["AUS","JPN","KOR","PHL","THA"],"#f2c1c4")]
+            ("Russia-led CSTO members — treaty framework",["BLR","KAZ","KGZ","TJK"],"#3668ac"),
+            ("Russia–North Korea mutual defence treaty",["PRK"],"#527fba"),
+            ("Strategic cooperation — China and Iran",["CHN","IRN"],"#7da6d8"),
+            ("India — independent multi-alignment",["IND"],"#c0d3ed"),
+            ("NATO members — collective defence treaty",["ALB","BEL","BGR","CAN","HRV","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","ISL","ITA","LVA","LTU","LUX","MNE","NLD","MKD","NOR","POL","PRT","ROU","SVK","SVN","ESP","SWE","TUR"],"#df8388"),
+            ("US treaty allies outside NATO",["AUS","JPN","KOR","PHL","THA"],"#f2c1c4")]
         active={"north":[0,3,4,5],"south":[1,2,6,7],"allies":[3,4,5,6,7],"all":list(range(len(groups)))}[focus]
         for i,(label,codes,color) in enumerate(groups):
             if i not in active:
@@ -50,7 +51,7 @@ def geopolitical_panel():
             st.info("Worldwide scope includes all governments, including unclassified countries; colors describe relationships, not exemption.")
         if focus == "allies":
             st.info("Allying governments include associated powers and overlapping partnerships. Unclassified governments remain within the broader prophetic scope; gray does not imply an alliance.")
-        st.caption("Dark blue identifies Russia; dark red identifies the United States, with Britain in a lighter red; lighter shades identify documented security relationships and strategic partnerships. Shades are categorical, not numerical measures of allegiance. Pale blue for India indicates a selected relationship, not exclusive alignment. Gray colors do not imply prophetic exemption.")
+        st.caption("Dark blue identifies Russia; dark red identifies the United States; Britain is shown in lighter red. Different lighter shades distinguish treaty frameworks from strategic cooperation. India is shown separately as an independently multi-aligned state, not as an exclusive member of either bloc. Gray countries are not classified in this illustrative map.")
         st.caption("Drag to rotate the globe. Gray indicates countries not classified in this illustrative selection. Membership and partnership details require current verification; India maintains strategic partnerships with both Russia and the United States.")
         st.markdown("**Relationship evidence:** [India–Russia partnership (2025)](https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156315&lang=1&reg=3) · [India’s multiple defence partnerships (2026)](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2273854&lang=2&reg=48) · [China, Russia, Iran and North Korea (2025)](https://www.uscc.gov/annual-report/2025/chapter-3-axis-of-autocracy)")
     with right:
@@ -72,6 +73,16 @@ def geopolitical_panel():
     st.markdown("[Read the Bible passages](https://www.jw.org/en/library/bible/)")
 
 
+    with st.expander("How to read the alliance colors and evidence"):
+        st.markdown("**Formal treaty / collective-defence relationships**")
+        st.write("NATO membership, the CSTO framework, the Russia–North Korea comprehensive strategic partnership treaty, and US bilateral treaty alliances are shown separately. Treaty membership does not mean identical foreign policy or automatic agreement on every issue.")
+        st.markdown("**Strategic cooperation**")
+        st.write("China and Iran are displayed as strategic partners in selected areas, not as members of a single mutual-defence alliance with Russia.")
+        st.markdown("**Independent or overlapping relationships**")
+        st.write("India maintains significant defence and strategic relationships with Russia and the United States while pursuing an independent foreign policy. Its pale-blue category is deliberately distinct from formal bloc membership.")
+        st.markdown("**Unclassified / gray**")
+        st.write("Gray means this map does not assign the country to one of these selected relationship categories. It does not mean neutral, uninvolved, or outside the worldwide scope of the prophecy discussion.")
+        st.caption("These are present-day political relationship categories, not direct identifications stated by Daniel. Membership and treaty status should be checked against current official records before publication.")
     st.divider()
     st.subheader("Daniel 12:1 — Worldwide setting")
     st.write("Daniel 12:1 specifically describes Michael standing up and a time of distress. This globe is a separate worldwide-context view; it does not claim that Daniel 12:1 itself names modern states or assigns each country to either king.")
