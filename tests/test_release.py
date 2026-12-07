@@ -30,10 +30,19 @@ class ReleaseTests(unittest.TestCase):
         app.session_state["atlas_open"] = True
         app.run()
         self.assertFalse(list(app.exception), str(app.exception))
-        workspace = next(w for w in app.selectbox if w.label == "Choose research area")
-        for option in workspace.options:
+        for key in ["books_Hebrew Scriptures","books_Greek Scriptures","writers_Hebrew Scriptures","writers_Greek Scriptures"]:
+            self.assertIsNotNone(app.multiselect(key=key))
+        self.assertTrue(any("Entire Bible" in h.value for h in app.subheader))
+        for label in ["BIBLE PROPHECY","ARCHAEOLOGY","ADDITIONAL WRITINGS"]:
+            with self.subTest(navigation=label):
+                next(b for b in app.button if b.label == label).click().run()
+                self.assertFalse(list(app.exception), str(app.exception))
+                next(b for b in app.button if b.label == "← Return to Bible atlas").click().run()
+                self.assertFalse(list(app.exception), str(app.exception))
+        for option in ["Context and authorship","Religious traditions","Kingdoms and royal history","Messianic lineage and people","Comparative canon","Prophecy","Bible writers","Historical sources","Archaeology"]:
             with self.subTest(workspace=option):
-                next(w for w in app.selectbox if w.label == "Choose research area").select(option).run()
+                app.session_state["atlas_page"] = option
+                app.run()
                 self.assertFalse(list(app.exception), str(app.exception))
 
 if __name__ == "__main__":
