@@ -71,7 +71,9 @@ def world_power_panel():
             location = st.radio("Globe focus",["United States","Britain"],horizontal=True,key="daniel_atlantic")
             lon = -95 if location=="United States" else -2
             fig.add_trace(go.Choropleth(locations=["USA","GBR"],locationmode="ISO-3",z=[1,1],colorscale=[[0,p[8]],[1,p[8]]],showscale=False))
-        if selected != "Anglo-American" or location == "United States":\n            _add_beast_overlay(fig, selected)\n        base(fig,lon,p[5])
+        if selected != "Anglo-American" or location == "United States":
+            _add_beast_overlay(fig, selected)
+        base(fig,lon,p[5])
         fig.update_layout(transition=dict(duration=900,easing="cubic-in-out"))
         st.plotly_chart(fig,use_container_width=True,key="daniel_historical_globe")
     st.markdown("**"+p[0]+" — "+p[1]+" — "+p[2]+"**")
