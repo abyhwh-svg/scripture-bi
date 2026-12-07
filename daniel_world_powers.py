@@ -108,12 +108,30 @@ def world_power_panel():
         keyword_map={
             "Babylon":["babylon"],
             "Medo-Persia":["achaemenid","persian"],
-            "Greece":["macedon","alexander","seleucid","ptolemaic","antigonid","lys imachid"],
+            "Greece":["macedon","alexander","seleucid","ptolemaic","antigonid","lysimach"],
             "Rome":["roman empire","roman republic","rome"],
             "Anglo-American":["united kingdom","british empire","united states","united states of america"]
         }
-        default_year={"Babylon":-539,"Medo-Persia":-330,"Greece":-300,"Rome":100,"Anglo-American":2000}[selected]
-        year=st.slider("Historical year (BCE negative; CE positive)",-1000,2024,default_year,key="daniel_empire_year")
+        periods={
+            "Babylon":(-626,-539,-560),
+            "Medo-Persia":(-550,-330,-450),
+            "Greece":(-336,-30,-323),
+            "Rome":(-63,476,100),
+            "Anglo-American":(1914,2024,2000)
+        }
+        first,last,default_year=periods[selected]
+        if selected=="Greece":
+            stage=st.radio("Greek historical stage",["Alexander's empire","Successor kingdoms"],horizontal=True,key="daniel_greek_stage")
+            if stage=="Alexander's empire":
+                first,last,default_year=-336,-323,-323
+                keyword_map["Greece"]=["macedon","alexander"]
+            else:
+                first,last,default_year=-322,-30,-300
+                keyword_map["Greece"]=["macedon","seleucid","ptolemaic","antigonid","lysimach","cassander"]
+        else:
+            stage="main"
+        year=st.slider("Historical year (BCE negative; CE positive)",first,last,default_year,key="daniel_empire_year_"+selected+"_"+stage)
+        st.caption("Exploration windows are selected historical periods, not exact prophetic reign dates.")
         visible=filter_cliopatria(dataset,year,keyword_map[selected])
         if visible:
             layer={"type":"FeatureCollection","features":visible}
