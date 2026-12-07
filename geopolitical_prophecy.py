@@ -153,6 +153,74 @@ def geopolitical_panel():
             st.markdown("[Supporting publication]("+url+")")
     st.info("Interpretive boundary: this timeline presents the published identification and its historical reasoning. It does not assign every modern country to a prophetic king, and it does not turn today’s treaty or strategic partners into a permanent prophetic roster.")
 
+
+    st.divider()
+    st.subheader("Alliance history — when memberships actually changed")
+    st.caption("This is a separate political-history layer. It records treaty and organization dates, not prophetic appointments. NATO membership does not automatically mean every member is individually identified in Daniel as the king of the south's ally.")
+    alliance_track = st.radio("Choose an alliance history",["NATO enlargement","Collective Security Treaty / CSTO","Russia–North Korea treaty"],horizontal=True,key="alliance_history_track")
+    if alliance_track == "NATO enlargement":
+        events = [
+            ("1949","Founding — 12 members","Belgium, Canada, Denmark, France, Iceland, Italy, Luxembourg, Netherlands, Norway, Portugal, United Kingdom, United States.",["BEL","CAN","DNK","FRA","ISL","ITA","LUX","NLD","NOR","PRT","GBR","USA"]),
+            ("1952","Greece and Türkiye join","Two additional members accede.",["GRC","TUR"]),
+            ("1955","West Germany joins","The Federal Republic of Germany joins; reunification in 1990 brings the former East German territory into NATO.",["DEU"]),
+            ("1982","Spain joins","Spain becomes a NATO member.",["ESP"]),
+            ("1999","First post-Cold War enlargement","Czechia, Hungary and Poland join.",["CZE","HUN","POL"]),
+            ("2004","Second post-Cold War enlargement","Bulgaria, Estonia, Latvia, Lithuania, Romania, Slovakia and Slovenia join.",["BGR","EST","LVA","LTU","ROU","SVK","SVN"]),
+            ("2009","Albania and Croatia join","Two Western Balkan states accede.",["ALB","HRV"]),
+            ("2017","Montenegro joins","Montenegro becomes a member.",["MNE"]),
+            ("2020","North Macedonia joins","North Macedonia becomes a member.",["MKD"]),
+            ("2023","Finland joins","Finland becomes the 31st member.",["FIN"]),
+            ("2024","Sweden joins","Sweden becomes the 32nd member.",["SWE"])
+        ]
+        source_url="https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10"
+        source_label="NATO official enlargement chronology"
+    elif alliance_track == "Collective Security Treaty / CSTO":
+        events = [
+            ("1992","Collective Security Treaty signed","Armenia, Kazakhstan, Kyrgyzstan, Russia, Tajikistan and Uzbekistan sign the treaty.",["ARM","KAZ","KGZ","RUS","TJK","UZB"]),
+            ("1993","Additional states join","Azerbaijan, Belarus and Georgia join the treaty.",["AZE","BLR","GEO"]),
+            ("1999","Treaty renewal changes membership","Armenia, Belarus, Kazakhstan, Kyrgyzstan, Russia and Tajikistan sign the extension protocol; Azerbaijan, Georgia and Uzbekistan do not renew.",["ARM","BLR","KAZ","KGZ","RUS","TJK"]),
+            ("2002","CSTO established","The Collective Security Treaty is reorganized into the Collective Security Treaty Organization.",["ARM","BLR","KAZ","KGZ","RUS","TJK"]),
+            ("2006","Uzbekistan resumes membership","Uzbekistan rejoins the organization.",["UZB"]),
+            ("2012","Uzbekistan suspends membership","Uzbekistan suspends its participation; the organization’s six other members remain.",["ARM","BLR","KAZ","KGZ","RUS","TJK"])
+        ]
+        source_url="https://en.odkb-csto.org/25years/"
+        source_label="CSTO official history"
+    else:
+        events = [
+            ("2000","Earlier bilateral treaty","The 2000 Russia–North Korea friendship treaty provides an earlier framework for bilateral relations.",["RUS","PRK"]),
+            ("2024 — 19 June","Comprehensive Strategic Partnership signed","The two governments sign a new treaty in Pyongyang.",["RUS","PRK"]),
+            ("2024 — 4 December","New treaty enters into force","The ratification instruments are exchanged and the new treaty enters into force, including a mutual-assistance clause in the event of armed attack.",["RUS","PRK"])
+        ]
+        source_url="https://en.yna.co.kr/view/AEN20241205000900315"
+        source_label="Yonhap report citing KCNA on entry into force"
+    event_labels=[e[0] for e in events]
+    selected_event=st.select_slider("Select a membership or treaty milestone",options=event_labels,value=event_labels[-1],key="alliance_history_event")
+    event=next(e for e in events if e[0]==selected_event)
+    st.markdown("**"+event[0]+" — "+event[1]+"**")
+    st.write(event[2])
+    hist=go.Figure(go.Choropleth(
+        locations=event[3],z=[1]*len(event[3]),locationmode="ISO-3",
+        colorscale=[[0,"#b58c55"],[1,"#b58c55"]],showscale=False,
+        marker_line_color="#f3dfad",marker_line_width=1.1,
+        hovertemplate="%{location}<extra>"+event[1]+"</extra>",name=event[1]))
+    hist.update_geos(projection_type="orthographic",
+        projection_rotation=dict(lon=15 if alliance_track=="NATO enlargement" else 65,lat=35),
+        showland=True,landcolor="#929aa2",showcountries=True,
+        countrycolor="#344354",countrywidth=.65,showocean=True,
+        oceancolor="#142b44",showcoastlines=True,coastlinecolor="#344354")
+    hist.update_layout(height=430,margin=dict(l=0,r=0,t=0,b=0),
+        transition=dict(duration=900,easing="cubic-in-out"),
+        paper_bgcolor="#0a1725",font_color="#eee4ce")
+    st.plotly_chart(hist,use_container_width=True,key="alliance_history_globe_"+str(event_labels.index(selected_event)))
+    st.caption("Highlighted countries show the treaty members or parties at the selected milestone. The map uses present-day country outlines for readability; it is not a historical-border reconstruction.")
+    with st.expander("Full milestone list"):
+        for year,title,detail,codes in events:
+            st.markdown("**"+year+" — "+title+"**")
+            st.write(detail)
+            st.caption("Highlighted ISO country codes: "+", ".join(codes))
+    st.markdown("**Source:** ["+source_label+"]("+source_url+")")
+    st.info("Keep political membership evidence separate from prophetic interpretation. Treaty membership, strategic partnership, military cooperation and diplomatic alignment are different categories.")
+
     st.divider()
     st.subheader("Daniel 12:1 — Worldwide setting")
     st.write("Daniel 12:1 specifically describes Michael standing up and a time of distress. This globe is a separate worldwide-context view; it does not claim that Daniel 12:1 itself names modern states or assigns each country to either king.")
