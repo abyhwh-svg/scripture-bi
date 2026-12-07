@@ -81,6 +81,18 @@ Light to nations|Heavenly responsibility|Not mapped|Isaiah|Luke
 Prophet like Moses|Ministry|Not mapped|Moses|Luke
 Gentiles hope in him|Heavenly responsibility|Not mapped|Isaiah|Paul"""
 
+EVENTS = """2 BCE|Birth and childhood|Birth in Bethlehem|Matthew 2:1–6; Luke 2:1–7|Bethlehem
+Early childhood|Birth and childhood|Flight to Egypt and return|Matthew 2:13–23|Egypt
+c. 12 CE|Birth and childhood|Jesus at the temple aged twelve|Luke 2:41–50|Jerusalem
+29 CE|Ministry|Baptism and anointing|Matthew 3:13–17; Luke 3:21–23|Jordan region
+30 CE|Ministry|Temple cleansing|John 2:13–22|Jerusalem
+Ministry period|Ministry|Reading Isaiah in Nazareth|Luke 4:16–21|Nazareth
+Ministry period|Ministry|Teaching and healing in Galilee|Matthew 4:12–25|Galilee
+33 CE, Nisan 9|Final week|Entry into Jerusalem|Matthew 21:1–11; John 12:12–15|Jerusalem
+33 CE, Nisan 14|Final week|Final meal, arrest, trial and death|Matthew 26–27; John 18–19|Jerusalem
+33 CE, Nisan 16|Resurrection and exaltation|Resurrection|Matthew 28:1–10; John 20:1–18|Jerusalem
+33 CE, forty days after resurrection|Resurrection and exaltation|Ascension|Acts 1:3–12|Mount of Olives"""
+
 def messiah_panel():
     st.header("Jesus Christ — the promised Messiah")
     st.caption("Preliminary scriptural cross-reference catalog. Status follows Christian and Jehovah's Witness interpretation; not independent historical verification.")
@@ -105,9 +117,28 @@ def messiah_panel():
     fig.update_layout(height=420,margin=dict(l=0,r=0,t=0,b=0))
     st.plotly_chart(fig,use_container_width=True,key="messiah_globe")
     st.caption("Approximate regions only; Egypt and Jordan markers do not establish exact sites. Heavenly and uncertain locations are not mapped.")
-    stages = list(df.Stage.unique())
-    st.markdown("**Historical sequence — selected connections**")
-    st.bar_chart(rows.Stage.value_counts().reindex(stages,fill_value=0))
+    events = pd.read_csv(StringIO(EVENTS), sep="|", names=["Date","Stage","Event","Scriptures","Region"])
+    events = events[events.Stage.isin(rows.Stage.unique())]
+    st.markdown("**Chronology of Christ's earthly life**")
+    st.caption("Preliminary chronology follows Jehovah's Witness dating conventions. Exact dates and appendix references await source audit. Sequence spacing is not proportional to elapsed time.")
+    if not events.empty:
+        fig_time = go.Figure(go.Scatter(x=list(range(len(events))), y=[0]*len(events), mode="lines+markers", text=events.Event, customdata=events[["Date","Scriptures","Region"]].values, hovertemplate="%{text}<br>%{customdata[0]}<br>%{customdata[1]}<br>%{customdata[2]}<extra></extra>", marker=dict(size=12,color="#d4af37")))
+        fig_time.update_xaxes(tickmode="array",tickvals=list(range(len(events))),ticktext=events.Date.tolist(),tickangle=-35)
+        fig_time.update_yaxes(visible=False)
+        fig_time.update_layout(height=260,margin=dict(l=10,r=10,t=10,b=100))
+        st.plotly_chart(fig_time,use_container_width=True,key="messiah_chronology")
+        event = st.selectbox("Explore an event",events.Event.tolist(),key="messiah_event")
+        selected_event = events[events.Event == event].iloc[0]
+        st.write(selected_event.Date + " — " + selected_event.Region)
+        st.write(selected_event.Scriptures)
+        st.caption("Related expectations from the same stage (not necessarily fulfilled at this specific event):")
+        st.dataframe(rows[rows.Stage == selected_event.Stage][["Expectation","Hebrew Scriptures","Greek Scriptures","Status"]],hide_index=True,use_container_width=True)
+    else:
+        st.info("No earthly events in the selected stage.")
+    with st.expander("Gospel writing chronology — separate from event dates"):
+        st.table(pd.DataFrame([["Matthew","c. 41 CE"],["Mark","c. 60–65 CE"],["Luke","c. 56–58 CE"],["John","c. 98 CE"]],columns=["Account","Approximate completion"]))
+        st.caption("Preliminary dates following NWT book-table conventions; exact source comparison pending.")
+    st.download_button("Download selected event chronology",events.to_csv(index=False),"messiah_events.csv","text/csv",key="messiah_events_csv")
     for _, r in rows.iterrows():
         mark = {"Fulfilled":"✓","Continuing":"◷","Future":"○"}[r.Status]
         with st.expander(mark + " " + r.Expectation):
