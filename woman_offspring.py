@@ -1,6 +1,6 @@
 """Passage sequence for the woman and her offspring."""
 
-import streamlit as st
+from prophecy_reading import passage_sequence
 
 PASSAGES = {
     "Genesis 3:15": (
@@ -27,22 +27,8 @@ PASSAGES = {
 
 
 def woman_offspring_panel(art_path):
-    sequence, reading = st.columns([1, 2], gap="large")
-    with sequence:
-        reference = st.radio(
-            "Scripture sequence",
-            list(PASSAGES),
-            format_func=lambda ref: f"{ref} — {PASSAGES[ref][0]}",
-            key="woman_offspring_passage",
-        )
-    title, explanation, connection = PASSAGES[reference]
-    with reading:
-        details, artwork = st.columns([3, 2], gap="medium")
-        with details:
-            st.subheader(reference)
-            st.markdown(f"**{title}**")
-            st.write(explanation)
-            st.write(connection)
-        with artwork:
-            st.image(str(art_path), caption="Artwork for the woman and offspring")
-        st.caption("The passages include symbolic scenes without assigned map locations.")
+    passage_sequence(
+        PASSAGES, art_path, key="woman_offspring_passage",
+        art_caption="Artwork for the woman and offspring",
+        note="The passages include symbolic scenes without assigned map locations.",
+    )
