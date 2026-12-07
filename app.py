@@ -219,7 +219,7 @@ with insights:
 research_panel(arch_filtered, arch)
 
 st.header("Additional research workspaces")
-workspace = st.selectbox("Choose research area", ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy"]).replace
+workspace = st.selectbox("Choose research area", ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy"])
 if workspace == "Context and authorship":
     from context_research import context_panel, authorship_panel
     context_panel()
@@ -233,6 +233,9 @@ elif workspace == "Kingdoms and royal history":
 elif workspace == "Comparative canon":
     from canon import canon_panel
     canon_panel()
+elif workspace == "Prophecy":
+    from prophecy import prophecy_panel
+    prophecy_panel()
 else:
     from people_research import people_panel
     people_panel()
