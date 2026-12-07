@@ -8,7 +8,7 @@ COLORS={'1914':'#b99b60','Babylon':'#a78bfa','World powers':'#60a5fa'}
 def prophecy_panel():
     st.header('Prophecy and fulfillment')
     st.info('Context determines meaning: examine surrounding verses, language, audience, history and related passages. Distinguish explicit explanations from interpretive applications.')
-    subjects = {"Babylon":"Babylon — literal and symbolic","Future":"Future of Earth","Alexander":"Alexander — Daniel 8","Woman":"Woman and offspring — Genesis 3:15","1914":"Nebuchadnezzar — Daniel 2 and 4","Geopolitics":"King of the north and south","Messiah":"Jesus Christ — the promised Messiah"}
+    subjects = {"Babylon":"Babylon — literal and symbolic","Future":"Future of Earth","Alexander":"Alexander — Daniel 8","Woman":"Woman and offspring — Genesis 3:15","1914":"Daniel 2 — Succession of world powers","Geopolitics":"King of the north and south","Messiah":"Jesus Christ — the promised Messiah"}
     topic=st.session_state.get("prophecy_topic")
     if topic not in subjects:
         st.markdown("""<style>div[class*="st-key-subject_"] button {border-radius:50%; aspect-ratio:1; width:min(100%,150px); min-height:100px; border:2px solid #c9a568; color:#e8c98d; background:#152b3d; white-space:normal; margin:auto;} div[class*="st-key-subject_"] {text-align:center;} </style>""",unsafe_allow_html=True)
@@ -57,6 +57,9 @@ def prophecy_panel():
         from geopolitical_prophecy import geopolitical_panel
         geopolitical_panel()
         return
+    if topic == "1914":
+        from daniel_world_powers import world_power_panel
+        world_power_panel()
     data=pd.read_csv(ROOT/'prophecy.csv',keep_default_na=False)
     rows=data[data.topic==topic]
     st.subheader(TOPICS[topic])
