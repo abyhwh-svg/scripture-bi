@@ -8,17 +8,38 @@ COLORS={'1914':'#b99b60','Babylon':'#a78bfa','World powers':'#60a5fa'}
 def prophecy_panel():
     st.header('Prophecy and fulfillment')
     st.info('Context determines meaning: examine surrounding verses, language, audience, history and related passages. Distinguish explicit explanations from interpretive applications.')
-    if st.button('Jesus Christ — the promised Messiah', key='messiah_topic', use_container_width=True):
-        st.session_state.prophecy_topic='Messiah'
-    if st.button("King of the north and king of the south",key="geopolitical_topic",use_container_width=True):
-        st.session_state.prophecy_topic="Geopolitics"
-    if 'prophecy_topic' not in st.session_state: st.session_state.prophecy_topic='1914'
-    for col,(key,desc) in zip(st.columns(3),TOPICS.items()):
-        with col:
-            st.markdown(f'<div style="border:2px solid {COLORS[key]};border-radius:50%;width:110px;height:110px;margin:auto;display:flex;align-items:center;justify-content:center;text-align:center;color:{COLORS[key]};font-weight:bold">{key}</div>',unsafe_allow_html=True)
-            if st.button(key,key='prophecy_'+key,use_container_width=True): st.session_state.prophecy_topic=key
-            st.caption(desc)
-    topic=st.session_state.prophecy_topic
+    subjects = {"Babylon":"Babylon — literal and symbolic","Future":"Future of Earth","Alexander":"Alexander — Daniel 8","Woman":"Woman and offspring — Genesis 3:15","1914":"Nebuchadnezzar — Daniel 2 and 4","Geopolitics":"King of the north and south","Messiah":"Jesus Christ — the promised Messiah"}
+    topic=st.session_state.get("prophecy_topic")
+    if topic not in subjects:
+        from globe import globe
+        left,center,right=st.columns([1,2,1])
+        for col,keys in [(left,["Babylon","Alexander","1914"]),(right,["Future","Woman","Geopolitics"])]:
+            with col:
+                for key in keys:
+                    if st.button(subjects[key],key="subject_"+key,use_container_width=True):
+                        st.session_state.prophecy_topic=key
+                        st.rerun()
+        with center:
+            globe(points=[],lat=32,lon=34,zoom=1)
+            if st.button(subjects["Messiah"],key="subject_Messiah",type="primary",use_container_width=True):
+                st.session_state.prophecy_topic="Messiah"
+                st.rerun()
+        return
+    if st.button("← All prophecy subjects"):
+        st.session_state.prophecy_topic=None
+        st.rerun()
+    st.title(subjects[topic])
+    if topic in ("Future","Woman"):
+        passages = {"Future":[("Daniel 2:44","God's Kingdom replaces human kingdoms"),("Psalm 37:29","The righteous live on earth"),("Revelation 21:3–4","Death and suffering removed")],"Woman":[("Genesis 3:15","Promise concerning the woman and offspring"),("Galatians 3:16, 29","Christ and those belonging to him"),("Revelation 12:1–17","Symbolic woman and opposition"),("Revelation 20:1–10","Final defeat of Satan")]}[topic]
+        from globe import globe
+        globe(points=[],lat=32,lon=34,zoom=1)
+        for ref,description in passages:
+            with st.expander(ref):
+                st.write(description)
+        st.caption("Interpretive overview; symbolic events are not assigned physical coordinates.")
+        return
+    if topic == "Alexander":
+        topic="World powers"
     if topic == 'Messiah':
         from messiah_research import messiah_panel
         messiah_panel()
