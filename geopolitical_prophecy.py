@@ -288,6 +288,9 @@ def geopolitical_panel():
     }
     view_title, view_layers, view_lon, view_lat, view_note = historical_views[chosen]
     st.markdown("**Historical globe focus: " + view_title + "**")
+    boundary_context = st.checkbox(
+        "Overlay historical territorial context (approximate modern-country outlines)",
+        value=False,key="historical_boundary_context")
     historical_fig = go.Figure()
     # Fixed three trace slots let Plotly animate changing numbers of geopolitical groups.
     for slot in range(3):
@@ -317,6 +320,23 @@ def geopolitical_panel():
             traces=[0,1,2],
             layout=go.Layout(geo=dict(projection=dict(
                 type="orthographic",rotation=dict(lon=frame_lon,lat=frame_lat))))))
+    if boundary_context:
+        context_codes = {
+            "World War I era":["GBR","USA"],
+            "World War II":["DEU"],
+            "After World War II":["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],
+            "1991":["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],
+            "2017":["RUS"],
+            "2018":["RUS","BLR"],
+            "2023–2025 published explanations":["RUS","BLR","USA","GBR"]
+        }.get(chosen,[])
+        historical_fig.add_trace(go.Choropleth(
+            locations=context_codes,z=[1]*len(context_codes),locationmode="ISO-3",
+            colorscale=[[0,"rgba(246,211,128,0.08)"],[1,"rgba(246,211,128,0.08)"]],
+            showscale=False,marker_line_color="#f6d380",marker_line_width=2.8,
+            name="Historical territorial context (approximate)",
+            hovertemplate="%{location}<extra>Approximate historical context</extra>"))
+
     historical_fig.frames=frames
     historical_fig.update_geos(
         projection_type="orthographic",
