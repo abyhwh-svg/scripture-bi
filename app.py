@@ -33,7 +33,7 @@ if not st.session_state.atlas_open:
     st.markdown('<div style="text-align:center;letter-spacing:.2em;color:#c8b58e">AN INTERACTIVE HISTORICAL ATLAS</div><h1 style="text-align:center;letter-spacing:.28em;font-size:clamp(2rem,6vw,4rem)">SCRIPTURE</h1>', unsafe_allow_html=True)
     import streamlit.components.v1 as components
     entrance = components.declare_component("scripture_entrance", path=str(ROOT / "entrance_component"))
-    if entrance(config={"lon":34}, texture=base64.b64encode((ROOT / "earth_texture.jpg").read_bytes()).decode(), key="welcome_entrance", default=False):
+    if entrance(config={"lon":34}, texture=base64.b64encode((ROOT / "earth_texture.jpg").read_bytes()).decode(), key="welcome_entrance_"+str(st.session_state.get("entrance_generation",0)), default=False):
         st.session_state.atlas_open = True
         st.rerun()
     st.markdown('<p style="text-align:center;color:#e4cca0">Click the globe to discover the geographical and historical world of the Bible.</p>', unsafe_allow_html=True)
@@ -42,6 +42,7 @@ if not st.session_state.atlas_open:
 
 if st.button("← Home", key="atlas_home"):
     st.session_state.atlas_open = False
+    st.session_state.entrance_generation = st.session_state.get("entrance_generation",0)+1
     st.rerun()
 
 @st.cache_data
