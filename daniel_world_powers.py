@@ -31,6 +31,23 @@ def _interactive_statue():
     <linearGradient id="clay"><stop stop-color="#776a65"/><stop offset=".5" stop-color="#d4bba8"/><stop offset="1" stop-color="#86736d"/></linearGradient>
     </defs>""" + "".join(links) + """<text x="120" y="413" fill="currentColor" font-size="8" text-anchor="middle">SELECT A METAL SECTION</text></svg>"""
 
+def _add_beast_overlay(fig, power):
+    # Stylized translucent outlines placed over the selected schematic territory.
+    # These are teaching motifs, not literal geographic or zoological evidence.
+    outlines = {
+      "Babylon": ([(42,33),(41,34),(42,35),(44,35),(45,34),(46,34),(45,33),(44,32),(43,32),(42,33)],[(42,33),(40,34),(39,35),(40,34),(42,34)],[(44,34),(46,35),(47,35)]),
+      "Medo-Persia": ([(48,34),(50,35),(53,35),(55,34),(57,34),(59,35),(57,33),(54,32),(51,32),(48,33),(48,34)],[(49,34),(47,36),(48,34)],[(56,34),(59,36),(58,34)]),
+      "Greece": ([(37,35),(39,37),(42,37),(44,36),(47,36),(49,37),(48,34),(45,33),(42,33),(39,34),(37,35)],[(39,35),(36,37),(38,35)],[(44,36),(45,38),(46,36)]),
+      "Rome": ([(10,39),(12,41),(15,41),(18,40),(20,39),(18,37),(15,36),(12,37),(10,39)],[(12,39),(9,41),(11,39)],[(18,39),(21,41),(20,39)]),
+      "Anglo-American": ([(-103,39),(-100,42),(-96,42),(-93,40),(-90,40),(-93,37),(-98,36),(-103,39)],[(-100,40),(-104,42),(-102,40)],[(-93,40),(-90,42),(-91,40)])
+    }
+    for segment in outlines.get(power, ()):
+        fig.add_trace(go.Scattergeo(
+            lon=[v[0] for v in segment], lat=[v[1] for v in segment],
+            mode="lines", line=dict(color="rgba(246,224,175,0.88)",width=3),
+            showlegend=False, hoverinfo="skip"
+        ))
+
 def world_power_panel():
     st.subheader("Daniel 2:30–44 — World powers")
     q=st.query_params.get("metal")
@@ -54,7 +71,7 @@ def world_power_panel():
             location = st.radio("Globe focus",["United States","Britain"],horizontal=True,key="daniel_atlantic")
             lon = -95 if location=="United States" else -2
             fig.add_trace(go.Choropleth(locations=["USA","GBR"],locationmode="ISO-3",z=[1,1],colorscale=[[0,p[8]],[1,p[8]]],showscale=False))
-        base(fig,lon,p[5])
+        if selected != "Anglo-American" or location == "United States":\n            _add_beast_overlay(fig, selected)\n        base(fig,lon,p[5])
         fig.update_layout(transition=dict(duration=900,easing="cubic-in-out"))
         st.plotly_chart(fig,use_container_width=True,key="daniel_historical_globe")
     st.markdown("**"+p[0]+" — "+p[1]+" — "+p[2]+"**")
