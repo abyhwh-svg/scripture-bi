@@ -194,30 +194,42 @@ def geopolitical_panel():
     st.caption("Scripture / publication context: "+item[3])
     st.markdown("[Open the supporting publication]("+item[4]+")")
     historical_views = {
-        "World War I era": ("Anglo-American partnership", ["USA","GBR"], -45, 35,
-            "The map focuses on Britain and the United States. Borders are modern reference outlines, not a reconstruction of 1914 borders."),
-        "World War II": ("Nazi Germany in Europe", ["DEU"], 15, 51,
-            "The map focuses on Germany as the historical occupant described in the cited Witness explanation. Modern country borders are used only as geographic reference."),
-        "After World War II": ("Soviet Union and rival powers", ["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"], 60, 52,
-            "The highlighted modern states approximate the territory of the former Soviet Union; they are not a historical border layer. NATO is discussed in the historical explanation, not mapped as a complete historical membership roster."),
-        "1991": ("Former Soviet region", ["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"], 60, 52,
-            "The highlighted countries are present-day successor states in the former Soviet region, not a claim that they shared one policy after 1991."),
-        "2017": ("Russia", ["RUS"], 90, 58,
-            "The focus is Russia in connection with the 2017 ban described in the cited publication."),
-        "2018": ("Russia and its allies — current identification", ["RUS","BLR"], 70, 55,
-            "This geographic focus illustrates the published identification made in 2018. It is not an exhaustive or permanent roster of allies."),
-        "2023–2025 published explanations": ("Current identifications — both leading powers", ["RUS","BLR","USA","GBR"], 5, 35,
-            "The focus includes Russia and the Anglo-American World Power. Present-day alliance categories above remain separate from this historical interpretation.")
+        "World War I era": ("Anglo-American partnership",
+            [("King of the South — Britain and United States",["USA","GBR"],"#991b24")], -45, 35,
+            "The red territories show the Anglo-American power in the published interpretation. Modern borders are geographic references, not 1914 boundaries."),
+        "World War II": ("Nazi Germany",
+            [("King of the North — Nazi Germany",["DEU"],"#123c83")], 15, 51,
+            "Blue marks the historical power identified in the cited Witness explanation. The present-day Germany outline is only a locator, not a reconstruction of Nazi-era borders."),
+        "After World War II": ("Soviet Union and rival powers",
+            [("King of the North — Soviet Union (approximate territory)",["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],"#123c83"),
+             ("Rival Western alliance — NATO founding members",["USA","GBR","CAN","BEL","DNK","FRA","ISL","ITA","LUX","NLD","NOR","PRT"],"#991b24")], 30, 48,
+            "Blue approximates the former Soviet Union's territory; red shows NATO's 12 founding members. These are modern country outlines, not exact historical borders."),
+        "1991": ("Former Soviet region during transition",
+            [("Former Soviet republics — historical territory, not a current bloc",["RUS","UKR","BLR","MDA","EST","LVA","LTU","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK"],"#8b929b")], 60, 52,
+            "Gray marks the former Soviet republics as a historical grouping during dissolution; it does not assign every successor state to either present-day king."),
+        "2017": ("Russia and the 2017 ban",
+            [("Russia — current role emerging in published explanation",["RUS"],"#123c83")], 90, 58,
+            "Blue highlights Russia in connection with the 2017 ban discussed in the cited publication. It is not an exhaustive list of allies."),
+        "2018": ("Russia and its allies — current identification",
+            [("King of the North — Russia",["RUS"],"#123c83"),
+             ("Associated ally shown separately — Belarus",["BLR"],"#6f91c5")], 70, 55,
+            "Dark blue marks Russia; lighter blue marks one selected associated relationship for illustration. This is not a permanent or exhaustive ally roster."),
+        "2023–2025 published explanations": ("Current identifications — both leading powers",
+            [("King of the North — Russia",["RUS"],"#123c83"),
+             ("Associated relationship — Belarus",["BLR"],"#6f91c5"),
+             ("King of the South — United States and Britain",["USA","GBR"],"#991b24")], 5, 35,
+            "The map distinguishes the two leading powers with dark blue and dark red, with a lighter blue for the selected associated relationship. The current ally roster is not exhaustively defined here.")
     }
-    view_title, view_codes, view_lon, view_lat, view_note = historical_views[chosen]
+    view_title, view_layers, view_lon, view_lat, view_note = historical_views[chosen]
     st.markdown("**Historical globe focus: " + view_title + "**")
     historical_fig = go.Figure()
-    historical_fig.add_trace(go.Choropleth(
-        locations=view_codes, z=[1] * len(view_codes), locationmode="ISO-3",
-        colorscale=[[0,"#4b78b8"],[1,"#4b78b8"]], showscale=False,
-        marker_line_color="#f3dfad", marker_line_width=1.2,
-        name=view_title, hovertemplate="%{location}<extra>" + view_title + "</extra>"
-    ))
+    for layer_label, layer_codes, layer_color in view_layers:
+        historical_fig.add_trace(go.Choropleth(
+            locations=layer_codes, z=[1] * len(layer_codes), locationmode="ISO-3",
+            colorscale=[[0,layer_color],[1,layer_color]], showscale=False,
+            marker_line_color="#f3dfad", marker_line_width=1.2,
+            name=layer_label, hovertemplate="%{location}<extra>" + layer_label + "</extra>"
+        ))
     historical_fig.update_geos(
         projection_type="orthographic",
         projection_rotation=dict(lon=view_lon,lat=view_lat),
