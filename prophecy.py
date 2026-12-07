@@ -11,7 +11,8 @@ def prophecy_panel():
     subjects = {"Babylon":"Babylon — literal and symbolic","Future":"Future of Earth","Alexander":"Alexander — Daniel 8","Woman":"Woman and offspring — Genesis 3:15","1914":"Daniel 2 — Succession of world powers","Geopolitics":"King of the north and south","Messiah":"Jesus Christ — the promised Messiah"}
     topic=st.session_state.get("prophecy_topic")
     if topic not in subjects:
-        st.markdown("""<style>div[class*="st-key-subject_"] button {border-radius:50%; aspect-ratio:1; width:min(100%,150px); min-height:100px; border:2px solid #c9a568; color:#e8c98d; background:#152b3d; white-space:normal; margin:auto;} div[class*="st-key-subject_"] {text-align:center;} </style>""",unsafe_allow_html=True)
+        from prophecy_art import entrance_style
+        st.markdown(entrance_style(ROOT), unsafe_allow_html=True)
         from globe import globe
         left,center,right=st.columns([1,2,1])
         for col,keys in [(left,["Babylon","Alexander","1914"]),(right,["Future","Woman","Geopolitics"])]:
