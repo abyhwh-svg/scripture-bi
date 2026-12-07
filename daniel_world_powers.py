@@ -52,21 +52,9 @@ def _interactive_statue():
     </defs>""" + "".join(links) + """<text x="120" y="413" fill="currentColor" font-size="8" text-anchor="middle">SELECT A METAL SECTION</text></svg>"""
 
 def _add_beast_overlay(fig, power):
-    # Stylized translucent outlines placed over the selected schematic territory.
-    # These are teaching motifs, not literal geographic or zoological evidence.
-    outlines = {
-      "Babylon": ([(42,33),(41,34),(42,35),(44,35),(45,34),(46,34),(45,33),(44,32),(43,32),(42,33)],[(42,33),(40,34),(39,35),(40,34),(42,34)],[(44,34),(46,35),(47,35)]),
-      "Medo-Persia": ([(48,34),(50,35),(53,35),(55,34),(57,34),(59,35),(57,33),(54,32),(51,32),(48,33),(48,34)],[(49,34),(47,36),(48,34)],[(56,34),(59,36),(58,34)]),
-      "Greece": ([(37,35),(39,37),(42,37),(44,36),(47,36),(49,37),(48,34),(45,33),(42,33),(39,34),(37,35)],[(39,35),(36,37),(38,35)],[(44,36),(45,38),(46,36)]),
-      "Rome": ([(10,39),(12,41),(15,41),(18,40),(20,39),(18,37),(15,36),(12,37),(10,39)],[(12,39),(9,41),(11,39)],[(18,39),(21,41),(20,39)]),
-      "Anglo-American": ([(-103,39),(-100,42),(-96,42),(-93,40),(-90,40),(-93,37),(-98,36),(-103,39)],[(-100,40),(-104,42),(-102,40)],[(-93,40),(-90,42),(-91,40)])
-    }
-    for segment in outlines.get(power, ()):
-        fig.add_trace(go.Scattergeo(
-            lon=[v[0] for v in segment], lat=[v[1] for v in segment],
-            mode="lines", line=dict(color="rgba(246,224,175,0.88)",width=3),
-            showlegend=False, hoverinfo="skip"
-        ))
+    p = next(p for p in POWERS if p[0] == power)
+    ring = p[7] or [(-112,34),(-104,46),(-91,46),(-84,35),(-95,31),(-112,34)]
+    _engrave_territory(fig, [{"geometry":{"type":"Polygon","coordinates":[ring]}}], power)
 
 def _engrave_territory(fig, features, power):
     """Fit a symbolic line drawing to the largest polygon and clip every stroke."""
@@ -86,6 +74,13 @@ def _engrave_territory(fig, features, power):
     lines = [LineString(s) for s in BEAST_MOTIFS[power]]
     bounds = unary_union(lines).bounds
     factor = min((x1-x0)/(bounds[2]-bounds[0]),(y1-y0)/(bounds[3]-bounds[1]))*.65
+    # Shrink the whole motif before clipping, preserving recognizable anatomy.
+    def positioned(line, size):
+        return translate(scale(line,xfact=size,yfact=size,origin=(0,0)),xoff=center.x-size*(bounds[0]+bounds[2])/2,yoff=center.y-size*(bounds[1]+bounds[3])/2)
+    for _ in range(12):
+        if all(region.covers(positioned(line,factor)) for line in lines):
+            break
+        factor *= .8
     for line in lines:
         line = translate(scale(line,xfact=factor,yfact=factor,origin=(0,0)),xoff=center.x-factor*(bounds[0]+bounds[2])/2,yoff=center.y-factor*(bounds[1]+bounds[3])/2)
         clipped = line.intersection(region)
