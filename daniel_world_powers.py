@@ -1,5 +1,6 @@
 import streamlit as st
 import plotly.graph_objects as go
+import json
 from historical_globes import base, territory
 
 POWERS = [
@@ -80,6 +81,71 @@ def world_power_panel():
     st.write(p[3])
     st.write(p[6])
     st.caption("Ancient boundaries are schematic. Symbol correlations follow Jehovah’s Witness interpretation; the beasts occur in distinct visions.")
+    st.divider()
+    st.subheader("Explore the selected kingdom's historical territory")
+    st.caption("This explorer is linked to the statue selection above. Upload a scholarly historical GeoJSON dataset to display reconstructed territorial polygons for the selected period.")
+    st.markdown("[Cliopatria historical polity dataset and research paper](https://www.nature.com/articles/s41597-025-04516-9)")
+    historical_file=st.file_uploader("Upload historical polity GeoJSON",type=["geojson","json"],key="daniel_empire_geojson")
+    if historical_file is not None:
+        try:
+            dataset=json.load(historical_file)
+            if dataset.get("type")!="FeatureCollection" or not isinstance(dataset.get("features"),list):
+                st.error("Please upload a GeoJSON FeatureCollection.")
+            else:
+                keyword_map={
+                    "Babylon":["babylon","neo-babylon"],
+                    "Medo-Persia":["achaemenid","persian","medo-pers"],
+                    "Greece":["macedon","alexander","seleucid","ptolemaic","antigonid","lys machid"],
+                    "Rome":["roman","rome","byzantine"],
+                    "Anglo-American":["united kingdom","british","united states","usa","american"]
+                }
+                keywords=keyword_map[selected]
+                year=st.slider("Historical year (BCE negative; CE positive)",-1000,2026,
+                    -539 if selected=="Babylon" else -330 if selected in ("Medo-Persia","Greece") else 100 if selected=="Rome" else 2024,
+                    key="daniel_empire_year")
+                visible=[]
+                for idx,feature in enumerate(dataset["features"]):
+                    props=feature.get("properties") or {}
+                    geom=feature.get("geometry") or {}
+                    if geom.get("type") not in ("Polygon","MultiPolygon"):
+                        continue
+                    normalized={str(k).lower():v for k,v in props.items()}
+                    name=next((normalized[k] for k in ("name","polity","entity","name_en","polity_name") if k in normalized),None)
+                    start=next((normalized[k] for k in ("start","startyear","start_year","from","year_start") if k in normalized),None)
+                    end=next((normalized[k] for k in ("end","endyear","end_year","to","year_end") if k in normalized),None)
+                    if name is None or start is None:
+                        continue
+                    try:
+                        start_year=int(float(start));end_year=int(float(end)) if end not in (None,"","null") else 9999
+                    except (TypeError,ValueError):
+                        continue
+                    if start_year<=year<=end_year and any(word in str(name).lower() for word in keywords):
+                        item=dict(feature);item["id"]=str(idx)
+                        item["properties"]=dict(props,name=str(name))
+                        visible.append(item)
+                if visible:
+                    layer={"type":"FeatureCollection","features":visible}
+                    empire_fig=go.Figure(go.Choropleth(
+                        geojson=layer,locations=[feature["id"] for feature in visible],
+                        featureidkey="id",z=[1]*len(visible),
+                        colorscale=[[0,p[8]],[1,p[8]]],showscale=False,
+                        marker_line_color="#f5e6c5",marker_line_width=.8,
+                        customdata=[feature["properties"]["name"] for feature in visible],
+                        hovertemplate="%{customdata}<extra>"+selected+" historical polity</extra>"))
+                    empire_fig.update_geos(projection_type="orthographic",
+                        projection_rotation=dict(lon=p[4],lat=p[5]),showland=True,
+                        landcolor="#929aa2",showocean=True,oceancolor="#142b44",
+                        showcountries=False,showcoastlines=True,coastlinecolor="#344354",
+                        showframe=False)
+                    empire_fig.update_layout(height=520,margin=dict(l=0,r=0,t=0,b=0),
+                        paper_bgcolor="#0a1725",font_color="#eee4ce")
+                    st.plotly_chart(empire_fig,use_container_width=True,key="statue_linked_historical_territory")
+                    st.caption(str(len(visible))+" matching historical polity polygons for "+selected+" in "+str(year)+". Dataset boundaries are scholarly reconstructions and may be uncertain.")
+                else:
+                    st.info("No matching polygons were found for "+selected+" in "+str(year)+". Check the dataset's name and date fields; no modern borders have been substituted.")
+        except (json.JSONDecodeError,TypeError,ValueError) as exc:
+            st.error("The historical GeoJSON could not be read: "+str(exc))
+
     with st.expander("Literal and symbolic Jerusalem"):
         st.write("1 Chronicles 29:23; Luke 21:24; Galatians 4:26; Hebrews 12:22; Revelation 21:2. Distinguish Davidic Jerusalem, Jerusalem above, heavenly Jerusalem and New Jerusalem in their respective contexts.")
     with st.expander("International political organizations"):
