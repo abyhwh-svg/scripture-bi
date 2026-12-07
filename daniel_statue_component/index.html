@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  body { margin: 0; background: transparent; }
+  svg { width: 100%; height: min(620px, 233vw); display: block; }
+  path {
+    fill: transparent; stroke: transparent; stroke-width: 2.5;
+    vector-effect: non-scaling-stroke; cursor: pointer; outline: none;
+  }
+  path:hover, path:focus-visible { fill: #ffe2a039; stroke: #fff4d6; }
+  path[aria-pressed="true"] {
+    fill: #ffce7829; stroke: #ffdc93; filter: drop-shadow(0 0 5px #ffb93c);
+  }
+</style>
+<svg viewBox="35 0 370 930" aria-label="Daniel 2 statue">
+  <image x="35" width="370" height="930" aria-hidden="true"/>
+  <path data-kingdom="Babylon" aria-label="Gold — Babylon"
+        d="M53 164Q65 137 109 124L132 100 118 65Q102 29 148 3L194 0 214 32 244 64Q262 93 242 113L248 132Q300 147 323 194L285 201 229 207 173 190 113 174 77 190 53 208Z"/>
+  <path data-kingdom="Medo-Persia" aria-label="Silver — Medo-Persia"
+        d="M52 209Q61 169 105 170L164 187 225 212 291 193Q331 191 352 236L350 262 321 283 306 280 304 339 316 401Q201 365 96 372L86 301Q57 261 52 209Z"/>
+  <path data-kingdom="Greece" aria-label="Copper — Greece"
+        d="M96 373Q205 365 316 402L317 451 303 534Q187 509 70 501L67 459 80 415Z"/>
+  <path data-kingdom="Rome" aria-label="Iron — Rome"
+        d="M71 502Q192 509 302 535L283 582 264 627 253 687 234 748 219 792 159 795 149 754 141 686 133 791 65 791 55 732 47 676 64 610 81 562Z"/>
+  <path data-kingdom="Anglo-American" aria-label="Iron and clay — Anglo-American"
+        d="M66 791L133 791 139 824 169 879 166 894 69 895 53 883 59 851Z
+           M160 795L219 792 218 823 245 850 295 874 299 891 214 893 170 872 153 850Z"/>
+</svg>
+<script>
+  const send = (type, extra = {}) => parent.postMessage({isStreamlitMessage: true, type, ...extra}, "*");
+  const image = document.querySelector("image");
+  const regions = document.querySelectorAll("[data-kingdom]");
+  for (const region of regions) {
+    region.setAttribute("role", "button");
+    region.setAttribute("tabindex", "0");
+    const choose = () => send("streamlit:setComponentValue", {
+      value: {kingdom: region.dataset.kingdom, event: performance.timeOrigin + performance.now()},
+      dataType: "json"
+    });
+    region.addEventListener("click", choose);
+    region.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        choose();
+      }
+    });
+  }
+  const resize = () => send("streamlit:setFrameHeight", {height: Math.ceil(document.body.getBoundingClientRect().height)});
+  window.addEventListener("message", event => {
+    if (event.source !== parent || event.data?.type !== "streamlit:render") return;
+    const {art, selected} = event.data.args;
+    if (image.getAttribute("href") !== art) image.setAttribute("href", art);
+    for (const region of regions) {
+      region.setAttribute("aria-pressed", String(region.dataset.kingdom === selected));
+    }
+    resize();
+  });
+  new ResizeObserver(resize).observe(document.body);
+  send("streamlit:componentReady", {apiVersion: 1});
+</script>
+</html>
