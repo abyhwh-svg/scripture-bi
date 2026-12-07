@@ -75,5 +75,16 @@ def additional_departments():
     st.subheader(DEPARTMENTS[selected][0])
     st.write(DEPARTMENTS[selected][1])
     st.caption("Some ancient Jewish writings were later adopted by Christian traditions; categories describe research context, not exclusive ownership.")
+    from pathlib import Path
+    catalog=pd.read_csv(Path(__file__).with_name("writing_catalog.csv"),sep="|")
+    catalog=catalog[catalog.Department==selected]
+    st.subheader("Explore individual writings")
+    st.caption("Preliminary research entries; dates, languages and associations require individual source verification.")
+    title=st.selectbox("Choose a writing",catalog.Writing.tolist(),key="writing_"+selected)
+    for label,value in catalog[catalog.Writing==title].iloc[0].items():
+        if label not in ("Department","Writing"):
+            st.write(f"**{label}:** {value}")
+    with st.expander("Full department catalog"):
+        st.dataframe(catalog,hide_index=True,use_container_width=True)
     additional_map(selected)
     return selected
