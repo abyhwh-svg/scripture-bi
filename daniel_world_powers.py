@@ -10,6 +10,27 @@ POWERS = [
     ("Anglo-American","Iron and clay","Two-horned beast","Revelation 13:11–15",-85,40,"Modern world power in Jehovah’s Witness interpretation.",[],"#998477"),
 ]
 
+def _interactive_statue():
+    # One continuous figure; animal silhouettes are etched into each reflective metal.
+    parts = [
+      ("Babylon","gold","M82 12 Q120 -2 158 12 L154 70 Q120 86 86 70Z","M93 42 Q106 20 126 31 L144 25 137 42 153 50 135 55 125 70 113 57 95 59Z M86 38 L67 27 81 48 91 53"),
+      ("Medo-Persia","silver","M65 75 Q120 57 175 75 L194 135 Q120 158 46 135Z","M78 102 Q91 78 113 91 L129 105 151 96 165 113 147 128 115 126 96 133Z"),
+      ("Greece","copper","M76 158 Q120 146 164 158 L153 220 Q120 235 87 220Z","M93 181 Q105 164 124 174 L141 168 151 183 140 194 123 190 112 207 98 198Z"),
+      ("Rome","iron","M84 237 L116 235 L111 350 L78 350Z M124 235 L156 237 L162 350 L129 350Z","M88 262 L101 247 111 264 103 277 110 293 96 302 84 286Z"),
+      ("Anglo-American","clay","M75 355 L112 355 L111 395 L48 395 L48 381Z M128 355 L165 355 L192 381 L192 395 L129 395Z","M64 374 L78 360 93 371 104 363 111 380 95 388 78 382Z")
+    ]
+    links=[]
+    for name,metal,path,animal in parts:
+        links.append(f'<a href="?metal={name}" target="_top"><path d="{path}" fill="url(#{metal})" stroke="#f5e6c5" stroke-width="2.5"/><path d="{animal}" fill="#27313b" fill-opacity=".22" stroke="#27313b" stroke-opacity=".78" stroke-width="2.2"/><path d="{animal}" fill="none" stroke="#fff4d0" stroke-opacity=".48" stroke-width="1.1"/></a>')
+    return """<svg viewBox="0 0 240 415" style="width:100%;max-height:620px" role="img" aria-label="Clickable Daniel 2 statue with engraved animal silhouettes">
+    <defs>
+    <linearGradient id="gold"><stop stop-color="#8c681d"/><stop offset=".48" stop-color="#ffe69a"/><stop offset="1" stop-color="#a77e2d"/></linearGradient>
+    <linearGradient id="silver"><stop stop-color="#687481"/><stop offset=".48" stop-color="#f4f7fb"/><stop offset="1" stop-color="#9ca7b3"/></linearGradient>
+    <linearGradient id="copper"><stop stop-color="#7b4023"/><stop offset=".5" stop-color="#e9b17d"/><stop offset="1" stop-color="#99562f"/></linearGradient>
+    <linearGradient id="iron"><stop stop-color="#424b56"/><stop offset=".5" stop-color="#c5ccd3"/><stop offset="1" stop-color="#59636e"/></linearGradient>
+    <linearGradient id="clay"><stop stop-color="#776a65"/><stop offset=".5" stop-color="#d4bba8"/><stop offset="1" stop-color="#86736d"/></linearGradient>
+    </defs>""" + "".join(links) + """<text x="120" y="413" fill="currentColor" font-size="8" text-anchor="middle">SELECT A METAL SECTION</text></svg>"""
+
 def world_power_panel():
     st.subheader("Daniel 2:30–44 — World powers")
     left, right = st.columns([1,3])
