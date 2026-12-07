@@ -124,6 +124,11 @@ focus_arch = focus.split(" (")[0] if arch_place == "Follow globe focus" else arc
 if focus_arch in ("Eastern Mediterranean", "All regions"): focus_arch = ""
 event_ids = selected_events.loc[selected_events.event_name == arch_event, "event_id"].tolist()
 arch_filtered = filter_evidence(arch, selected["Book Name"].tolist(), focus_arch, event_ids)
+from history import history_controls, history_timeline
+with filters:
+    historical_period = st.slider("Historical period (BCE / CE)", -1500, 100, (-1500, 100))
+    local_only = st.checkbox("Historical records near focus")
+    historical, historical_markers = history_controls(ROOT, divisions, focus, historical_period, center_lat, center_lon, local_only)
 fig = go.Figure()
 if show_writing:
     plotted = selected[selected["writer_place_id"].isin(places_by_id.index)].copy()
@@ -156,12 +161,16 @@ with map_panel:
             marker=trace.marker
             txt=trace.text[i] if trace.text is not None else trace.name
             markers.append(dict(lat=float(la),lon=float(lo),color=marker.color if isinstance(marker.color,str) else "#e8c98d",symbol=marker.symbol or "circle",text=re.sub(r"<[^>]+>"," ",str(txt))))
+    markers.extend(historical_markers)
+    for m in historical_markers:
+        fig.add_trace(go.Scattergeo(lat=[m["lat"]],lon=[m["lon"]],text=[m["text"]],mode="markers",marker=dict(color=m["color"],size=10),showlegend=False))
     if view == "Globe":
         globe(points=markers,lat=center_lat,lon=center_lon,zoom=zoom)
     else:
         st.plotly_chart(fig, use_container_width=True)
     st.caption("Drag to explore • scroll to zoom • switch to flat map. Gold star = selected focus. Hover over markers for details. Coordinates are approximate.")
     st.subheader("Historical timeline")
+    history_timeline(historical, selected_events, period=historical_period)
     if not selected_events.empty:
         st.dataframe(selected_events.sort_values("year_sort")[["period_label","event_name","reference"]],hide_index=True)
 with insights:
