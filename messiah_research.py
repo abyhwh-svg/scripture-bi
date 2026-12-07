@@ -47,7 +47,7 @@ Abraham's offspring|Lineage|Not mapped|Moses|Paul; Matthew
 Judah's tribe|Lineage|Not mapped|Moses|Paul (traditional attribution)
 David's heir|Birth and childhood|Nazareth|Samuel tradition; attribution uncertain|Luke
 Bethlehem|Birth and childhood|Bethlehem|Micah|Matthew
-Virgin birth|Birth and childhood|Nazareth|Isaiah|Matthew
+Virgin birth|Birth and childhood|Not mapped|Isaiah|Matthew
 Preparing the way|Ministry|Jordan region|Isaiah; Malachi|Matthew
 Messiah's appearance|Ministry|Jordan region|Daniel|Luke
 Galilee ministry|Ministry|Galilee|Isaiah|Matthew
@@ -132,6 +132,91 @@ Light to nations|Prophetic synthesis|Simeon's testimony and later preaching
 Prophet like Moses|Explicit apostolic identification|Peter's testimony
 Gentiles hope in him|Explicit apostolic identification|Paul's testimony"""
 
+def messiah_prophecy_explorer(rows):
+    places = {
+        "Nazareth": (32.70, 35.30), "Bethlehem": (31.70, 35.20),
+        "Jordan region": (31.84, 35.55), "Galilee": (32.85, 35.55),
+        "Jerusalem": (31.78, 35.23), "Egypt": (30.0, 31.0),
+    }
+    if rows.empty:
+        st.info("No prophecy connections match the current filters.")
+        return
+
+    entries = rows.set_index("Expectation")
+    overview = "All matching expectations"
+    options = [overview, *entries.index]
+    key = "messiah_expectation"
+    if st.session_state.get(key) not in options:
+        st.session_state[key] = overview
+    expectation = st.selectbox("Explore a prophecy", options, key=key)
+    selected = entries.loc[expectation] if expectation != overview else None
+    region = selected["Event region"] if selected is not None else None
+
+    references, map_column = st.columns([1, 1], gap="large")
+    with references:
+        if selected is None:
+            st.write(f"{len(rows)} prophecy connections match the current filters.")
+        else:
+            st.subheader(expectation)
+            st.markdown("**Hebrew Scriptures**")
+            st.write(selected["Hebrew Scriptures"])
+            st.markdown("**Christian Greek Scriptures**")
+            st.write(selected["Greek Scriptures"])
+            st.write(selected["Context"])
+            st.caption(f'{selected["Status"]} · {selected["Evidence type"]}')
+            st.write("Specific event or testimony: " + selected["Specific event"])
+            with st.expander("Writers and book completion"):
+                st.write(selected["Stage"])
+                st.write(f'{selected["Hebrew writer"]} → {selected["Greek writer"]}')
+                st.write("Hebrew book completion: " + selected["Hebrew book completion"])
+                st.write("Greek book completion: " + selected["Greek book completion"])
+                st.caption("Book completion dates can differ from the dates of individual prophecies.")
+
+    with map_column:
+        if selected is not None and region not in places:
+            st.info("This entry has no mapped historical location.")
+        else:
+            counts = rows["Event region"].value_counts()
+            mapped = [name for name in counts.index if name in places]
+            if not mapped:
+                st.info("The current filters contain no mapped historical locations.")
+                return
+            context = [name for name in mapped if name != region]
+            fig = go.Figure(go.Scattergeo(
+                lat=[places[name][0] for name in context],
+                lon=[places[name][1] for name in context],
+                text=[f"{name}: {counts[name]} connections" for name in context],
+                mode="markers",
+                marker=dict(
+                    size=[8 + min(int(counts[name]), 12) for name in context],
+                    color="#a47834",
+                    line=dict(color="#fff2c4", width=1.5),
+                ),
+                hovertemplate="%{text}<extra></extra>",
+            ))
+            # Draw the selected point last so close regional markers cannot cover it.
+            if region in places:
+                lat, lon = places[region]
+                fig.add_trace(go.Scattergeo(
+                    lat=[lat], lon=[lon], text=[region], mode="markers+text",
+                    textposition="top center",
+                    marker=dict(size=24, color="#ffe294", line=dict(color="#fff2c4", width=2)),
+                    hovertemplate="%{text}<extra>Selected region</extra>", showlegend=False,
+                ))
+                st.markdown(f"**Historical region · {region}**")
+            else:
+                lat, lon = 30, 35
+                st.markdown("**Historical regions**")
+            fig.update_geos(
+                projection_type="orthographic", projection_rotation=dict(lon=lon, lat=lat),
+                showland=True, showocean=True,
+            )
+            fig.update_layout(height=420, margin=dict(l=0, r=0, t=0, b=0),
+                              showlegend=False, uirevision=expectation)
+            st.plotly_chart(fig, use_container_width=True, key="messiah_globe")
+            st.caption("Markers identify approximate regions. Egypt and Jordan indicate broad areas.")
+
+
 def messiah_panel():
     st.header("Jesus Christ — the promised Messiah")
     st.caption("Preliminary scriptural cross-reference catalog. Status follows Christian and Jehovah's Witness interpretation; not independent historical verification.")
@@ -161,14 +246,7 @@ def messiah_panel():
     evidence_type = st.selectbox("Evidence type", ["All"] + sorted(df["Evidence type"].unique()), key="messiah_evidence")
     if evidence_type != "All":
         rows = rows[rows["Evidence type"] == evidence_type]
-    places = {"Nazareth":(32.70,35.30),"Bethlehem":(31.70,35.20),"Jordan region":(31.84,35.55),"Galilee":(32.85,35.55),"Jerusalem":(31.78,35.23),"Egypt":(30.0,31.0)}
-    counts = rows["Event region"].value_counts()
-    mapped = [(name, places[name], int(count)) for name,count in counts.items() if name in places]
-    fig = go.Figure(go.Scattergeo(lat=[p[1][0] for p in mapped],lon=[p[1][1] for p in mapped],text=[p[0]+": "+str(p[2])+" connections" for p in mapped],mode="markers",marker=dict(size=[8+min(p[2],20) for p in mapped],color="#d4af37")))
-    fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon=35,lat=30),showland=True,showocean=True)
-    fig.update_layout(height=420,margin=dict(l=0,r=0,t=0,b=0))
-    st.plotly_chart(fig,use_container_width=True,key="messiah_globe")
-    st.caption("Approximate regions only; Egypt and Jordan markers do not establish exact sites. Heavenly and uncertain locations are not mapped.")
+    messiah_prophecy_explorer(rows)
     events = pd.read_csv(StringIO(EVENTS), sep="|", names=["Date","Stage","Event","Scriptures","Region"])
     events = events[events.Stage.isin(rows.Stage.unique())]
     st.markdown("**Chronology of Christ's earthly life**")
@@ -195,20 +273,6 @@ def messiah_panel():
         st.table(pd.DataFrame([["Matthew","c. 41 CE"],["Mark","c. 60–65 CE"],["Luke","c. 56–58 CE"],["John","c. 98 CE"]],columns=["Account","Approximate completion"]))
         st.caption("Preliminary dates following NWT book-table conventions; exact source comparison pending.")
     st.download_button("Download selected event chronology",events.to_csv(index=False),"messiah_events.csv","text/csv",key="messiah_events_csv")
-    for _, r in rows.iterrows():
-        mark = {"Fulfilled":"✓","Continuing":"◷","Future":"○"}[r.Status]
-        with st.expander(mark + " " + r.Expectation):
-            st.markdown("**Hebrew Scriptures:** " + r["Hebrew Scriptures"])
-            st.markdown("**Christian Greek Scriptures:** " + r["Greek Scriptures"])
-            st.write(r.Context)
-            st.write("Stage: " + r.Stage + " | Event region: " + r["Event region"])
-            st.write("Writers: " + r["Hebrew writer"] + " → " + r["Greek writer"])
-            st.write("Hebrew book completion: " + r["Hebrew book completion"])
-            st.write("Greek book completion: " + r["Greek book completion"])
-            st.caption("Book completion is not necessarily the date the individual prophecy was spoken or first written.")
-            st.write("Evidence type: " + r["Evidence type"])
-            st.write("Specific event or testimony: " + r["Specific event"])
-            st.caption(r.Status)
     st.download_button("Download Messiah research CSV", df.to_csv(index=False), "messiah_research.csv", "text/csv", key="messiah_csv")
     with st.expander("Compare book completion with earthly fulfillment"):
         st.caption("Elapsed years from book completion, not original prophecy. No year zero.")
