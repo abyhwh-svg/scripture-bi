@@ -13,6 +13,13 @@ h1,h2,h3 {color: #e8c98d !important;}
 [data-testid="stMetric"] {background: #172e40; border: 1px solid #385062; border-radius: 10px; padding: 12px;}
 [data-testid="stCaptionContainer"] {color: #bacbd8;}
 a {color: #91d5ef !important;}
+.st-key-timeline_mobile {display:none;}
+@media (max-width:700px) {
+[data-testid="stHorizontalBlock"] {flex-wrap:wrap!important;}
+[data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {flex:1 1 100%!important;width:100%!important;min-width:0!important;}
+.st-key-timeline_desktop {display:none!important;}
+.st-key-timeline_mobile {display:block!important;}
+}
 </style>""", unsafe_allow_html=True)
 
 
@@ -239,7 +246,14 @@ for division,label,color in [("Hebrew Scriptures","Hebrew Scriptures","#d4aa52")
     timeline.add_trace(go.Scatter(x=[p[0] for p in points],y=[label]*len(points),text=[p[1] for p in points],customdata=[[p[2],p[3]] for p in points],mode="markers",name=label,marker=dict(color=color,size=10),hovertemplate="%{text}<br>Time covered: %{customdata[0]}<br>Writer: %{customdata[1]}<extra></extra>"))
 timeline.add_trace(go.Scatter(x=events.year_sort,y=["Recorded events"]*len(events),text=events.event_name,mode="markers",name="Recorded events",marker=dict(color="#ef9c3d",size=10),hovertemplate="%{text}<extra></extra>"))
 timeline.update_layout(height=300,xaxis_title="Year (negative = BCE; positive = CE)",paper_bgcolor="#0a1725",plot_bgcolor="#0a1725",font_color="#eef2f5",legend=dict(orientation="h"),margin=dict(l=10,r=10,t=20,b=40))
-st.plotly_chart(timeline,use_container_width=True)
+with st.container(key="timeline_desktop"):
+    st.plotly_chart(timeline,use_container_width=True,key="desktop_chronology")
+with st.container(key="timeline_mobile"):
+    vertical=go.Figure()
+    for trace in timeline.data:
+        vertical.add_trace(go.Scatter(x=list(trace.y),y=list(trace.x),text=trace.text,customdata=trace.customdata,mode="markers",name=trace.name,marker=trace.marker,hovertemplate=trace.hovertemplate))
+    vertical.update_layout(height=720,yaxis=dict(title="Year (BCE / CE)",autorange="reversed"),xaxis=dict(side="top",tickangle=-25),paper_bgcolor="#0a1725",plot_bgcolor="#0a1725",font_color="#eef2f5",showlegend=False,margin=dict(l=45,r=10,t=100,b=20))
+    st.plotly_chart(vertical,use_container_width=True,key="mobile_chronology")
 st.caption("All books with parseable completion dates; hover for time covered and writers. Event coverage is currently partial.")
 with st.expander("Detailed historical timeline"):
     history_timeline(historical,selected_events,period=historical_period,writing=selected)
