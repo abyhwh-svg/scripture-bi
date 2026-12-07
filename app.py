@@ -79,20 +79,78 @@ books["testament"] = books["Scripture Division"].map({"Hebrew Scriptures":"Old T
 
 st.title("Scripture")
 st.caption("Explore scripture, geography and physical evidence • approximate historical coordinates")
+areas = ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology"]
+page = st.session_state.get("atlas_page","Atlas")
+nav_left, nav_mid, nav_right = st.columns(3)
+for col,label,target in [(nav_left,"BIBLE PROPHECY","Prophecy"),(nav_mid,"ARCHAEOLOGY","Archaeology"),(nav_right,"ADDITIONAL WRITINGS","Comparative canon")]:
+    if col.button(label,use_container_width=True,type="primary"):
+        st.session_state.atlas_page=target
+        st.rerun()
+if page != "Atlas":
+    if st.button("← Return to Bible atlas"):
+        st.session_state.atlas_page="Atlas"
+        st.rerun()
+    workspace = st.selectbox("Choose research area", areas, index=areas.index(page))
+    if workspace == "Archaeology":
+        from archaeology import load_evidence, research_panel
+        evidence = load_evidence(ROOT)
+        research_panel(evidence,evidence)
+    elif workspace == "Context and authorship":
+        from context_research import context_panel, authorship_panel
+        context_panel()
+        authorship_panel()
+    elif workspace == "Religious traditions":
+        from traditions import traditions_panel
+        traditions_panel()
+    elif workspace == "Kingdoms and royal history":
+        from royal_history import royal_history_panel
+        royal_history_panel()
+    elif workspace == "Comparative canon":
+        from canon import canon_panel
+        canon_panel()
+    elif workspace == "Prophecy":
+        from prophecy import prophecy_panel
+        prophecy_panel()
+    elif workspace == "Bible writers":
+        from writers import writers_panel
+        writers_panel()
+    elif workspace == "Historical sources":
+        from historical_sources import historical_sources_panel
+        historical_sources_panel()
+    else:
+        from people_research import people_panel
+        people_panel()
+    st.stop()
+with st.expander("More research workspaces"):
+    for area in areas:
+        if st.button(area,key="nav_"+area):
+            st.session_state.atlas_page=area
+            st.rerun()
+
 a,b,c,d = st.columns(4)
 a.metric("Bible books", len(books))
 b.metric("Mapped places", len(places))
 c.metric("Event records", len(events))
 d.metric("Research mode", "Atlas")
-filters, map_panel, insights = st.columns([1.05, 2.8, 1.55], gap="medium")
-
-with filters:
-    st.header("Research filters")
-    divisions = st.multiselect("Scripture division", books["testament"].dropna().unique().tolist(), default=books["testament"].dropna().unique().tolist())
-    selected_books = books.loc[books["testament"].isin(divisions), "Book Name"].tolist()
-    book_choices = st.multiselect("Books", selected_books, default=[])
-    writers = sorted({w.strip() for raw in books.loc[books["Book Name"].isin(book_choices or selected_books), "Writer(s)"] for w in re.split(r";| and ", str(raw)) if w.strip()})
-    chosen_writers = st.multiselect("Writers", writers, default=[])
+filters, map_panel, insights = st.columns([1.15, 3.2, 1.15], gap="medium")
+divisions = books["testament"].dropna().unique().tolist()
+book_choices, chosen_writers = [], []
+for col, division, label in [(filters,"Hebrew Scriptures","Old Testament"),(insights,"Greek Scriptures","New Testament")]:
+    subset = books[books["Scripture Division"] == division]
+    with col:
+        st.subheader(label)
+        st.caption(f"{len(subset)} books")
+        picked = st.multiselect("Books",subset["Book Name"].tolist(),key="books_"+division)
+        pool = subset[subset["Book Name"].isin(picked)] if picked else subset
+        writers = sorted({w.strip() for raw in pool["Writer(s)"] for w in re.split(r";| and ",str(raw)) if w.strip()})
+        st.caption(f"{len(writers)} listed writer labels")
+        chosen = st.multiselect("Writers",writers,key="writers_"+division)
+        if picked or chosen:
+            pool = pool[pool["Writer(s)"].apply(lambda x: not chosen or any(w in str(x) for w in chosen))]
+            book_choices.extend(pool["Book Name"].tolist())
+selected_books = books["Book Name"].tolist()
+advanced = st.expander("Map and historical layer controls")
+with advanced:
     show_writing = st.checkbox("Where books were written", value=True)
     show_events = st.checkbox("Where events occurred", value=True)
     focus = st.selectbox("Focus location", ["Eastern Mediterranean (overview)"] + places["name"].tolist())
@@ -113,7 +171,7 @@ else:
 
 from archaeology import load_evidence, filter_evidence, add_evidence_layer, research_panel
 arch = load_evidence(ROOT)
-with filters:
+with advanced:
     show_arch = st.checkbox("Archaeological evidence", value=True)
     year_min, year_max = int(events.year_sort.min()), int(events.year_sort.max())
     years = st.slider("Event years (negative = BCE)", year_min, year_max, (year_min, year_max))
@@ -125,8 +183,8 @@ if focus_arch in ("Eastern Mediterranean", "All regions"): focus_arch = ""
 event_ids = selected_events.loc[selected_events.event_name == arch_event, "event_id"].tolist()
 arch_filtered = filter_evidence(arch, selected["Book Name"].tolist(), focus_arch, event_ids)
 from history import history_controls, history_timeline
-with filters:
-    historical_period = st.slider("Historical period (BCE / CE)", -1500, 100, (-1500, 100))
+with advanced:
+    historical_period = st.slider("Historical period (BCE / CE)", -4100, 100, (-4100, 100))
     local_only = st.checkbox("Historical records near focus")
     historical, historical_markers = history_controls(ROOT, divisions, focus, historical_period, center_lat, center_lon, local_only)
 fig = go.Figure()
@@ -169,11 +227,25 @@ with map_panel:
     else:
         st.plotly_chart(fig, use_container_width=True)
     st.caption("Drag to explore • scroll to zoom • switch to flat map. Gold star = selected focus. Hover over markers for details. Coordinates are approximate.")
-    st.subheader("Historical timeline")
-    history_timeline(historical, selected_events, period=historical_period)
-    if not selected_events.empty:
-        st.dataframe(selected_events.sort_values("year_sort")[["period_label","event_name","reference"]],hide_index=True)
-with insights:
+st.subheader("Entire Bible — horizontal chronology")
+from chronology import completion_range
+timeline = go.Figure()
+for division,label,color in [("Hebrew Scriptures","Hebrew Scriptures","#d4aa52"),("Greek Scriptures","Greek Scriptures","#60a5fa")]:
+    points=[]
+    for _,r in books[books["Scripture Division"]==division].iterrows():
+        bounds=completion_range(r["Writing Completed (BCE/CE by division)"],division=="Hebrew Scriptures")
+        if bounds is not None:
+            points.append((sum(bounds)/2,r["Book Name"],r["Time Covered"],r["Writer(s)"]))
+    timeline.add_trace(go.Scatter(x=[p[0] for p in points],y=[label]*len(points),text=[p[1] for p in points],customdata=[[p[2],p[3]] for p in points],mode="markers",name=label,marker=dict(color=color,size=10),hovertemplate="%{text}<br>Time covered: %{customdata[0]}<br>Writer: %{customdata[1]}<extra></extra>"))
+timeline.add_trace(go.Scatter(x=events.year_sort,y=["Recorded events"]*len(events),text=events.event_name,mode="markers",name="Recorded events",marker=dict(color="#ef9c3d",size=10),hovertemplate="%{text}<extra></extra>"))
+timeline.update_layout(height=300,xaxis_title="Year (negative = BCE; positive = CE)",paper_bgcolor="#0a1725",plot_bgcolor="#0a1725",font_color="#eef2f5",legend=dict(orientation="h"),margin=dict(l=10,r=10,t=20,b=40))
+st.plotly_chart(timeline,use_container_width=True)
+st.caption("All books with parseable completion dates; hover for time covered and writers. Event coverage is currently partial.")
+with st.expander("Detailed historical timeline"):
+    history_timeline(historical,selected_events,period=historical_period,writing=selected)
+with st.expander("Historical people, nations and events"):
+    st.dataframe(historical,hide_index=True,use_container_width=True)
+with st.expander("Location insights"):
     st.subheader("Location insights")
     st.write(f"**{focus}**")
     st.caption(f"{len(arch_filtered)} matching archaeological records")
@@ -195,7 +267,7 @@ with insights:
             st.write(f"**Time covered:** {row['Time Covered'] or 'Not specified'}")
             if detail_book == "Hebrews":
                 st.caption("The supplied JW.org table attributes Hebrews to Paul; authorship is disputed in broader scholarship.")
-with insights:
+with st.expander("Event detail / video"):
     st.subheader("Event detail / video")
     if selected_events.empty:
         st.write("No event records for the current selection. Add more rows to events.csv.")
@@ -215,36 +287,6 @@ with insights:
             st.caption("Animated study presentation, not photorealistic reenactment. Use the player fullscreen control.")
         else:
             st.caption("No video attached.")
-
-research_panel(arch_filtered, arch)
-
-st.header("Additional research workspaces")
-workspace = st.selectbox("Choose research area", ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources"])
-if workspace == "Context and authorship":
-    from context_research import context_panel, authorship_panel
-    context_panel()
-    authorship_panel()
-elif workspace == "Religious traditions":
-    from traditions import traditions_panel
-    traditions_panel()
-elif workspace == "Kingdoms and royal history":
-    from royal_history import royal_history_panel
-    royal_history_panel()
-elif workspace == "Comparative canon":
-    from canon import canon_panel
-    canon_panel()
-elif workspace == "Prophecy":
-    from prophecy import prophecy_panel
-    prophecy_panel()
-elif workspace == "Bible writers":
-    from writers import writers_panel
-    writers_panel()
-elif workspace == "Historical sources":
-    from historical_sources import historical_sources_panel
-    historical_sources_panel()
-else:
-    from people_research import people_panel
-    people_panel()
 
 st.subheader("📊 Research tables")
 with st.expander("Bible books — filterable data", expanded=False):
