@@ -10,7 +10,7 @@ class ResearchNavigationTests(unittest.TestCase):
         for key in ["Future","Woman","Messiah","Alexander","Babylon","1914","Geopolitics"]:
             app.button(key="subject_"+key).click().run()
             self.assertFalse(list(app.exception),str(app.exception))
-            next(b for b in app.button if b.label=="← All prophecy subjects").click().run()
+            next(b for b in app.button if b.label=="← RETURN TO BIBLE PROPHECY").click().run()
             self.assertFalse(list(app.exception),str(app.exception))
 
     def test_additional_collections(self):
