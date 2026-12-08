@@ -28,11 +28,7 @@ def book_study(books, *, key, default=None):
     names = books["Book Name"].tolist()
     book = st.selectbox("Inspect a book", names, index=names.index(default) if default in names else 0, key=key)
     row = books.loc[books["Book Name"] == book].iloc[0]
-    if book == "Genesis":
-        from genesis_history import genesis_author
-
-        genesis_author(row)
-    else:
+    if book != "Genesis":
         st.write(f"**Writer(s):** {row['Writer(s)']}")
         st.write(f"**Writing location:** {row['Place Written'] or 'Not specified'}")
         st.write(f"**Writing completed:** {row['Writing Completed (BCE/CE by division)']}")
@@ -45,10 +41,11 @@ def book_study(books, *, key, default=None):
     st.write(f"**Passages to read:** {passages}")
     if book == "Genesis":
         from eden_study import eden_study
-        from genesis_history import genesis_timeline
+        from genesis_history import genesis_author, genesis_timeline
 
         genesis_timeline()
         eden_study(key)
+        genesis_author(row)
     if book in ROYAL_BOOKS:
         with st.expander("Visual chart — Kings, marriages, and power struggles", expanded=True):
             st.caption("Read alongside 2 Chronicles 18 and 21–24. The Ahaziah who preceded Athaliah in Judah was her son and Joash’s father. The chart also shows a different Ahaziah in the northern kingdom of Israel. Joash was Athaliah’s grandson. The chart uses 586 BCE for Jerusalem’s fall.")
