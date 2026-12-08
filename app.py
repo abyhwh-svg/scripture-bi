@@ -86,7 +86,7 @@ books["testament"] = books["Scripture Division"].map({"Hebrew Scriptures":"Old T
 
 st.title("Scripture")
 st.caption("Explore scripture, geography and physical evidence • approximate historical coordinates")
-areas = ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology"]
+areas = ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Bible book study"]
 page = st.session_state.get("atlas_page","Atlas")
 nav_left, nav_mid, nav_right = st.columns(3)
 for col,label,target in [(nav_left,"BIBLE PROPHECY","Prophecy"),(nav_mid,"ARCHAEOLOGY","Archaeology"),(nav_right,"ADDITIONAL WRITINGS","Comparative canon")]:
@@ -102,6 +102,10 @@ if page != "Atlas":
         from archaeology import load_evidence, research_panel
         evidence = load_evidence(ROOT)
         research_panel(evidence,evidence)
+    elif workspace == "Bible book study":
+        from book_study import book_study
+        st.header("Bible book study")
+        book_study(books, key="study_book", default="2 Chronicles")
     elif workspace == "Context and authorship":
         from context_research import context_panel, authorship_panel
         context_panel()
@@ -275,14 +279,8 @@ with st.expander("Location insights"):
         if selected.empty:
             st.warning("No books match these filters.")
         else:
-            detail_book = st.selectbox("Inspect a book", selected["Book Name"].tolist())
-            row = selected[selected["Book Name"] == detail_book].iloc[0]
-            st.write(f"**Writer(s):** {row['Writer(s)']}")
-            st.write(f"**Writing location:** {row['Place Written'] or 'Not specified'}")
-            st.write(f"**Writing completed:** {row['Writing Completed (BCE/CE by division)']}")
-            st.write(f"**Time covered:** {row['Time Covered'] or 'Not specified'}")
-            if detail_book == "Hebrews":
-                st.caption("The supplied JW.org table attributes Hebrews to Paul; authorship is disputed in broader scholarship.")
+            from book_study import book_study
+            book_study(selected, key="atlas_study_book")
 with st.expander("Event detail / video"):
     st.subheader("Event detail / video")
     if selected_events.empty:
