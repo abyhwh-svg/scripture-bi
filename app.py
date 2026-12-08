@@ -92,10 +92,15 @@ st.title("Scripture")
 st.caption("Explore scripture, geography and physical evidence • approximate historical coordinates")
 areas = ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Bible book study"]
 page = st.session_state.get("atlas_page","Atlas")
-nav_left, nav_mid, nav_right = st.columns(3)
-for col,label,target in [(nav_left,"BIBLE PROPHECY","Prophecy"),(nav_mid,"ARCHAEOLOGY","Archaeology"),(nav_right,"ADDITIONAL WRITINGS","Comparative canon")]:
-    if col.button(label,use_container_width=True,type="primary"):
-        st.session_state.atlas_page=target
+navigation = [
+    ("BIBLE PROPHECY", "Prophecy"),
+    ("ARCHAEOLOGY", "Archaeology"),
+    ("ADDITIONAL WRITINGS", "Comparative canon"),
+    ("BIBLE BOOK STUDY", "Bible book study"),
+]
+for col, (label, target) in zip(st.columns(len(navigation)), navigation):
+    if col.button(label, width="stretch", type="primary"):
+        st.session_state.atlas_page = target
         st.rerun()
 if page != "Atlas":
     if st.button("← Return to Bible atlas"):
@@ -111,7 +116,7 @@ if page != "Atlas":
     elif workspace == "Bible book study":
         from book_study import book_study
         st.header("Bible book study")
-        book_study(books, key="study_book", default="2 Chronicles")
+        book_study(books, key="study_book", default="Genesis")
     elif workspace == "Context and authorship":
         from context_research import context_panel, authorship_panel
         context_panel()
