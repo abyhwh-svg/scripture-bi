@@ -30,7 +30,8 @@ def eden_map(north):
         (38.5, 38.5, "Euphrates", colors["Euphrates"]),
         (41.0, 36.8, "Tigris (Hiddekel)", colors["Tigris"]),
         (43.0, 38.7, "Lake Van", "#d3e5f7"),
-        (44.3, 39.8, "Mt. Ararat", "#d3e5f7"),
+        (44.3, 39.6, "Mount Ararat", "#d3e5f7"),
+        (43.7, 40.35, "Noah’s ark region", "#f3a974"),
     ] if north else [
         (43.9, 31.6, "Euphrates", colors["Euphrates"]),
         (45.2, 33.4, "Tigris (Hiddekel)", colors["Tigris"]),
@@ -53,7 +54,7 @@ def eden_map(north):
     ))
     fig.update_geos(
         projection_type="mercator", lonaxis_range=[36.3, 46.3] if north else [42, 51.6],
-        lataxis_range=[36.0, 40.6] if north else [28.5, 34.5],
+        lataxis_range=[36.0, 41.0] if north else [28.5, 34.5],
         resolution=50, showland=True, landcolor="#263d40", showocean=True,
         oceancolor="#112a42", showlakes=True, lakecolor="#497895",
         showcountries=True, countrycolor="#65797e", bgcolor="#0a1725",
@@ -72,7 +73,7 @@ def eden_study(key):
     north = region == "Eastern Türkiye"
     view_chart(eden_map(north), key=f"{key}_eden_map", config={"displayModeBar": False})
     if north:
-        st.caption("Gold ring marks the traditional area south of Lake Van discussed in Insight on the Scriptures. Mount Ararat is shown for orientation.")
+        st.caption("Gold ring marks the traditional area south of Lake Van discussed in Insight on the Scriptures.")
     else:
         st.caption("Gold ring marks the vicinity where the Tigris and Euphrates meet, near the head of the Persian Gulf. Insight on the Scriptures discusses this as an alternative proposal.")
     st.caption("The blue and green lines trace modern rivers. The gold ring marks a broad area for comparison. Eden’s exact location is unknown.")
@@ -82,6 +83,12 @@ def eden_study(key):
         "- **Pishon** is associated with Havilah in Genesis 2:11–12. Its course is unidentified.\n"
         "- **Gihon** is associated with Cush in Genesis 2:13. Its course is unidentified."
     )
+    if north:
+        st.markdown(
+            "**Noah’s ark** came to rest in the **mountains of Ararat** "
+            "according to [Genesis 8:4](https://wol.jw.org/en/wol/dx/r1/lp-e/1001070105/187). "
+            "The map labels the general region. The verse leaves the exact resting place unspecified."
+        )
     with st.expander("Geography and reference notes"):
         st.markdown(
             "- [Insight on the Scriptures, “Eden”](https://wol.jw.org/en/wol/d/r1/lp-e/1200001256) "
