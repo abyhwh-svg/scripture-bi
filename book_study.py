@@ -28,9 +28,14 @@ def book_study(books, *, key, default=None):
     names = books["Book Name"].tolist()
     book = st.selectbox("Inspect a book", names, index=names.index(default) if default in names else 0, key=key)
     row = books.loc[books["Book Name"] == book].iloc[0]
-    st.write(f"**Writer(s):** {row['Writer(s)']}")
-    st.write(f"**Writing location:** {row['Place Written'] or 'Not specified'}")
-    st.write(f"**Writing completed:** {row['Writing Completed (BCE/CE by division)']}")
+    if book == "Genesis":
+        from genesis_history import genesis_author
+
+        genesis_author(row)
+    else:
+        st.write(f"**Writer(s):** {row['Writer(s)']}")
+        st.write(f"**Writing location:** {row['Place Written'] or 'Not specified'}")
+        st.write(f"**Writing completed:** {row['Writing Completed (BCE/CE by division)']}")
     st.write(f"**Time covered:** {row['Time Covered'] or 'Not specified'}")
     if book == "Hebrews":
         st.caption("The JW.org book table attributes Hebrews to Paul. Authorship is disputed in broader scholarship.")
@@ -40,7 +45,9 @@ def book_study(books, *, key, default=None):
     st.write(f"**Passages to read:** {passages}")
     if book == "Genesis":
         from eden_study import eden_study
+        from genesis_history import genesis_timeline
 
+        genesis_timeline()
         eden_study(key)
     if book in ROYAL_BOOKS:
         with st.expander("Visual chart — Kings, marriages, and power struggles", expanded=True):

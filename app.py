@@ -90,13 +90,13 @@ books["testament"] = books["Scripture Division"].map({"Hebrew Scriptures":"Old T
 
 st.title("Scripture")
 st.caption("Explore scripture, geography and physical evidence • approximate historical coordinates")
-areas = ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Bible book study"]
+areas = ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Human Start"]
 page = st.session_state.get("atlas_page","Atlas")
 navigation = [
     ("BIBLE PROPHECY", "Prophecy"),
     ("ARCHAEOLOGY", "Archaeology"),
     ("ADDITIONAL WRITINGS", "Comparative canon"),
-    ("BIBLE BOOK STUDY", "Bible book study"),
+    ("HUMAN START", "Human Start"),
 ]
 for col, (label, target) in zip(st.columns(len(navigation)), navigation):
     if col.button(label, width="stretch", type="primary"):
@@ -113,9 +113,9 @@ if page != "Atlas":
         from archaeology_photos import photo_archive
         photo_archive()
         research_panel(evidence)
-    elif workspace == "Bible book study":
+    elif workspace == "Human Start":
         from book_study import book_study
-        st.header("Bible book study")
+        st.header("Human Start")
         book_study(books, key="study_book", default="Genesis")
     elif workspace == "Context and authorship":
         from context_research import context_panel, authorship_panel
