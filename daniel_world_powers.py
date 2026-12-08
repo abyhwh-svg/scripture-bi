@@ -76,6 +76,7 @@ def _engrave_territory(fig, features, power):
 
 def world_power_panel():
     st.subheader("Daniel 2:30–44 — World powers")
+    st.caption("Tap or click a metal on the statue to see its kingdom on the globe.")
     names = [power[0] for power in POWERS]
     labels = {power[0]: f"{power[1]} — {power[0]}" for power in POWERS}
     if st.session_state.get("daniel_metal") not in names:
