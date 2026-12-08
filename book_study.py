@@ -1,0 +1,84 @@
+"""Book overviews and visual charts from the Scripture atlas."""
+
+from pathlib import Path
+
+import streamlit as st
+
+ROOT = Path(__file__).parent
+STUDY_ASSETS = ROOT / "assets" / "study"
+ROYAL_BOOKS = {"1 Chronicles", "2 Chronicles", "1 Kings", "2 Kings"}
+
+
+@st.cache_data
+def overviews():
+    return {
+        book: (summary, passages)
+        for book, summary, passages in (
+            line.split("|") for line in (ROOT / "book_overviews.txt").read_text(encoding="utf-8").splitlines()
+        )
+    }
+
+
+def study_chart(filename, caption, *, key):
+    path = STUDY_ASSETS / filename
+    st.image(str(path), caption=caption, use_container_width=True)
+    st.download_button("Download full-size chart", path.read_bytes(), path.name, "image/webp", key=key)
+
+
+def book_study(books, *, key, default=None):
+    names = books["Book Name"].tolist()
+    book = st.selectbox("Inspect a book", names, index=names.index(default) if default in names else 0, key=key)
+    row = books.loc[books["Book Name"] == book].iloc[0]
+    st.write(f"**Writer(s):** {row['Writer(s)']}")
+    st.write(f"**Writing location:** {row['Place Written'] or 'Not specified'}")
+    st.write(f"**Writing completed:** {row['Writing Completed (BCE/CE by division)']}")
+    st.write(f"**Time covered:** {row['Time Covered'] or 'Not specified'}")
+    if book == "Hebrews":
+        st.caption("The JW.org book table attributes Hebrews to Paul. Authorship is disputed in broader scholarship.")
+    summary, passages = overviews()[book]
+    st.markdown("**Book overview**")
+    st.write(summary)
+    st.write(f"**Passages to read:** {passages}")
+    if book in ROYAL_BOOKS:
+        with st.expander("Visual chart — Kings, marriages, and power struggles", expanded=True):
+            st.caption("Read alongside 2 Chronicles 18 and 21–24. The Ahaziah who preceded Athaliah in Judah was her son and Joash’s father. The chart also shows a different Ahaziah in the northern kingdom of Israel. Joash was Athaliah’s grandson. The chart uses 586 BCE for Jerusalem’s fall.")
+            st.link_button("Read 2 Chronicles 22", "https://www.jw.org/en/library/bible/nwt/books/2-chronicles/22/")
+            study_chart(
+                "kings-marriages-and-power-struggles.webp",
+                "Illustrated overview of the united kingdom and the royal houses of Israel and Judah.",
+                key=f"{key}_royal_chart",
+            )
+
+
+def exile_study():
+    st.subheader("1914 study — Babylonian exile and historical evidence")
+    dates, evidence = st.tabs(["Josephus and Ptolemy chronology", "Cyrus Cylinder archaeology"])
+    with dates:
+        st.write(
+            "Jehovah’s Witnesses date Jerusalem’s destruction to 607 BCE and the return to 537 BCE. "
+            "The conventional historical chronology places the destruction in 587/586 BCE, drawing on "
+            "Babylonian records and regnal chronology alongside the biblical accounts."
+        )
+        st.caption(
+            "The supplied chart labels the two spans as the same 70-year exile. "
+            "From 587/586 BCE to 537 BCE is about 50 years. Josephus’s account is a historical source, "
+            "and the 607 BCE date shown is the Witness chronology. The 537 BCE date in the Witness "
+            "chronology is the return, which is distinct from Cyrus’s proclamation."
+        )
+        st.markdown(
+            "[Watchtower chronology](https://wol.jw.org/en/wol/d/r1/lp-e/1200000970) · "
+            "[Josephus, Against Apion I](https://penelope.uchicago.edu/Josephus/apion-1.html) · "
+            "[Jerusalem chronology study](https://doi.org/10.1073/pnas.2321024121)"
+        )
+        with st.expander("View the supplied chronology chart"):
+            study_chart(
+                "babylonian-exile-chronology.webp",
+                "Original teaching chart. Read the timing and source notes above before comparing the timelines.",
+                key="exile_chronology_chart",
+            )
+    with evidence:
+        from archaeology import featured_evidence, load_evidence
+
+        st.write("The Cylinder describes Cyrus’s conquest of Babylon in 539 BCE and restoration policies. The inscription does not name Jerusalem or the Jewish return described in Ezra 1.")
+        st.link_button("Read The Met’s Cyrus Cylinder overview", "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder")
+        featured_evidence(load_evidence(ROOT).query("id == 'a01'"))
