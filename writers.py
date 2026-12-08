@@ -15,4 +15,3 @@ def writers_panel():
     st.markdown("**Associated books and recorded writing chronology**")
     st.dataframe(matched[["Book Name", "Scripture Division", "Place Written", "Writing Completed (BCE/CE by division)", "Time Covered"]], hide_index=True)
     st.caption("Completion dates are not necessarily the beginning of writing activity; unknown durations are not inferred.")
-    st.download_button("Download writer profiles", (root / "writers.csv").read_bytes(), "writers.csv", "text/csv")

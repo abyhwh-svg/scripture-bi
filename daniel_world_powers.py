@@ -1,10 +1,10 @@
+from view_only import view_chart
 import base64
 from pathlib import Path
 
 import streamlit as st
 import streamlit.components.v1 as components
 import plotly.graph_objects as go
-import json
 from historical_globes import base, territory
 
 POWERS = [
@@ -123,7 +123,7 @@ def world_power_panel():
             hovertemplate="%{text}<extra>Select kingdom</extra>",showlegend=False))
         base(fig,lon,p[5])
         fig.update_layout(clickmode="event+select",uirevision=selected,transition=dict(duration=900,easing="cubic-in-out"))
-        st.plotly_chart(fig,use_container_width=True,key="daniel_power_picker",on_select=choose_from_globe,selection_mode="points")
+        view_chart(fig,use_container_width=True,key="daniel_power_picker",on_select=choose_from_globe,selection_mode="points")
         st.caption("Select a kingdom marker on the globe or a metal on the statue.")
     st.markdown("**"+p[0]+" — "+p[1]+" — "+p[2]+"**")
     st.write(p[3])
@@ -131,7 +131,7 @@ def world_power_panel():
     st.caption("Ancient boundaries are schematic. Symbol correlations follow Jehovah’s Witness interpretation; the beasts occur in distinct visions.")
     st.divider()
     st.subheader("Explore the selected kingdom's historical territory")
-    st.caption("The statue selection determines which historical polity names are searched. The official open Cliopatria dataset is loaded on demand; uploaded GeoJSON remains available as an alternative.")
+    st.caption("The statue selection determines which historical polity names are searched. The viewer loads the official open Cliopatria dataset on demand.")
     st.markdown("[Cliopatria research paper](https://www.nature.com/articles/s41597-025-04516-9) · [Official dataset repository](https://github.com/Seshat-Global-History-Databank/cliopatria)")
     from historical_data import load_cliopatria, filter_cliopatria, CLIOPATRIA_ATTRIBUTION
     if st.button("Load official historical boundaries",key="load_cliopatria_daniel"):
@@ -141,17 +141,7 @@ def world_power_panel():
                 st.success("Official Cliopatria data loaded.")
             except Exception as exc:
                 st.error("The official dataset could not be loaded: "+str(exc))
-    historical_file=st.file_uploader("Or upload a GeoJSON file",type=["geojson","json"],key="daniel_empire_geojson")
     dataset=st.session_state.get("daniel_cliopatria")
-    if historical_file is not None:
-        try:
-            uploaded=json.load(historical_file)
-            if uploaded.get("type")=="FeatureCollection":
-                dataset=uploaded
-            else:
-                st.error("Please upload a GeoJSON FeatureCollection.")
-        except (json.JSONDecodeError,TypeError,ValueError) as exc:
-            st.error("The uploaded GeoJSON could not be read: "+str(exc))
     if dataset is not None:
         keyword_map={
             "Babylon":["babylon"],
@@ -198,7 +188,7 @@ def world_power_panel():
                 showframe=False)
             empire_fig.update_layout(height=520,margin=dict(l=0,r=0,t=0,b=0),
                 paper_bgcolor="#0a1725",font_color="#eee4ce")
-            st.plotly_chart(empire_fig,use_container_width=True,key="statue_linked_historical_territory")
+            view_chart(empire_fig,use_container_width=True,key="statue_linked_historical_territory")
             st.caption(str(len(visible))+" matching polity polygons for "+selected+" in "+str(year)+". Historical boundaries are source reconstructions, not exact surveyed borders.")
         else:
             st.info("No matching historical polity polygons were found for "+selected+" in "+str(year)+". Try a nearby year or inspect the source dataset's polity names.")

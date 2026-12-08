@@ -21,5 +21,4 @@ def traditions_panel():
             st.write("**Context:** "+r.context)
             st.write("**Comparative interpretation:** "+r.interpretation)
             st.caption("Source lead (verification pending): "+r.source_lead)
-    st.download_button("Download filtered traditions CSV",df.to_csv(index=False).encode("utf-8-sig"),"traditions.csv","text/csv",key="trad_download")
     st.caption("Related research: 1914 and wheat/weeds in Prophecy; additional writings and councils in Comparative canon; literal and symbolic meanings in Context.")

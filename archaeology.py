@@ -1,3 +1,4 @@
+from view_only import view_chart
 import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
@@ -20,7 +21,7 @@ def add_evidence_layer(fig, data):
     if not data.empty:
         fig.add_trace(go.Scattergeo(lat=data.latitude, lon=data.longitude, text=data.name + ' — findspot: ' + data.findspot, hoverinfo='text', mode='markers', name='Archaeological findspot', marker=dict(symbol='square', size=13, color='#42c58a', line=dict(color='white',width=1))))
 
-def research_panel(data, all_data):
+def research_panel(data):
     st.header('🏛️ Archaeological evidence')
     st.caption('Squares mark approximate discovery sites. The artifact record identifies its current collection and explains the evidence. Archaeological dates are separate from the Bible dataset chronology.')
     st.caption('Photographs are external Wikimedia files, not generated scenes. Follow the photo source if an image does not load.')
@@ -28,13 +29,6 @@ def research_panel(data, all_data):
         st.info('No curated evidence matches these filters. This does not establish that no evidence exists.')
     else:
         evidence_atlas(data)
-    st.subheader('Personal evidence collection')
-    ids=st.multiselect('Save evidence records', all_data.id.tolist(), format_func=lambda i: all_data.set_index('id').loc[i,'name'], key='arch_saved')
-    notes=st.text_area('Your research notes (download to retain; not permanently stored)')
-    saved=all_data[all_data.id.isin(ids)].copy()
-    saved['research_notes']=notes
-    st.download_button('Download personal evidence CSV',saved.to_csv(index=False).encode('utf-8-sig'),'my_evidence.csv','text/csv')
-    st.download_button('Download filtered archaeology CSV',data.to_csv(index=False).encode('utf-8-sig'),'filtered_archaeology.csv','text/csv')
 
 
 def evidence_atlas(data):
@@ -96,7 +90,7 @@ def evidence_atlas(data):
                 paper_bgcolor="#0a1725", clickmode="event+select", dragmode="pan",
                 uirevision=selected_id,
             )
-            st.plotly_chart(
+            view_chart(
                 fig, use_container_width=True, key="archaeology_findspot_map",
                 on_select=choose_from_map, selection_mode="points",
             )

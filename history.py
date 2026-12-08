@@ -1,3 +1,4 @@
+from view_only import view_chart
 import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
@@ -39,7 +40,7 @@ def history_timeline(df,events,evidence=None,period=None,writing=None):
                 fig.add_trace(go.Scatter(x=[float(r.date_start),float(r.date_end)],y=[r.name,r.name],mode="lines+markers",line=dict(color="#42c58a",width=4),marker=dict(symbol="square",size=7),showlegend=False,hovertext=r.references))
     fig.update_layout(height=max(260,24*(len(df)+len(events)+(0 if writing is None else len(writing))+(0 if evidence is None else len(evidence)))),margin=dict(l=0,r=0,t=10,b=20),paper_bgcolor='#0a1725',plot_bgcolor='#0a1725',font_color='#eef2f5',xaxis_title='Year (negative = BCE; positive = CE)')
     if period: fig.update_xaxes(range=list(period))
-    st.plotly_chart(fig,use_container_width=True)
+    view_chart(fig,use_container_width=True)
 
 def nearby(lat,lon,center_lat,center_lon,radius=100):
     import numpy as np

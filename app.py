@@ -1,3 +1,4 @@
+from view_only import disable_player_download, view_chart
 from pathlib import Path
 import re
 import pandas as pd
@@ -101,7 +102,7 @@ if page != "Atlas":
     if workspace == "Archaeology":
         from archaeology import load_evidence, research_panel
         evidence = load_evidence(ROOT)
-        research_panel(evidence,evidence)
+        research_panel(evidence)
     elif workspace == "Bible book study":
         from book_study import book_study
         st.header("Bible book study")
@@ -236,7 +237,7 @@ with map_panel:
     if view == "Globe":
         globe(points=markers,lat=center_lat,lon=center_lon,zoom=zoom)
     else:
-        st.plotly_chart(fig, use_container_width=True)
+        view_chart(fig, use_container_width=True)
     if view == "Globe":
         st.caption("Drag with a mouse or finger to turn the globe. It stays where you leave it. Select Rotate globe to resume spinning. Scroll or use + and − to zoom.")
     st.caption("Gold star = selected focus. Hover over markers for details. Coordinates are approximate.")
@@ -253,13 +254,13 @@ for division,label,color in [("Hebrew Scriptures","Hebrew Scriptures","#d4aa52")
 timeline.add_trace(go.Scatter(x=events.year_sort,y=["Recorded events"]*len(events),text=events.event_name,mode="markers",name="Recorded events",marker=dict(color="#ef9c3d",size=10),hovertemplate="%{text}<extra></extra>"))
 timeline.update_layout(height=300,xaxis_title="Year (negative = BCE; positive = CE)",paper_bgcolor="#0a1725",plot_bgcolor="#0a1725",font_color="#eef2f5",legend=dict(orientation="h"),margin=dict(l=10,r=10,t=20,b=40))
 with st.container(key="timeline_desktop"):
-    st.plotly_chart(timeline,use_container_width=True,key="desktop_chronology")
+    view_chart(timeline,use_container_width=True,key="desktop_chronology")
 with st.container(key="timeline_mobile"):
     vertical=go.Figure()
     for trace in timeline.data:
         vertical.add_trace(go.Scatter(x=list(trace.y),y=list(trace.x),text=trace.text,customdata=trace.customdata,mode="markers",name=trace.name,marker=trace.marker,hovertemplate=trace.hovertemplate))
     vertical.update_layout(height=720,yaxis=dict(title="Year (BCE / CE)",autorange="reversed"),xaxis=dict(side="top",tickangle=-25),paper_bgcolor="#0a1725",plot_bgcolor="#0a1725",font_color="#eef2f5",showlegend=False,margin=dict(l=45,r=10,t=100,b=20))
-    st.plotly_chart(vertical,use_container_width=True,key="mobile_chronology")
+    view_chart(vertical,use_container_width=True,key="mobile_chronology")
 st.caption("All books with parseable completion dates; hover for time covered and writers. Event coverage is currently partial.")
 with st.expander("Detailed historical timeline"):
     history_timeline(historical,selected_events,period=historical_period,writing=selected)
@@ -284,7 +285,7 @@ with st.expander("Location insights"):
 with st.expander("Event detail / video"):
     st.subheader("Event detail / video")
     if selected_events.empty:
-        st.write("No event records for the current selection. Add more rows to events.csv.")
+        st.write("No event records for the current selection.")
     else:
         local_events = selected_events[selected_events["place_id"] == places.loc[places["name"] == focus, "place_id"].iloc[0]] if focus in places["name"].values else selected_events
         event_options = local_events if not local_events.empty else selected_events
@@ -296,8 +297,10 @@ with st.expander("Event detail / video"):
         st.write(f"**Location confidence:** {event['location_confidence']}")
         if str(event["video_url"]).strip().startswith(("https://", "http://")):
             st.video(event["video_url"])
+            disable_player_download()
         elif str(event["video_url"]).strip() and (ROOT / str(event["video_url"])).is_file():
             st.video(str(ROOT / event["video_url"]))
+            disable_player_download()
             st.caption("Animated study presentation, not photorealistic reenactment. Use the player fullscreen control.")
         else:
             st.caption("No video attached.")
@@ -305,7 +308,6 @@ with st.expander("Event detail / video"):
 st.subheader("📊 Research tables")
 with st.expander("Bible books — filterable data", expanded=False):
     st.dataframe(selected.drop(columns=["writer_place_id", "testament"]), use_container_width=True, hide_index=True)
-with st.expander("Events — editable in events.csv", expanded=False):
+with st.expander("Events — filtered results", expanded=False):
     st.dataframe(selected_events, use_container_width=True, hide_index=True)
-st.download_button("Download filtered books CSV", selected.drop(columns=["writer_place_id", "testament"]).to_csv(index=False).encode("utf-8-sig"), "filtered_bible_books.csv", "text/csv")
 st.caption("Starter project: the source book table has 66 records, but the event layer currently has only 9 examples. Dates follow the supplied source's chronology and are not independent historical verification.")

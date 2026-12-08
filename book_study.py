@@ -19,10 +19,9 @@ def overviews():
     }
 
 
-def study_chart(filename, caption, *, key):
+def study_chart(filename, caption):
     path = STUDY_ASSETS / filename
     st.image(str(path), caption=caption, use_container_width=True)
-    st.download_button("Download full-size chart", path.read_bytes(), path.name, "image/webp", key=key)
 
 
 def book_study(books, *, key, default=None):
@@ -46,7 +45,6 @@ def book_study(books, *, key, default=None):
             study_chart(
                 "kings-marriages-and-power-struggles.webp",
                 "Illustrated overview of the united kingdom and the royal houses of Israel and Judah.",
-                key=f"{key}_royal_chart",
             )
 
 
@@ -54,6 +52,14 @@ def exile_study():
     st.subheader("1914 study — Babylonian exile and historical evidence")
     dates, evidence = st.tabs(["Josephus and Ptolemy chronology", "Cyrus Cylinder archaeology"])
     with dates:
+        st.markdown("#### Ptolemy chronology — Daniel 9:1–2")
+        st.write(
+            "Daniel identifies the first year of Darius and says that he discerned from Jeremiah "
+            "the 70 years connected with Jerusalem’s desolation. This is the main scripture for "
+            "the study of the 70 years. It gives the scriptural basis for the period without "
+            "specifying a BCE date for Jerusalem’s destruction."
+        )
+        st.link_button("Read Daniel 9:1–2", "https://www.jw.org/en/library/bible/study-bible/books/daniel/9/#v27009001")
         st.write(
             "Jehovah’s Witnesses date Jerusalem’s destruction to 607 BCE and the return to 537 BCE. "
             "The conventional historical chronology places the destruction in 587/586 BCE, drawing on "
@@ -74,7 +80,6 @@ def exile_study():
             study_chart(
                 "babylonian-exile-chronology.webp",
                 "Original teaching chart. Read the timing and source notes above before comparing the timelines.",
-                key="exile_chronology_chart",
             )
     with evidence:
         from archaeology import featured_evidence, load_evidence

@@ -1,3 +1,4 @@
+from view_only import view_chart
 """Link Babylon's prophecy timeline to its historical geography."""
 
 import plotly.graph_objects as go
@@ -87,7 +88,7 @@ def babylon_timeline_globe(rows, left, center):
         ))
         base(fig, *LOCATIONS.get(focus, (40, 32)))
         fig.update_layout(clickmode="event+select", uirevision=f"{selected}:{focus}")
-        st.plotly_chart(
+        view_chart(
             fig, use_container_width=True, key="babylon_historical_globe",
             on_select=choose_location, selection_mode="points",
         )
