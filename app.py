@@ -26,7 +26,10 @@ a {color: #91d5ef !important;}
 
 from globe import globe
 if "atlas_open" not in st.session_state:
-    st.session_state.atlas_open = False
+    babylon_archive = st.query_params.get("archaeology") == "babylon"
+    st.session_state.atlas_open = babylon_archive
+    if babylon_archive:
+        st.session_state.atlas_page = "Archaeology"
 if not st.session_state.atlas_open:
     import base64
     cave = base64.b64encode((ROOT / "welcome_cavern.jpg").read_bytes()).decode()
@@ -102,6 +105,8 @@ if page != "Atlas":
     if workspace == "Archaeology":
         from archaeology import load_evidence, research_panel
         evidence = load_evidence(ROOT)
+        from archaeology_photos import photo_archive
+        photo_archive()
         research_panel(evidence)
     elif workspace == "Bible book study":
         from book_study import book_study
