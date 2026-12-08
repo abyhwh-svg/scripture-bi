@@ -43,8 +43,8 @@ def book_study(books, *, key, default=None):
         from eden_study import eden_study
         from genesis_history import genesis_author, genesis_timeline
 
-        genesis_timeline()
         eden_study(key)
+        genesis_timeline()
         genesis_author(row)
     if book in ROYAL_BOOKS:
         with st.expander("Visual chart — Kings, marriages, and power struggles", expanded=True):
