@@ -1,3 +1,4 @@
+from view_only import view_chart
 from pathlib import Path
 import pandas as pd
 import streamlit as st
@@ -80,7 +81,6 @@ def prophecy_panel():
                 st.write(r.context)
                 st.caption(r.kind)
                 st.write(r.application)
-        st.download_button('Download this research CSV',rows.to_csv(index=False),'prophecy.csv','text/csv',key='prophecy_download')
     with right:
         if topic in ('1914','World powers','Babylon'):
             st.markdown('**Daniel 2 — world powers**')
@@ -96,6 +96,6 @@ def prophecy_panel():
         fig.update_geos(projection_type='orthographic',projection_rotation_lon=38,projection_rotation_lat=32,showland=True)
         fig.update_layout(height=260,margin=dict(l=0,r=0,t=0,b=0))
         if topic != 'Babylon':
-            st.plotly_chart(fig,use_container_width=True,key='prophecy_map')
+            view_chart(fig,use_container_width=True,key='prophecy_map')
         st.caption('Locations are historical context, not locations of symbolic or heavenly events.')
         st.write('Related research: '+{'1914':'Context and authorship; comparative canon','Babylon':'Isaiah; Nabonidus Chronicle; Cyrus Cylinder; Great Isaiah Scroll','World powers':'Josephus, Antiquities 11.8; comparative canon and Hellenistic history'}[topic])

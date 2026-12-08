@@ -1,3 +1,4 @@
+from view_only import view_chart
 import streamlit as st
 import plotly.graph_objects as go
 
@@ -89,11 +90,11 @@ def alexander_panel():
                 if kingdom in SUCCESSOR_FOCUS:
                     st.session_state["alexander_successor"] = kingdom
 
-        st.plotly_chart(fig, use_container_width=True, key="alexander_spherical",
+        view_chart(fig, use_container_width=True, key="alexander_spherical",
                         on_select=choose_from_globe, selection_mode="points")
         st.caption("Select a kingdom marker to center the globe and highlight its territory.")
     else:
-        st.plotly_chart(fig, use_container_width=True, key="alexander_united_globe")
+        view_chart(fig, use_container_width=True, key="alexander_united_globe")
     st.warning("Territories are hand-drawn schematic approximations, not verified historical boundaries. Successor kingdoms emerged through decades of conflict; the four-color view is not a simultaneous division in 323 BCE.")
     st.caption("Daniel 8:20–22; 11:3–4. Manuscript discovery and narrative setting do not establish composition location.")
     with st.expander("Additional writings and historical context"):

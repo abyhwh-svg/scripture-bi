@@ -15,11 +15,9 @@ def context_panel():
             st.write(r[prefix+' reference'])
             st.write(r[prefix+' context'])
     st.caption('A passage may contain literal events and symbolic imagery together. Explicit textual explanations are distinguished from further interpretations.')
-    st.download_button('Download context comparisons',(ROOT/'context.csv').read_bytes(),'context.csv','text/csv')
 
 def authorship_panel():
     data=pd.read_csv(ROOT/'authorship.csv')
     names=st.multiselect('Filter writers',sorted(data.Writer.unique()),key='authorship_filter')
     st.dataframe(data[data.Writer.isin(names)] if names else data,hide_index=True)
     st.caption('Biblical cross-references are primary textual evidence; external manuscript and historical verification is a separate research step.')
-    st.download_button('Download authorship connections',(ROOT/'authorship.csv').read_bytes(),'authorship.csv','text/csv')

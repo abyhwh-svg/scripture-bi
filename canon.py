@@ -17,7 +17,6 @@ def canon_panel():
         st.markdown("**Torah (Hebrew) / Pentateuch (Greek):** Genesis, Exodus, Leviticus, Numbers and Deuteronomy. See Joshua 8:31–32 and John 5:46–47.")
         st.markdown("**Tanakh:** 5 Torah + 8 Prophets + 11 Writings = 24 books, substantially corresponding to the 39 books in the primary Hebrew Scripture collection. Together with the 27 Christian Greek Scripture books, the atlas uses 66 books.")
         st.caption("Terminology dates are distinct from composition dates. Definitions are preliminary and require source review.")
-        st.download_button("Download terminology glossary", glossary.to_csv(index=False).encode("utf-8-sig"), "glossary.csv", "text/csv", key="glossary_download")
 
     st.caption("Separate from the primary 66-book collection. Preliminary research catalog; dates and memberships require individual source verification. Traditions vary by edition and jurisdiction.")
     df=pd.read_csv(ROOT / "canon.csv")
@@ -34,4 +33,3 @@ def canon_panel():
     st.table(pd.DataFrame([("Papyrus Fouad 266","1st century BCE","Hebrew divine name within Greek Deuteronomy"),("8HevXIIgr","Around turn of era","Paleo-Hebrew divine name within Greek Minor Prophets"),("P.Oxy. 3522","1st century CE, approximate","Hebrew divine name in Greek Job"),("Later Greek codices","4th century CE onward","Greek titles such as Kyrios"),("Emphatic Diaglott","1864","Benjamin Wilson; Greek-English Christian Scriptures, Jehovah in selected passages")],columns=["Witness","Date","Evidence"]))
     st.caption("Surviving fragments establish variation in transmission, not a uniform practice across every original Greek translation.")
     st.markdown("Research starting points: [Dead Sea Scrolls Digital Library](https://www.deadseascrolls.org.il/) · [British Library](https://www.bl.uk/) · [Digital Vatican Library](https://digi.vatlib.it/)")
-    st.download_button("Download comparative catalog",df.to_csv(index=False).encode("utf-8-sig"),"canon_catalog.csv","text/csv")

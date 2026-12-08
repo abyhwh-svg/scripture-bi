@@ -4,3 +4,7 @@ primaryColor="#e8c98d"
 backgroundColor="#0a1725"
 secondaryBackgroundColor="#172e40"
 textColor="#eef2f5"
+
+[client]
+disableDataExport=true
+toolbarMode="viewer"

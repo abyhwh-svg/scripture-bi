@@ -17,4 +17,3 @@ def historical_sources_panel():
         st.write("**Scripture:** " + row.scripture)
         st.write("**Evidence and limitations:** " + row.evidence_and_limits)
         st.markdown("[Research portal](" + row.research_portal + ")")
-    st.download_button("Download historical sources CSV", subset.to_csv(index=False).encode("utf-8-sig"), "historical_sources.csv", "text/csv", key="sources_download")

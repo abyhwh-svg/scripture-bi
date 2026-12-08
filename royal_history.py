@@ -1,3 +1,4 @@
+from view_only import view_chart
 import streamlit as st
 import plotly.graph_objects as go
 
@@ -17,7 +18,7 @@ def royal_history_panel():
     fig.add_trace(go.Scattergeo(lon=[35.23,35.19],lat=[31.78,32.28],text=["Jerusalem — Judah","Samaria — Israel"],mode="markers+text",textposition="top center",marker=dict(size=9,color="#fff1bb"),name="Royal capitals"))
     base(fig,35,32)
     fig.update_geos(projection_scale=7)
-    st.plotly_chart(fig,use_container_width=True,key="royal_spherical")
+    view_chart(fig,use_container_width=True,key="royal_spherical")
     ruler=st.selectbox("Ruler",ISRAEL if kingdom=="Israel" else JUDAH,key="ruler_"+kingdom)
     st.write("Selected ruler:",ruler)
     st.caption("Royal accounts: 1 and 2 Kings; for Judah also 2 Chronicles. Individual reign profiles are pending.")

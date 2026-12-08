@@ -30,4 +30,3 @@ def people_panel():
     q=st.text_input("Search people or occupations").casefold()
     if q: df=df[df.apply(lambda r:q in " ".join(r).casefold(),axis=1)]
     st.dataframe(df,hide_index=True)
-    st.download_button("Download people profiles",df.to_csv(index=False),"people.csv","text/csv")

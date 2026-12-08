@@ -1,6 +1,6 @@
+from view_only import view_chart
 import streamlit as st
 import plotly.graph_objects as go
-import json
 from time import monotonic
 
 def geopolitical_panel(*, synchronized_history=False):
@@ -126,7 +126,7 @@ def geopolitical_panel(*, synchronized_history=False):
             hovertemplate="%{location}<extra>Selected: "+selected_country+"</extra>"))
         fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon={"north":90,"south":-100,"allies":25,"all":0}[focus],lat=25),showland=True,landcolor="#a5a5a5",showcountries=True,countrycolor="#344354",countrywidth=.65,showcoastlines=True,coastlinecolor="#344354",showocean=True,oceancolor="#142b44",showframe=False)
         fig.update_layout(height=600,margin=dict(l=0,r=0,t=0,b=0),legend=dict(orientation="h",y=-.08),dragmode="pan")
-        st.plotly_chart(fig,use_container_width=True,key="daniel_global_globe_"+focus)
+        view_chart(fig,use_container_width=True,key="daniel_global_globe_"+focus)
         st.caption("Full territorial fills use ISO-3 country polygons, not point markers. Rotate to view the opposite hemisphere.")
         with st.container(border=True):
             st.markdown("### "+selected_country)
@@ -176,8 +176,8 @@ def geopolitical_panel(*, synchronized_history=False):
 
 
     st.divider()
-    st.subheader("Historical boundary data — load scholarly GeoJSON")
-    st.write("For genuine historical territorial extents, this viewer accepts a GeoJSON FeatureCollection with polygon geometries and per-feature name and date fields. It does not substitute modern country outlines for ancient imperial borders.")
+    st.subheader("Historical boundary data — Cliopatria")
+    st.write("Explore reconstructed historical boundaries from the Cliopatria dataset.")
     st.markdown("[Cliopatria historical polity dataset (3400 BCE–2024 CE)](https://www.nature.com/articles/s41597-025-04516-9) — open research dataset; cite the dataset and retain its attribution. Its authors note that many premodern borders are approximate and uncertain.")
 
     from historical_data import load_cliopatria, filter_cliopatria, CLIOPATRIA_ATTRIBUTION
@@ -208,77 +208,11 @@ def geopolitical_panel(*, synchronized_history=False):
                 showcountries=False,showcoastlines=True,coastlinecolor="#344354",showframe=False)
             official_fig.update_layout(height=560,margin=dict(l=0,r=0,t=0,b=0),
                 paper_bgcolor="#0a1725",font_color="#eee4ce")
-            st.plotly_chart(official_fig,use_container_width=True,key="official_cliopatria_world_globe")
+            view_chart(official_fig,use_container_width=True,key="official_cliopatria_world_globe")
             st.caption(str(len(official_features))+" polity polygons active in "+str(official_year)+".")
         else:
             st.info("No polygons are recorded for this year in the downloaded dataset.")
         st.caption(CLIOPATRIA_ATTRIBUTION)
-
-    boundary_upload=st.file_uploader("Upload a historical polity GeoJSON file",type=["geojson","json"],key="historical_polity_geojson")
-    if boundary_upload is not None:
-        try:
-            boundary_data=json.load(boundary_upload)
-            if boundary_data.get("type")!="FeatureCollection" or not isinstance(boundary_data.get("features"),list):
-                st.error("This file is not a GeoJSON FeatureCollection.")
-            else:
-                raw_features=boundary_data["features"]
-                prepared=[]
-                def _field(props, names):
-                    lookup={str(k).lower():v for k,v in props.items()}
-                    for candidate in names:
-                        if candidate.lower() in lookup:
-                            return lookup[candidate.lower()]
-                    return None
-                for idx,feature in enumerate(raw_features):
-                    props=feature.get("properties") or {}
-                    geom=feature.get("geometry") or {}
-                    if geom.get("type") not in ("Polygon","MultiPolygon"):
-                        continue
-                    name=_field(props,["name","polity","entity","name_en","polity_name"])
-                    start=_field(props,["start","startyear","start_year","from","year_start"])
-                    end=_field(props,["end","endyear","end_year","to","year_end"])
-                    if name is None or start is None:
-                        continue
-                    try:
-                        start_year=int(float(start))
-                        end_year=int(float(end)) if end not in (None,"", "null") else 9999
-                    except (TypeError,ValueError):
-                        continue
-                    item=dict(feature)
-                    item["id"]=str(idx)
-                    item["properties"]=dict(props,name=str(name),_start_year=start_year,_end_year=end_year)
-                    prepared.append(item)
-                if not prepared:
-                    st.warning("No polygon features with recognizable name and start/end year fields were found. Check the GeoJSON schema before importing.")
-                else:
-                    years=sorted({year for feature in prepared for year in (feature["properties"]["_start_year"],feature["properties"]["_end_year"]) if -3400<=year<=2026})
-                    if not years:
-                        st.warning("No usable dates were found in the imported boundary records.")
-                    else:
-                        selected_boundary_year=st.select_slider("Historical year for boundary layer",options=years,value=years[-1],key="historical_boundary_year")
-                        visible=[feature for feature in prepared if feature["properties"]["_start_year"]<=selected_boundary_year<=feature["properties"]["_end_year"]]
-                        if visible:
-                            layer_geojson={"type":"FeatureCollection","features":visible}
-                            boundary_fig=go.Figure(go.Choropleth(
-                                geojson=layer_geojson,locations=[feature["id"] for feature in visible],
-                                z=[1]*len(visible),featureidkey="id",
-                                colorscale=[[0,"#b58c55"],[1,"#b58c55"]],showscale=False,
-                                marker_line_color="#f3dfad",marker_line_width=.55,
-                                customdata=[feature["properties"]["name"] for feature in visible],
-                                hovertemplate="%{customdata}<extra>Historical polity</extra>"))
-                            boundary_fig.update_geos(projection_type="orthographic",
-                                projection_rotation=dict(lon=25,lat=30),showland=True,
-                                landcolor="#929aa2",showocean=True,oceancolor="#142b44",
-                                showcountries=False,showcoastlines=True,coastlinecolor="#344354",
-                                showframe=False)
-                            boundary_fig.update_layout(height=560,margin=dict(l=0,r=0,t=0,b=0),
-                                paper_bgcolor="#0a1725",font_color="#eee4ce")
-                            st.plotly_chart(boundary_fig,use_container_width=True,key="uploaded_historical_polity_globe")
-                            st.caption(str(len(visible))+" historical polity polygons shown for "+str(selected_boundary_year)+". Historical frontiers are scholarly reconstructions and may be uncertain.")
-                        else:
-                            st.info("No polity polygons in this file are recorded for the selected year.")
-        except (json.JSONDecodeError,TypeError,ValueError) as exc:
-            st.error("The GeoJSON could not be read: "+str(exc))
 
     historical_king_timeline(selected_country, synchronized=synchronized_history)
 
@@ -339,7 +273,7 @@ def geopolitical_panel(*, synchronized_history=False):
     hist.update_layout(height=430,margin=dict(l=0,r=0,t=0,b=0),
         transition=dict(duration=900,easing="cubic-in-out"),
         paper_bgcolor="#0a1725",font_color="#eee4ce")
-    st.plotly_chart(hist,use_container_width=True,key="alliance_history_globe_"+str(event_labels.index(selected_event)))
+    view_chart(hist,use_container_width=True,key="alliance_history_globe_"+str(event_labels.index(selected_event)))
     st.caption("Highlighted countries show the treaty members or parties at the selected milestone. The map uses present-day country outlines for readability; it is not a historical-border reconstruction.")
     with st.expander("Full milestone list"):
         for year,title,detail,codes in events:
@@ -383,7 +317,7 @@ def geopolitical_panel(*, synchronized_history=False):
             showocean=True,oceancolor="#142b44",showframe=False)
         old_fig.update_layout(height=340,margin=dict(l=0,r=0,t=0,b=0),
             paper_bgcolor="#0a1725",font_color="#eee4ce")
-        st.plotly_chart(old_fig,use_container_width=True,key="compare_old_globe")
+        view_chart(old_fig,use_container_width=True,key="compare_old_globe")
         st.caption("Membership / treaty parties at the selected historical milestone.")
     with new_col:
         st.markdown("**Present-day selected relationships**")
@@ -397,7 +331,7 @@ def geopolitical_panel(*, synchronized_history=False):
             showocean=True,oceancolor="#142b44",showframe=False)
         new_fig.update_layout(height=340,margin=dict(l=0,r=0,t=0,b=0),
             paper_bgcolor="#0a1725",font_color="#eee4ce")
-        st.plotly_chart(new_fig,use_container_width=True,key="compare_current_globe")
+        view_chart(new_fig,use_container_width=True,key="compare_current_globe")
         st.caption(current_title+". This is not a complete alliance roster.")
     shared=sorted(set(old_codes).intersection(current_codes))
     st.write("Countries appearing in both selected lists: "+(", ".join(shared) if shared else "None in these selected lists."))
@@ -426,7 +360,7 @@ def geopolitical_panel(*, synchronized_history=False):
         legend=dict(orientation="h",y=-.08),
         transition=dict(duration=1100,easing="cubic-in-out"),
         dragmode="pan")
-    st.plotly_chart(world,use_container_width=True,key="daniel_12_worldwide_context")
+    view_chart(world,use_container_width=True,key="daniel_12_worldwide_context")
     st.caption("This is a separate global overview from the rotating King of the North / King of the South / Allies focus map. Colors show the illustrative relationship categories described above; gray countries are not classified here.")
 
 
@@ -690,7 +624,7 @@ def render_historical_period(selected_country, milestones, labels, chosen, *, sy
                                    "transition":{"duration":700},
                                    "mode":"immediate"}]) for label in labels])])
     with globe_column:
-        st.plotly_chart(historical_fig, use_container_width=True, key="historical_kings_animated_globe")
+        view_chart(historical_fig, use_container_width=True, key="historical_kings_animated_globe")
         st.caption(view_note if synchronized else view_note + " Select another timeline period above to change the globe's focus.")
 
     with st.expander("View all historical milestones"):

@@ -1,3 +1,4 @@
+from view_only import view_chart
 import plotly.graph_objects as go
 import pandas as pd
 import streamlit as st
@@ -213,7 +214,7 @@ def messiah_prophecy_explorer(rows):
             )
             fig.update_layout(height=420, margin=dict(l=0, r=0, t=0, b=0),
                               showlegend=False, uirevision=expectation)
-            st.plotly_chart(fig, use_container_width=True, key="messiah_globe")
+            view_chart(fig, use_container_width=True, key="messiah_globe")
             st.caption("Markers identify approximate regions. Egypt and Jordan indicate broad areas.")
 
 
@@ -256,7 +257,7 @@ def messiah_panel():
         fig_time.update_xaxes(tickmode="array",tickvals=list(range(len(events))),ticktext=events.Date.tolist(),tickangle=-35)
         fig_time.update_yaxes(visible=False)
         fig_time.update_layout(height=260,margin=dict(l=10,r=10,t=10,b=100))
-        st.plotly_chart(fig_time,use_container_width=True,key="messiah_chronology")
+        view_chart(fig_time,use_container_width=True,key="messiah_chronology")
         event = st.selectbox("Explore an event",events.Event.tolist(),key="messiah_event")
         selected_event = events[events.Event == event].iloc[0]
         st.write(selected_event.Date + " — " + selected_event.Region)
@@ -272,8 +273,6 @@ def messiah_panel():
     with st.expander("Gospel writing chronology — separate from event dates"):
         st.table(pd.DataFrame([["Matthew","c. 41 CE"],["Mark","c. 60–65 CE"],["Luke","c. 56–58 CE"],["John","c. 98 CE"]],columns=["Account","Approximate completion"]))
         st.caption("Preliminary dates following NWT book-table conventions; exact source comparison pending.")
-    st.download_button("Download selected event chronology",events.to_csv(index=False),"messiah_events.csv","text/csv",key="messiah_events_csv")
-    st.download_button("Download Messiah research CSV", df.to_csv(index=False), "messiah_research.csv", "text/csv", key="messiah_csv")
     with st.expander("Compare book completion with earthly fulfillment"):
         st.caption("Elapsed years from book completion, not original prophecy. No year zero.")
         st.table(pd.DataFrame([["Micah","before 717 BCE","2 BCE","more than 715 years"],["Daniel","c. 536 BCE","29 CE","about 564 years"],["Zechariah","518 BCE","33 CE","550 years"]],columns=["Book","Completion","Selected event year","Elapsed interval"]))
