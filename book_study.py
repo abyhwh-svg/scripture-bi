@@ -38,6 +38,10 @@ def book_study(books, *, key, default=None):
     st.markdown("**Book overview**")
     st.write(summary)
     st.write(f"**Passages to read:** {passages}")
+    if book == "Genesis":
+        from eden_study import eden_study
+
+        eden_study(key)
     if book in ROYAL_BOOKS:
         with st.expander("Visual chart — Kings, marriages, and power struggles", expanded=True):
             st.caption("Read alongside 2 Chronicles 18 and 21–24. The Ahaziah who preceded Athaliah in Judah was her son and Joash’s father. The chart also shows a different Ahaziah in the northern kingdom of Israel. Joash was Athaliah’s grandson. The chart uses 586 BCE for Jerusalem’s fall.")
