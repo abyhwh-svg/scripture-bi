@@ -67,7 +67,11 @@ def prophecy_panel():
     left,center,right=st.columns([1,2,1.2])
     if topic == "Babylon":
         from babylon_prophecy import babylon_timeline_globe
+        from archaeology_photos import BABYLON_ARCHIVE_URL, site_photo
         babylon_timeline_globe(rows, left, center)
+        with center:
+            site_photo("babylon")
+            st.link_button("View Babylon in the Archaeology archive", BABYLON_ARCHIVE_URL)
     else:
         with left:
             st.markdown('**Vertical timeline**')
