@@ -7,6 +7,9 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="Scripture", page_icon="🌍", layout="wide")
+from network_language import language_menu
+t = language_menu()
+
 st.markdown("""<style>
 .stApp {background: radial-gradient(ellipse at top, #203c50, #0a1725 75%); color: #eef2f5;}
 [data-testid="stHeader"] {background: #0a1725;}
@@ -51,7 +54,7 @@ if not st.session_state.atlas_open:
     st.markdown('''<div class="welcome-topics"><span><svg viewBox="0 0 24 24"><path d="M12 5Q6 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 0v15"/></svg>Scripture</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="5" ry="10"/><path d="M2 12h20M5 6h14M5 18h14"/></svg>Geography</span><span><svg viewBox="0 0 24 24"><path d="M2 8l10-6 10 6H2zm2 12h16M2 22h20M6 9v10m6-10v10m6-10v10"/></svg>Archaeology</span></div>''', unsafe_allow_html=True)
     st.stop()
 
-if st.button("← Home", key="atlas_home"):
+if st.button(t("← Home"), key="atlas_home"):
     st.session_state.atlas_open = False
     st.session_state.entrance_generation = st.session_state.get("entrance_generation",0)+1
     st.rerun()
@@ -88,7 +91,7 @@ def find_writing_place(raw):
 books["writer_place_id"] = books["Place Written"].map(find_writing_place)
 books["testament"] = books["Scripture Division"].map({"Hebrew Scriptures":"Old Testament / Hebrew Scriptures", "Greek Scriptures":"New Testament / Greek Scriptures"})
 
-st.title("Scripture")
+st.title(t("Scripture"))
 st.caption("Explore scripture, geography and physical evidence • approximate historical coordinates")
 areas = ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Human Start"]
 page = st.session_state.get("atlas_page","Atlas")
@@ -99,14 +102,14 @@ navigation = [
     ("HUMAN START", "Human Start"),
 ]
 for col, (label, target) in zip(st.columns(len(navigation)), navigation):
-    if col.button(label, width="stretch", type="primary"):
+    if col.button(t(label), width="stretch", type="primary", key="network-nav-"+target):
         st.session_state.atlas_page = target
         st.rerun()
 if page != "Atlas":
     if st.button("← Return to Bible atlas"):
         st.session_state.atlas_page="Atlas"
         st.rerun()
-    workspace = st.selectbox("Choose research area", areas, index=areas.index(page))
+    workspace = st.selectbox(t("Choose research area"), areas, index=areas.index(page), format_func=t)
     if workspace == "Archaeology":
         from archaeology import load_evidence, research_panel
         evidence = load_evidence(ROOT)
@@ -115,7 +118,7 @@ if page != "Atlas":
         research_panel(evidence)
     elif workspace == "Human Start":
         from book_study import book_study
-        st.header("Human Start")
+        st.header(t("Human Start"))
         book_study(books, key="study_book", default="Genesis")
     elif workspace == "Context and authorship":
         from context_research import context_panel, authorship_panel
@@ -162,11 +165,11 @@ for col, division, label in [(filters,"Hebrew Scriptures","Old Testament"),(insi
     with col:
         st.subheader(label)
         st.caption(f"{len(subset)} books")
-        picked = st.multiselect("Books",subset["Book Name"].tolist(),key="books_"+division)
+        picked = st.multiselect(t("Books"),subset["Book Name"].tolist(),key="books_"+division)
         pool = subset[subset["Book Name"].isin(picked)] if picked else subset
         writers = sorted({w.strip() for raw in pool["Writer(s)"] for w in re.split(r";| and ",str(raw)) if w.strip()})
         st.caption(f"{len(writers)} listed writer labels")
-        chosen = st.multiselect("Writers",writers,key="writers_"+division)
+        chosen = st.multiselect(t("Writers"),writers,key="writers_"+division)
         if picked or chosen:
             pool = pool[pool["Writer(s)"].apply(lambda x: not chosen or any(w in str(x) for w in chosen))]
             book_choices.extend(pool["Book Name"].tolist())
@@ -234,7 +237,7 @@ fig.update_geos(**geo)
 fig.update_layout(height=590, margin=dict(l=0,r=0,t=10,b=10), paper_bgcolor="#0a1725", font_color="#eef2f5", legend=dict(orientation="h", x=0,y=-.02,bgcolor="rgba(0,0,0,0)"), dragmode="pan")
 fig.add_trace(go.Scattergeo(lat=[center_lat], lon=[center_lon], mode="markers", marker=dict(symbol="star",size=17,color="#f5ce72"),name="Selected focus"))
 with map_panel:
-    st.subheader("Interactive atlas")
+    st.subheader(t("Interactive atlas"))
     markers=[]
     for trace in fig.data:
         for i,(la,lo) in enumerate(zip(trace.lat,trace.lon)):
