@@ -177,7 +177,7 @@ for col, division, label in [(filters,"Hebrew Scriptures","Old Testament"),(insi
     with col:
         st.subheader(t(label))
         st.caption(f"{len(subset)} {t('Books')}")
-        picked = st.multiselect(t("Books"),subset["Book Name"].tolist(),key="books_"+division)
+        picked = st.multiselect(t("Books"),subset["Book Name"].tolist(),key="books_"+division,format_func=t)
         pool = subset[subset["Book Name"].isin(picked)] if picked else subset
         writers = sorted({w.strip() for raw in pool["Writer(s)"] for w in re.split(r";| and ",str(raw)) if w.strip()})
         st.caption(f"{len(writers)} {t('listed writer labels')}")
@@ -214,7 +214,7 @@ with advanced:
     years = st.slider(t("Event years (negative = BCE)"), year_min, year_max, (year_min, year_max))
     selected_events = selected_events[selected_events.year_sort.between(*years)]
     arch_place = st.selectbox(t("Archaeology region"), ["Follow globe focus", "All regions"] + sorted({x for raw in arch.related_places for x in raw.split(";")}), format_func=lambda value: t(value) if value in ("Follow globe focus","All regions") else value, key="atlas_arch_region")
-    arch_event = st.selectbox(t("Archaeology event connection"), ["All linked topics"] + selected_events["event_name"].tolist(), format_func=lambda value: t(value) if value == "All linked topics" else value, key="atlas_arch_event")
+    arch_event = st.selectbox(t("Archaeology event connection"), ["All linked topics"] + selected_events["event_name"].tolist(), format_func=t, key="atlas_arch_event")
 focus_arch = focus.split(" (")[0] if arch_place == "Follow globe focus" else arch_place
 if focus_arch in ("Eastern Mediterranean", "All regions"): focus_arch = ""
 event_ids = selected_events.loc[selected_events.event_name == arch_event, "event_id"].tolist()
@@ -230,13 +230,13 @@ if show_writing:
     if not plotted.empty:
         plotted["latitude"] = plotted["writer_place_id"].map(places_by_id["latitude"])
         plotted["longitude"] = plotted["writer_place_id"].map(places_by_id["longitude"])
-        plotted["details"] = plotted.apply(lambda r: f"<b>{r['Book Name']}</b><br>{t('Writers')}: {r['Writer(s)']}<br>{t('Written')}: {r['Place Written']}<br>{t('Completed')}: {r['Writing Completed (BCE/CE by division)']} ({'BCE' if r['Scripture Division']=='Hebrew Scriptures' else 'CE'})", axis=1)
+        plotted["details"] = plotted.apply(lambda r: f"<b>{_escape_ui(t(r['Book Name']))}</b><br>{t('Writers')}: {r['Writer(s)']}<br>{t('Written')}: {r['Place Written']}<br>{t('Completed')}: {r['Writing Completed (BCE/CE by division)']} ({'BCE' if r['Scripture Division']=='Hebrew Scriptures' else 'CE'})", axis=1)
         fig.add_trace(go.Scattergeo(lat=plotted["latitude"], lon=plotted["longitude"], text=plotted["details"], hoverinfo="text", mode="markers", name=t("Writing location"), marker=dict(size=9, color="#3cbbe6", opacity=.8, line=dict(width=1, color="white"))))
 if show_events and not selected_events.empty:
     mapped = selected_events[selected_events["place_id"].isin(places_by_id.index)].copy()
     mapped["latitude"] = mapped["place_id"].map(places_by_id["latitude"])
     mapped["longitude"] = mapped["place_id"].map(places_by_id["longitude"])
-    mapped["details"] = mapped.apply(lambda r: f"<b>{r['event_name']}</b><br>{r['reference']}<br>{r['period_label']}<br>{r['summary']}", axis=1)
+    mapped["details"] = mapped.apply(lambda r: f"<b>{_escape_ui(t(r['event_name']))}</b><br>{_escape_ui(r['reference'].replace(r['book'], t(r['book']), 1))}<br>{_escape_ui(r['period_label'])}<br>{_escape_ui(t(r['summary']))}", axis=1)
     fig.add_trace(go.Scattergeo(lat=mapped["latitude"], lon=mapped["longitude"], text=mapped["details"], hoverinfo="text", mode="markers", name=t("Event location"), marker=dict(size=12, color="#ef9c3d", opacity=.85, symbol="diamond", line=dict(width=1, color="white"))))
 if show_arch:
     add_evidence_layer(fig, arch_filtered)
@@ -275,8 +275,8 @@ for division,label,color in [("Hebrew Scriptures","Hebrew Scriptures","#d4aa52")
         bounds=completion_range(r["Writing Completed (BCE/CE by division)"],division=="Hebrew Scriptures")
         if bounds is not None:
             points.append((sum(bounds)/2,r["Book Name"],r["Time Covered"],r["Writer(s)"]))
-    timeline.add_trace(go.Scatter(x=[p[0] for p in points],y=[t(label)]*len(points),text=[p[1] for p in points],customdata=[[p[2],p[3]] for p in points],mode="markers",name=t(label),marker=dict(color=color,size=10),hovertemplate="%{text}<br>" + t("Time covered") + ": %{customdata[0]}<br>" + t("Writer") + ": %{customdata[1]}<extra></extra>"))
-timeline.add_trace(go.Scatter(x=events.year_sort,y=[t("Recorded events")]*len(events),text=events.event_name,mode="markers",name=t("Recorded events"),marker=dict(color="#ef9c3d",size=10),hovertemplate="%{text}<extra></extra>"))
+    timeline.add_trace(go.Scatter(x=[p[0] for p in points],y=[t(label)]*len(points),text=[t(p[1]) for p in points],customdata=[[p[2],p[3]] for p in points],mode="markers",name=t(label),marker=dict(color=color,size=10),hovertemplate="%{text}<br>" + t("Time covered") + ": %{customdata[0]}<br>" + t("Writer") + ": %{customdata[1]}<extra></extra>"))
+timeline.add_trace(go.Scatter(x=events.year_sort,y=[t("Recorded events")]*len(events),text=events.event_name.map(t),mode="markers",name=t("Recorded events"),marker=dict(color="#ef9c3d",size=10),hovertemplate="%{text}<extra></extra>"))
 timeline.update_layout(height=300,xaxis_title=t("Year (negative = BCE; positive = CE)"),paper_bgcolor="#0a1725",plot_bgcolor="#0a1725",font_color="#eef2f5",legend=dict(orientation="h"),margin=dict(l=10,r=10,t=20,b=40))
 with st.container(key="timeline_desktop"):
     view_chart(timeline,use_container_width=True,key="desktop_chronology")
@@ -314,12 +314,12 @@ with st.expander(t("Event detail / video")):
     else:
         local_events = selected_events[selected_events["place_id"] == places.loc[places["name"] == focus, "place_id"].iloc[0]] if focus in places["name"].values else selected_events
         event_options = local_events if not local_events.empty else selected_events
-        event_name = st.selectbox(t("Choose an event"), event_options["event_name"].tolist())
+        event_name = st.selectbox(t("Choose an event"), event_options["event_name"].tolist(),format_func=t)
         event = selected_events[selected_events["event_name"] == event_name].iloc[0]
-        st.write(f"**{t('Scripture')}:** {event['reference']}")
+        st.write(f"**{t('Scripture')}:** {event['reference'].replace(event['book'], t(event['book']), 1)}")
         st.write(f"**{t('When')}:** {event['period_label']}")
-        st.write(f"**{t('What happened')}:** {event['summary']}")
-        st.write(f"**{t('Location confidence')}:** {event['location_confidence']}")
+        st.write(f"**{t('What happened')}:** {t(event['summary'])}")
+        st.write(f"**{t('Location confidence')}:** {t(event['location_confidence'])}")
         if str(event["video_url"]).strip().startswith(("https://", "http://")):
             st.video(event["video_url"])
             disable_player_download()
@@ -332,7 +332,12 @@ with st.expander(t("Event detail / video")):
 
 st.subheader(t("📊 Research tables"))
 with st.expander(t("Bible books — filterable data"), expanded=False):
-    st.dataframe(selected.drop(columns=["writer_place_id", "testament"]), use_container_width=True, hide_index=True)
+    display_books=selected.drop(columns=["writer_place_id", "testament"]).copy()
+    for col in ("Book Name","Scripture Division"): display_books[col]=display_books[col].map(t)
+    st.dataframe(display_books, column_config={col:t(col) for col in display_books.columns}, use_container_width=True, hide_index=True)
 with st.expander(t("Events — filtered results"), expanded=False):
-    st.dataframe(selected_events, use_container_width=True, hide_index=True)
-st.caption("Starter project: the source book table has 66 records, but the event layer currently has only 9 examples. Dates follow the supplied source's chronology and are not independent historical verification.")
+    display_events=selected_events.copy()
+    for col in ("event_name","book","summary","location_confidence"): display_events[col]=display_events[col].map(t)
+    event_labels={"event_name":t("Event"),"book":t("Book Name"),"reference":t("Reference"),"summary":t("Summary"),"location_confidence":t("Location confidence")}
+    st.dataframe(display_events,column_config=event_labels,use_container_width=True,hide_index=True)
+st.caption(t("Starter project: the source book table has 66 records, but the event layer currently has only 9 examples. Dates follow the supplied source's chronology and are not independent historical verification."))
