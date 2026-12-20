@@ -1,4 +1,5 @@
 from view_only import view_chart
+from network_language import translate as t
 import base64
 from pathlib import Path
 
@@ -75,10 +76,10 @@ def _engrave_territory(fig, features, power):
             fig.add_trace(go.Scattergeo(lon=list(xs),lat=list(ys),mode="lines",line=dict(color="rgba(255,239,195,0.65)",width=2.5),hoverinfo="skip",showlegend=False))
 
 def world_power_panel():
-    st.subheader("Daniel 2:30–44 — World powers")
-    st.caption("Tap or click a metal on the statue to see its kingdom on the globe.")
+    st.subheader(t("Daniel 2:30–44 — World powers"))
+    st.caption(t("Tap or click a metal on the statue to see its kingdom on the globe."))
     names = [power[0] for power in POWERS]
-    labels = {power[0]: f"{power[1]} — {power[0]}" for power in POWERS}
+    labels = {power[0]: f"{t(power[1])} — {t(power[0])}" for power in POWERS}
     if st.session_state.get("daniel_metal") not in names:
         st.session_state["daniel_metal"] = names[0]
 
@@ -98,50 +99,50 @@ def world_power_panel():
     left, right = st.columns([2, 3], gap="large")
     selected = st.session_state["daniel_metal"]
     with left:
-        event = statue_picker(art=_statue_art(), selected=selected, key="daniel_statue_picker")
+        event = statue_picker(art=_statue_art(), selected=selected, labels=labels, title=t("Daniel 2 statue"), locale=st.query_params.get("lang", "en"), key="daniel_statue_picker")
         if event and event["event"] != st.session_state.get("daniel_statue_event"):
             st.session_state["daniel_statue_event"] = event["event"]
             choose_kingdom(event["kingdom"])
             st.rerun()
         st.session_state["daniel_metal_radio"] = selected
-        st.radio("Select a statue metal", names, key="daniel_metal_radio",
+        st.radio(t("Select a statue metal"), names, key="daniel_metal_radio",
                  format_func=labels.__getitem__, on_change=choose_from_radio)
     p = next(p for p in POWERS if p[0]==selected)
     with right:
         fig = go.Figure()
         lon = p[4]
         if p[7]:
-            territory(fig,p[0],p[8],p[7])
+            territory(fig,t(p[0]),p[8],p[7])
         else:
-            location = st.radio("Globe focus",["United States","Britain"],horizontal=True,key="daniel_atlantic")
+            location = st.radio(t("Globe focus"),["United States","Britain"],format_func=t,horizontal=True,key="daniel_atlantic")
             lon = -95 if location=="United States" else -2
             fig.add_trace(go.Choropleth(locations=["USA","GBR"],locationmode="ISO-3",z=[1,1],colorscale=[[0,p[8]],[1,p[8]]],showscale=False))
         if selected != "Anglo-American" or location == "United States":
             _add_beast_overlay(fig, selected)
         fig.add_trace(go.Scattergeo(lon=[v[4] for v in POWERS],lat=[v[5] for v in POWERS],
-            customdata=names,text=names,mode="markers",marker=dict(size=[19 if name == selected else 13 for name in names],
+            customdata=names,text=[t(name) for name in names],mode="markers",marker=dict(size=[19 if name == selected else 13 for name in names],
                 color=[v[8] for v in POWERS],line=dict(color="#fff1c5",width=2)),
-            hovertemplate="%{text}<extra>Select kingdom</extra>",showlegend=False))
+            hovertemplate="%{text}<extra>"+t("Select kingdom")+"</extra>",showlegend=False))
         base(fig,lon,p[5])
         fig.update_layout(clickmode="event+select",uirevision=selected,transition=dict(duration=900,easing="cubic-in-out"))
         view_chart(fig,use_container_width=True,key="daniel_power_picker",on_select=choose_from_globe,selection_mode="points")
-        st.caption("Select a kingdom marker on the globe or a metal on the statue.")
-    st.markdown("**"+p[0]+" — "+p[1]+" — "+p[2]+"**")
+        st.caption(t("Select a kingdom marker on the globe or a metal on the statue."))
+    st.markdown("**"+t(p[0])+" — "+t(p[1])+" — "+t(p[2])+"**")
     st.write(p[3])
-    st.write(p[6])
-    st.caption("Ancient boundaries are schematic. Symbol correlations follow Jehovah’s Witness interpretation; the beasts occur in distinct visions.")
+    st.write(t(p[6]))
+    st.caption(t("Ancient boundaries are schematic. Symbol correlations follow Jehovah’s Witness interpretation; the beasts occur in distinct visions."))
     st.divider()
-    st.subheader("Explore the selected kingdom's historical territory")
-    st.caption("The statue selection determines which historical polity names are searched. The viewer loads the official open Cliopatria dataset on demand.")
-    st.markdown("[Cliopatria research paper](https://www.nature.com/articles/s41597-025-04516-9) · [Official dataset repository](https://github.com/Seshat-Global-History-Databank/cliopatria)")
+    st.subheader(t("Explore the selected kingdom's historical territory"))
+    st.caption(t("The statue selection determines which historical polity names are searched. The viewer loads the official open Cliopatria dataset on demand."))
+    st.markdown("["+t("Cliopatria research paper")+"](https://www.nature.com/articles/s41597-025-04516-9) · ["+t("Official dataset repository")+"](https://github.com/Seshat-Global-History-Databank/cliopatria)")
     from historical_data import load_cliopatria, filter_cliopatria, CLIOPATRIA_ATTRIBUTION
-    if st.button("Load official historical boundaries",key="load_cliopatria_daniel"):
-        with st.spinner("Downloading and preparing the historical polity dataset. The first download may take a little while."):
+    if st.button(t("Load official historical boundaries"),key="load_cliopatria_daniel"):
+        with st.spinner(t("Downloading and preparing the historical polity dataset. The first download may take a little while.")):
             try:
                 st.session_state["daniel_cliopatria"]=load_cliopatria()
-                st.success("Official Cliopatria data loaded.")
+                st.success(t("Official Cliopatria data loaded."))
             except Exception as exc:
-                st.error("The official dataset could not be loaded: "+str(exc))
+                st.error(t("The official dataset could not be loaded:")+" "+str(exc))
     dataset=st.session_state.get("daniel_cliopatria")
     if dataset is not None:
         keyword_map={
@@ -160,7 +161,7 @@ def world_power_panel():
         }
         first,last,default_year=periods[selected]
         if selected=="Greece":
-            stage=st.radio("Greek historical stage",["Alexander's empire","Successor kingdoms"],horizontal=True,key="daniel_greek_stage")
+            stage=st.radio(t("Greek historical stage"),["Alexander's empire","Successor kingdoms"],format_func=t,horizontal=True,key="daniel_greek_stage")
             if stage=="Alexander's empire":
                 first,last,default_year=-336,-323,-323
                 keyword_map["Greece"]=["macedon","alexander"]
@@ -169,8 +170,8 @@ def world_power_panel():
                 keyword_map["Greece"]=["macedon","seleucid","ptolemaic","antigonid","lysimach","cassander"]
         else:
             stage="main"
-        year=st.slider("Historical year (BCE negative; CE positive)",first,last,default_year,key="daniel_empire_year_"+selected+"_"+stage)
-        st.caption("Exploration windows are selected historical periods, not exact prophetic reign dates.")
+        year=st.slider(t("Historical year (BCE negative; CE positive)"),first,last,default_year,key="daniel_empire_year_"+selected+"_"+stage)
+        st.caption(t("Exploration windows are selected historical periods, not exact prophetic reign dates."))
         visible=filter_cliopatria(dataset,year,keyword_map[selected])
         if visible:
             layer={"type":"FeatureCollection","features":visible}
@@ -180,7 +181,7 @@ def world_power_panel():
                 colorscale=[[0,p[8]],[1,p[8]]],showscale=False,
                 marker_line_color="#f5e6c5",marker_line_width=.8,
                 customdata=[feature["properties"]["_display_name"] for feature in visible],
-                hovertemplate="%{customdata}<extra>"+selected+" historical polity</extra>"))
+                hovertemplate="%{customdata}<extra>"+t(selected)+" "+t("historical polity")+"</extra>"))
             _engrave_territory(empire_fig, visible, selected)
             empire_fig.update_geos(projection_type="orthographic",
                 projection_rotation=dict(lon=p[4],lat=p[5]),showland=True,
@@ -190,12 +191,12 @@ def world_power_panel():
             empire_fig.update_layout(height=520,margin=dict(l=0,r=0,t=0,b=0),
                 paper_bgcolor="#0a1725",font_color="#eee4ce")
             view_chart(empire_fig,use_container_width=True,key="statue_linked_historical_territory")
-            st.caption(str(len(visible))+" matching polity polygons for "+selected+" in "+str(year)+". Historical boundaries are source reconstructions, not exact surveyed borders.")
+            st.caption(t("{count} matching polity polygons for {kingdom} in {year}. Historical boundaries are source reconstructions, not exact surveyed borders.").format(count=len(visible), kingdom=t(selected), year=year))
         else:
-            st.info("No matching historical polity polygons were found for "+selected+" in "+str(year)+". Try a nearby year or inspect the source dataset's polity names.")
+            st.info(t("No matching historical polity polygons were found for {kingdom} in {year}. Try a nearby year or inspect the source dataset's polity names.").format(kingdom=t(selected), year=year))
         st.caption(CLIOPATRIA_ATTRIBUTION)
 
-    with st.expander("Literal and symbolic Jerusalem"):
-        st.write("1 Chronicles 29:23; Luke 21:24; Galatians 4:26; Hebrews 12:22; Revelation 21:2. Distinguish Davidic Jerusalem, Jerusalem above, heavenly Jerusalem and New Jerusalem in their respective contexts.")
-    with st.expander("International political organizations"):
-        st.write("Revelation 13:14–15; 17:8–11. Jehovah’s Witness interpretation associates the image of the beast with the League of Nations and United Nations.")
+    with st.expander(t("Literal and symbolic Jerusalem")):
+        st.write("1 Chronicles 29:23; Luke 21:24; Galatians 4:26; Hebrews 12:22; Revelation 21:2. "+t("Distinguish Davidic Jerusalem, Jerusalem above, heavenly Jerusalem and New Jerusalem in their respective contexts."))
+    with st.expander(t("International political organizations")):
+        st.write("Revelation 13:14–15; 17:8–11. "+t("Jehovah’s Witness interpretation associates the image of the beast with the League of Nations and United Nations."))
