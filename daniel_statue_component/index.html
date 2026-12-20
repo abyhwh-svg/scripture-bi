@@ -49,10 +49,14 @@
   const resize = () => send("streamlit:setFrameHeight", {height: Math.ceil(document.body.getBoundingClientRect().height)});
   window.addEventListener("message", event => {
     if (event.source !== parent || event.data?.type !== "streamlit:render") return;
-    const {art, selected} = event.data.args;
+    const {art, selected, labels = {}, title, locale = 'en'} = event.data.args;
+    document.documentElement.lang = locale;
+    document.documentElement.dir = ['ar', 'he', 'fa', 'ur'].includes(locale) ? 'rtl' : 'ltr';
+    if (title) document.querySelector('svg').setAttribute('aria-label', title);
     if (image.getAttribute("href") !== art) image.setAttribute("href", art);
     for (const region of regions) {
       region.setAttribute("aria-pressed", String(region.dataset.kingdom === selected));
+      if (labels[region.dataset.kingdom]) region.setAttribute("aria-label", labels[region.dataset.kingdom]);
     }
     resize();
   });
