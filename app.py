@@ -92,7 +92,7 @@ books["writer_place_id"] = books["Place Written"].map(find_writing_place)
 books["testament"] = books["Scripture Division"].map({"Hebrew Scriptures":"Old Testament / Hebrew Scriptures", "Greek Scriptures":"New Testament / Greek Scriptures"})
 
 st.title(t("Scripture"))
-st.caption("Explore scripture, geography and physical evidence • approximate historical coordinates")
+st.caption(t("Explore scripture, geography and physical evidence • approximate historical coordinates"))
 areas = ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Human Start"]
 page = st.session_state.get("atlas_page","Atlas")
 navigation = [
@@ -106,7 +106,7 @@ for col, (label, target) in zip(st.columns(len(navigation)), navigation):
         st.session_state.atlas_page = target
         st.rerun()
 if page != "Atlas":
-    if st.button("← Return to Bible atlas"):
+    if st.button(t("← Return to Bible atlas")):
         st.session_state.atlas_page="Atlas"
         st.rerun()
     workspace = st.selectbox(t("Choose research area"), areas, index=areas.index(page), format_func=t)
@@ -146,7 +146,7 @@ if page != "Atlas":
         from people_research import people_panel
         people_panel()
     st.stop()
-with st.expander("More research workspaces"):
+with st.expander(t("More research workspaces")):
     for area in areas:
         if st.button(area,key="nav_"+area):
             st.session_state.atlas_page=area
@@ -174,14 +174,14 @@ for col, division, label in [(filters,"Hebrew Scriptures","Old Testament"),(insi
             pool = pool[pool["Writer(s)"].apply(lambda x: not chosen or any(w in str(x) for w in chosen))]
             book_choices.extend(pool["Book Name"].tolist())
 selected_books = books["Book Name"].tolist()
-advanced = st.expander("Map and historical layer controls")
+advanced = st.expander(t("Map and historical layer controls"))
 with advanced:
-    show_writing = st.checkbox("Where books were written", value=True)
-    show_events = st.checkbox("Where events occurred", value=True)
-    focus = st.selectbox("Focus location", ["Eastern Mediterranean (overview)"] + places["name"].tolist())
-    view = st.radio("Map view", ["Globe", "World map"])
-    zoom = st.slider("Map zoom", 0.7, 12.0, 1.0, 0.1)
-    if st.button("Reset map view"):
+    show_writing = st.checkbox(t("Where books were written"), value=True)
+    show_events = st.checkbox(t("Where events occurred"), value=True)
+    focus = st.selectbox(t("Focus location"), ["Eastern Mediterranean (overview)"] + places["name"].tolist())
+    view = st.radio(t("Map view"), ["Globe", "World map"])
+    zoom = st.slider(t("Map zoom"), 0.7, 12.0, 1.0, 0.1)
+    if st.button(t("Reset map view")):
         st.session_state["map_reset"] = st.session_state.get("map_reset", 0) + 1
 
 selected = books[books["Book Name"].isin(book_choices or selected_books)].copy()
@@ -197,20 +197,20 @@ else:
 from archaeology import load_evidence, filter_evidence, add_evidence_layer, research_panel
 arch = load_evidence(ROOT)
 with advanced:
-    show_arch = st.checkbox("Archaeological evidence", value=True)
+    show_arch = st.checkbox(t("Archaeological evidence"), value=True)
     year_min, year_max = int(events.year_sort.min()), int(events.year_sort.max())
-    years = st.slider("Event years (negative = BCE)", year_min, year_max, (year_min, year_max))
+    years = st.slider(t("Event years (negative = BCE)"), year_min, year_max, (year_min, year_max))
     selected_events = selected_events[selected_events.year_sort.between(*years)]
-    arch_place = st.selectbox("Archaeology region", ["Follow globe focus", "All regions"] + sorted({x for raw in arch.related_places for x in raw.split(";")}))
-    arch_event = st.selectbox("Archaeology event connection", ["All linked topics"] + selected_events["event_name"].tolist())
+    arch_place = st.selectbox(t("Archaeology region"), ["Follow globe focus", "All regions"] + sorted({x for raw in arch.related_places for x in raw.split(";")}))
+    arch_event = st.selectbox(t("Archaeology event connection"), ["All linked topics"] + selected_events["event_name"].tolist())
 focus_arch = focus.split(" (")[0] if arch_place == "Follow globe focus" else arch_place
 if focus_arch in ("Eastern Mediterranean", "All regions"): focus_arch = ""
 event_ids = selected_events.loc[selected_events.event_name == arch_event, "event_id"].tolist()
 arch_filtered = filter_evidence(arch, selected["Book Name"].tolist(), focus_arch, event_ids)
 from history import history_controls, history_timeline
 with advanced:
-    historical_period = st.slider("Historical period (BCE / CE)", -4100, 100, (-4100, 100))
-    local_only = st.checkbox("Historical records near focus")
+    historical_period = st.slider(t("Historical period (BCE / CE)"), -4100, 100, (-4100, 100))
+    local_only = st.checkbox(t("Historical records near focus"))
     historical, historical_markers = history_controls(ROOT, divisions, focus, historical_period, center_lat, center_lon, local_only)
 fig = go.Figure()
 if show_writing:
@@ -252,9 +252,9 @@ with map_panel:
     else:
         view_chart(fig, use_container_width=True)
     if view == "Globe":
-        st.caption("Drag with a mouse or finger to turn the globe. It stays where you leave it. Select Rotate globe to resume spinning. Scroll or use + and − to zoom.")
-    st.caption("Gold star = selected focus. Hover over markers for details. Coordinates are approximate.")
-st.subheader("Entire Bible — horizontal chronology")
+        st.caption(t("Drag with a mouse or finger to turn the globe. It stays where you leave it. Select Rotate globe to resume spinning. Scroll or use + and − to zoom."))
+    st.caption(t("Gold star = selected focus. Hover over markers for details. Coordinates are approximate."))
+st.subheader(t("Entire Bible — horizontal chronology"))
 from chronology import completion_range
 timeline = go.Figure()
 for division,label,color in [("Hebrew Scriptures","Hebrew Scriptures","#d4aa52"),("Greek Scriptures","Greek Scriptures","#60a5fa")]:
@@ -274,13 +274,13 @@ with st.container(key="timeline_mobile"):
         vertical.add_trace(go.Scatter(x=list(trace.y),y=list(trace.x),text=trace.text,customdata=trace.customdata,mode="markers",name=trace.name,marker=trace.marker,hovertemplate=trace.hovertemplate))
     vertical.update_layout(height=720,yaxis=dict(title="Year (BCE / CE)",autorange="reversed"),xaxis=dict(side="top",tickangle=-25),paper_bgcolor="#0a1725",plot_bgcolor="#0a1725",font_color="#eef2f5",showlegend=False,margin=dict(l=45,r=10,t=100,b=20))
     view_chart(vertical,use_container_width=True,key="mobile_chronology")
-st.caption("All books with parseable completion dates; hover for time covered and writers. Event coverage is currently partial.")
-with st.expander("Detailed historical timeline"):
+st.caption(t("All books with parseable completion dates; hover for time covered and writers. Event coverage is currently partial."))
+with st.expander(t("Detailed historical timeline")):
     history_timeline(historical,selected_events,period=historical_period,writing=selected)
-with st.expander("Historical people, nations and events"):
+with st.expander(t("Historical people, nations and events")):
     st.dataframe(historical,hide_index=True,use_container_width=True)
-with st.expander("Location insights"):
-    st.subheader("Location insights")
+with st.expander(t("Location insights")):
+    st.subheader(t("Location insights"))
     st.write(f"**{focus}**")
     st.caption(f"{len(arch_filtered)} matching archaeological records")
     if not arch_filtered.empty:
@@ -288,21 +288,21 @@ with st.expander("Location insights"):
         from archaeology import featured_evidence
         featured_evidence(arch_filtered)
     else:
-        st.caption("No curated evidence matches these filters.")
-    with st.expander("Book / writer details", expanded=False):
+        st.caption(t("No curated evidence matches these filters."))
+    with st.expander(t("Book / writer details"), expanded=False):
         if selected.empty:
-            st.warning("No books match these filters.")
+            st.warning(t("No books match these filters."))
         else:
             from book_study import book_study
             book_study(selected, key="atlas_study_book")
-with st.expander("Event detail / video"):
-    st.subheader("Event detail / video")
+with st.expander(t("Event detail / video")):
+    st.subheader(t("Event detail / video"))
     if selected_events.empty:
         st.write("No event records for the current selection.")
     else:
         local_events = selected_events[selected_events["place_id"] == places.loc[places["name"] == focus, "place_id"].iloc[0]] if focus in places["name"].values else selected_events
         event_options = local_events if not local_events.empty else selected_events
-        event_name = st.selectbox("Choose an event", event_options["event_name"].tolist())
+        event_name = st.selectbox(t("Choose an event"), event_options["event_name"].tolist())
         event = selected_events[selected_events["event_name"] == event_name].iloc[0]
         st.write(f"**Scripture:** {event['reference']}")
         st.write(f"**When:** {event['period_label']}")
@@ -314,13 +314,13 @@ with st.expander("Event detail / video"):
         elif str(event["video_url"]).strip() and (ROOT / str(event["video_url"])).is_file():
             st.video(str(ROOT / event["video_url"]))
             disable_player_download()
-            st.caption("Animated study presentation, not photorealistic reenactment. Use the player fullscreen control.")
+            st.caption(t("Animated study presentation, not photorealistic reenactment. Use the player fullscreen control."))
         else:
-            st.caption("No video attached.")
+            st.caption(t("No video attached."))
 
-st.subheader("📊 Research tables")
-with st.expander("Bible books — filterable data", expanded=False):
+st.subheader(t("📊 Research tables"))
+with st.expander(t("Bible books — filterable data"), expanded=False):
     st.dataframe(selected.drop(columns=["writer_place_id", "testament"]), use_container_width=True, hide_index=True)
-with st.expander("Events — filtered results", expanded=False):
+with st.expander(t("Events — filtered results"), expanded=False):
     st.dataframe(selected_events, use_container_width=True, hide_index=True)
 st.caption("Starter project: the source book table has 66 records, but the event layer currently has only 9 examples. Dates follow the supplied source's chronology and are not independent historical verification.")
