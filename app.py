@@ -7,8 +7,15 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="Scripture", page_icon="🌍", layout="wide")
-from network_language import language_menu
-t = language_menu()
+# Streamlit may preserve Python imports after updating the repository.
+import importlib as _locale_importlib
+import network_language_names as _language_names
+import network_language as _network_language
+if "hy" not in _language_names.NATIVE_NAMES or "hy" not in _network_language.LANGUAGES:
+    _locale_importlib.invalidate_caches()
+    _language_names = _locale_importlib.reload(_language_names)
+    _network_language = _locale_importlib.reload(_network_language)
+t = _network_language.language_menu()
 
 st.markdown("""<style>
 .stApp {background: radial-gradient(ellipse at top, #203c50, #0a1725 75%); color: #eef2f5;}
