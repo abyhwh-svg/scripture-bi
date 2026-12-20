@@ -24,6 +24,16 @@ canvas {width:100%; height:100%; display:block; position:absolute; inset:0}
 const stage = document.getElementById("stage");
 const canvas = document.getElementById("c");
 const fallback = document.getElementById("fallback");
+// Update accessibility text on each Streamlit rerun, without resetting the globe.
+window.addEventListener("message", event => {
+    if (event.source !== parent || event.data?.type !== "streamlit:render") return;
+    const args = event.data.args || {};
+    if (typeof args.label === "string" && args.label.trim()) stage.setAttribute("aria-label", args.label);
+    if (typeof args.locale === "string" && /^[A-Za-z]{2,3}(-[A-Za-z]{2,4})?$/.test(args.locale)) {
+        document.documentElement.lang = args.locale;
+        document.documentElement.dir = ["he","ar","fa","ur","ps"].includes(args.locale) ? "rtl" : "ltr";
+    }
+});
 let frame;
 function showFallback() {
     cancelAnimationFrame(frame);
