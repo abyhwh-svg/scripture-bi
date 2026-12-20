@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import streamlit as st
+from network_language import translate as t
 
 ROOT = Path(__file__).parent
 STUDY_ASSETS = ROOT / "assets" / "study"
@@ -26,19 +27,19 @@ def study_chart(filename, caption):
 
 def book_study(books, *, key, default=None):
     names = books["Book Name"].tolist()
-    book = st.selectbox("Inspect a book", names, index=names.index(default) if default in names else 0, key=key)
+    book = st.selectbox(t("Inspect a book"), names, index=names.index(default) if default in names else 0, key=key,format_func=t)
     row = books.loc[books["Book Name"] == book].iloc[0]
     if book != "Genesis":
-        st.write(f"**Writer(s):** {row['Writer(s)']}")
-        st.write(f"**Writing location:** {row['Place Written'] or 'Not specified'}")
-        st.write(f"**Writing completed:** {row['Writing Completed (BCE/CE by division)']}")
-    st.write(f"**Time covered:** {row['Time Covered'] or 'Not specified'}")
+        st.write(f"**{t('Writer(s)')}:** {row['Writer(s)']}")
+        st.write(f"**{t('Writing location')}:** {row['Place Written'] or t('Not specified')}")
+        st.write(f"**{t('Writing completed')}:** {row['Writing Completed (BCE/CE by division)']}")
+    st.write(f"**{t('Time covered')}:** {row['Time Covered'] or t('Not specified')}")
     if book == "Hebrews":
-        st.caption("The JW.org book table attributes Hebrews to Paul. Authorship is disputed in broader scholarship.")
+        st.caption(t("The JW.org book table attributes Hebrews to Paul. Authorship is disputed in broader scholarship."))
     summary, passages = overviews()[book]
-    st.markdown("**Book overview**")
-    st.write(summary)
-    st.write(f"**Passages to read:** {passages}")
+    st.markdown("**"+t("Book overview")+"**")
+    st.write(t(summary))
+    st.write(f"**{t('Passages to read')}:** {passages.replace(book,t(book),1)}")
     if book == "Genesis":
         from eden_study import eden_study
         from genesis_history import genesis_author, genesis_timeline
