@@ -39,6 +39,7 @@ _ATLAS_UI = {"en":{"An interactive historical atlas":"An interactive historical 
 for _locale, _labels in _ATLAS_UI.items():
     _merge_locale_display_terms(_locale, _labels)
 t = _network_language.language_menu()
+st.link_button(t("Open Motherboard"), _network_language.language_url("https://intergalactic-motherboard.onrender.com/"))
 
 st.markdown("""<style>
 .stApp {background: radial-gradient(ellipse at top, #203c50, #0a1725 75%); color: #eef2f5;}
