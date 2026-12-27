@@ -24,7 +24,7 @@ class OriginalVisualTests(unittest.TestCase):
         book = (ROOT / "book_study.py").read_text()
         canon = (ROOT / "canon.py").read_text()
         self.assertIn('visual_sources(f"{key}_{book}", book=book)', book)
-        self.assertIn('melchizedek_study()', book)
+        self.assertIn('melchizedek_study(f"{key}_{book}")', book)
         self.assertIn('visual_sources("canon_christendom_sources", ids=CANON_IDS)', canon)
         self.assertIn('visual_sources("canon_jewish_sources", ids=', canon)
         src = (ROOT / "source_visuals.py").read_text()

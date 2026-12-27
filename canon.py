@@ -12,6 +12,10 @@ def canon_panel():
         from source_visuals import visual_sources
         visual_sources("canon_jewish_sources", ids={22, 23, 27, 88})
         return
+    if selected == 'Islam':
+        from reviewed_visual_studies import reviewed_visual_panel
+        reviewed_visual_panel('canon_islam_review', ('abraham', 'history', 'testimony'))
+        return
     if selected != 'Christendom':
         return
     st.header("Comparative canon history")
@@ -36,5 +40,7 @@ def canon_panel():
     jewish_roots_panel("canon_christendom", initial=2)
     from source_visuals import visual_sources, CANON_IDS
     visual_sources("canon_christendom_sources", ids=CANON_IDS)
+    from reviewed_visual_studies import reviewed_visual_panel
+    reviewed_visual_panel("canon_christendom_review", ("testimony",))
     st.markdown("Research starting points: [Dead Sea Scrolls Digital Library](https://www.deadseascrolls.org.il/) · [British Library](https://www.bl.uk/) · [Digital Vatican Library](https://digi.vatlib.it/)")
 

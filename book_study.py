@@ -83,7 +83,9 @@ def book_study(books, *, key, default=None):
     from source_visuals import visual_sources, melchizedek_study
     visual_sources(f"{key}_{book}", book=book)
     if book in {"Genesis", "Psalms", "Hebrews"}:
-        melchizedek_study()
+        melchizedek_study(f"{key}_{book}")
+    from reviewed_visual_studies import BOOK_TOPICS, reviewed_visual_panel
+    reviewed_visual_panel(f"{key}_{book}_reviewed", BOOK_TOPICS.get(book, ()))
     if book in ROYAL_BOOKS:
         from royal_study import royal_book_study
         royal_book_study(key,book)
