@@ -108,3 +108,15 @@ def prophecy_panel():
         from jeremiah_study import jeremiah_study
         st.divider()
         jeremiah_study("prophecy_babylon")
+
+    if topic in ("World powers", "1914"):
+        from daniel_study import daniel_study
+        from historical_globes import SUCCESSOR_KINGDOMS
+        linked = (
+            st.session_state.get("alexander_successor")
+            if topic == "World powers" and st.session_state.get("alexander_era") == SUCCESSOR_KINGDOMS
+            else None
+        )
+        st.divider()
+        daniel_study("prophecy_alexander" if topic == "World powers" else "prophecy_daniel",
+                     initial_vision=8 if topic == "World powers" else 2, linked_successor=linked)
