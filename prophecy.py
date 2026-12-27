@@ -60,6 +60,8 @@ def prophecy_panel():
     if topic == "1914":
         from daniel_world_powers import world_power_panel
         world_power_panel()
+        from photodrama_study import photodrama_study
+        photodrama_study()
         from book_study import exile_study
         exile_study()
     data=pd.read_csv(ROOT/'prophecy.csv',keep_default_na=False)
