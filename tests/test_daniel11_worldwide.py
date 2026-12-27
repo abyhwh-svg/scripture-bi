@@ -1,4 +1,5 @@
 """Coverage and locale invariants for the Daniel 11 globe."""
+import ast
 import importlib.util
 import json
 import sys
@@ -10,6 +11,36 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 
 class Daniel11WorldwideTests(unittest.TestCase):
+    def test_every_registered_language_has_section_navigation(self):
+        # Read the real site's registered locale list without importing Streamlit.
+        tree=ast.parse((ROOT / "network_language.py").read_text(encoding="utf-8"))
+        langs=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
+                   and any(isinstance(t,ast.Name) and t.id=="LANGUAGES" for t in n.targets))
+        data=json.loads((ROOT / "geopolitical_translations.json").read_text(encoding="utf-8"))
+        core=("King of the north and king of the south","🔵 King of the north",
+              "🔴 King of the south","🌐 Allies","🌍 All governments","Explore a region",
+              "All countries","Africa","South America","Choose a highlighted country",
+              "Political relationships","UN voting patterns","Diplomatic voting evidence",
+              "Map evidence","Yes","No","Abstained","Did not vote",
+              "Voting records and methodology","Resolution")
+        timeline=("Country-by-country map key","Selected country: ","Daniel 11 timeline period",
+                  "Pause timeline","Play timeline","World War I era","World War II",
+                  "After World War II","View all historical milestones")
+        self.assertEqual(len(langs),71)
+        self.assertEqual(set(data),set(langs)-{"en"})
+        for lang,strings in data.items():
+            with self.subTest(lang=lang):
+                self.assertTrue(all(strings.get(k) for k in core+timeline))
+                self.assertNotEqual(strings[core[0]],core[0])
+                self.assertNotEqual(strings["🔵 King of the north"],strings["🔴 King of the south"])
+                self.assertEqual(len({strings[k] for k in ("Yes","No","Abstained","Did not vote")}),4)
+                self.assertTrue(set(strings).issubset(data["es"]))
+                self.assertGreaterEqual(len(strings),30)
+        self.assertEqual(len(data["es"]),489)
+        self.assertIn("Náhookǫsjí",data["nv"]["🔵 King of the north"])
+        self.assertIn("Shádiʼááhjí",data["nv"]["🔴 King of the south"])
+        self.assertIn("北方的王",data["nan"]["🔵 King of the north"])
+
     def test_locale_and_geography(self):
         fake_st = SimpleNamespace(query_params={"lang":"es"},session_state={})
         fake_lang = SimpleNamespace(translate=lambda text: text)
@@ -92,3 +123,21 @@ class Daniel11WorldwideTests(unittest.TestCase):
         app.selectbox(key="daniel11_history_period").select("World War II").run()
         self.assertFalse(list(app.exception),str(app.exception))
         self.assertEqual(app.selectbox(key="daniel11_history_period").value,"World War II")
+
+    @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit not installed locally")
+    def test_live_new_language_packs(self):
+        from streamlit.testing.v1 import AppTest
+        app=AppTest.from_string("from geopolitical_prophecy import geopolitical_panel\ngeopolitical_panel(synchronized_history=True)",default_timeout=60)
+        data=json.loads((ROOT / "geopolitical_translations.json").read_text(encoding="utf-8"))
+        for lang in ("cnh","ctd","nv","nan","rom"):
+            with self.subTest(lang=lang):
+                app.query_params["lang"]=lang
+                app.run()
+                self.assertFalse(list(app.exception),str(app.exception))
+                self.assertTrue(any(b.label==data[lang]["🔵 King of the north"] for b in app.button))
+                self.assertEqual(app.radio(key="prophecy_region").label,data[lang]["Explore a region"])
+                self.assertTrue(any("draft translation" in c.value.lower() or "draft terminology" in c.value.lower() for c in app.caption))
+        # State stays canonical despite switching translated labels.
+        app.radio(key="prophecy_region").set_value("South America").run()
+        self.assertFalse(list(app.exception),str(app.exception))
+        self.assertEqual(app.radio(key="prophecy_region").value,"South America")
