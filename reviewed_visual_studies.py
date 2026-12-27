@@ -130,8 +130,18 @@ TESTIMONY = {
     "lds": ("Joseph Smith's First Vision", "The Latter-day Saint historical resource distinguishes Joseph Smith's four firsthand accounts from five descriptions written by contemporaries. Later accounts are not necessarily eyewitness accounts of the original event.", (), LDS),
 }
 
+def bilingual_choice(key):
+    locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
+    preference_key = f"{key}_locale"
+    if st.session_state.get(preference_key) != locale:
+        st.session_state.pop(key, None)
+        st.session_state[preference_key] = locale
+    return st.radio(t("Study language"), ["English", "Español"],
+                    index=int(locale == "es"), horizontal=True, key=key)
+
+
 def compare_abraham(key):
-    lang = st.radio(t("Study language"), ["English","Español"], horizontal=True, key=f"{key}_abraham_lang")
+    lang = bilingual_choice(f"{key}_abraham_lang")
     n = int(lang == "Español")
     pick = st.selectbox(("Choose a comparison","Elija una comparación")[n], list(ABRAHAM),
                         format_func=lambda v: ABRAHAM[v]["title"][n], key=f"{key}_abraham_pick")
@@ -148,7 +158,7 @@ def compare_abraham(key):
         st.markdown(f"[{label}]({url})")
 
 def compare_history(key):
-    lang = st.radio(t("Study language"), ["English","Español"], horizontal=True, key=f"{key}_history_lang")
+    lang = bilingual_choice(f"{key}_history_lang")
     n = int(lang == "Español")
     st.caption(("Compare political history, conversion and trade separately.",
                 "Compare por separado la historia política, la conversión y el comercio.")[n])
