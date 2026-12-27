@@ -25,12 +25,12 @@ Scope: 99 recovered candidate files, eight byte-identical duplicates, 91 distinc
 | 18 | Contextual study artwork | Women and proclamation — Hebrew |
 | 19 | Contextual study artwork | Daniel 2 and 8 — kingdoms |
 | 20 | Contextual study artwork | Eden — Hindi study |
-| 21 | Needs review / clean source | Hindu flood artwork contains a third-party stock-photo credit; use existing flood-traditions text until publication rights are confirmed. |
+| 21 | Topic addressed; original withheld | Public-domain alternative and local painting — verified Mewar artwork c. 1840; original stock screenshot remains unpublished. |
 | 22 | Contextual study artwork | Injil, New Testament and Talmud |
 | 23 | Contextual study artwork | Injil and New Testament |
-| 24 | Needs review / clean source | Spanish comparative religion artwork requires historical and cultural source review. |
+| 24 | Topic addressed; original withheld | Corrected English/Spanish interactive comparison — Abraham, symbols and geography; original has unsupported historical claims. |
 | 25 | Contextual study artwork | Daniel 8 and divided Greek kingdoms — German |
-| 26 | Needs review / clean source | Spanish comparative religion and conquest artwork requires historical and cultural source review. |
+| 26 | Topic addressed; original withheld | Corrected English/Spanish historical study — distinguish conquest, conversion, trade and interpretations; original not republished. |
 | 27 | Contextual study artwork | Torah and Talmud — Uzbek |
 | 28 | Contextual study artwork | Congregation and terminology |
 | 29 | Contextual study artwork | Jephthah's daughter and the Messianic line |
@@ -43,17 +43,17 @@ Scope: 99 recovered candidate files, eight byte-identical duplicates, 91 distinc
 | 36 | Contextual study artwork | Jacob's final words to his sons |
 | 37 | Contextual study artwork | Leah and Rachel — family timeline |
 | 38 | Consolidated alternate | See candidate 36 |
-| 39 | Needs review / clean source | Melchizedek screenshot has a phone overlay; text study added; obtain clean source. |
-| 40 | Needs review / clean source | Alternative Melchizedek screenshot with UI overlap; use text study. |
-| 41 | Needs review / clean source | Alternative Melchizedek screenshot with UI overlap; use text study. |
+| 39 | Topic addressed; original withheld | Corrected interactive Melchizedek timeline — original UI and inconsistent dates; Scripture and Witness chronology sources linked. |
+| 40 | Topic addressed; original withheld | Consolidated into corrected Melchizedek study; original screenshot remains unpublished. |
+| 41 | Topic addressed; original withheld | Consolidated into corrected Melchizedek study; original screenshot remains unpublished. |
 | 42 | Consolidated alternate | See candidate 43 |
 | 43 | Contextual study artwork (cropped capture) | Faithful women and the heavenly hope |
 | 44 | Contextual study artwork (cropped capture) | Earthly resurrection hope |
 | 45 | Contextual study artwork (cropped capture) | Judges 19–21 — tribal loyalty and justice |
 | 46 | Contextual study artwork (cropped capture) | Two women named Abigail |
 | 47 | Contextual study artwork (cropped capture) | Two men named Judas — contrast |
-| 48 | Needs review / clean source | Execution nail artwork requires archaeological evidence and sensitive-content review; not published. |
-| 49 | Needs review / clean source | Ransom/execution artwork has uncertain reconstruction and requires review; not published. |
+| 48 | Topic addressed; original withheld | Corrected non-graphic Roman archaeological evidence study — original reconstruction not supported by the source. |
+| 49 | Topic addressed; original withheld | Corrected execution and ransom study — text, archaeological caveat and doctrinal interpretation; original not republished. |
 | 50 | Contextual study artwork (cropped capture) | Judah — family and leadership |
 | 51 | Contextual study artwork (cropped capture) | Reuben — firstborn of Jacob |
 | 52 | Contextual study artwork (cropped capture) | Simeon and Levi — Dinah's account |
@@ -86,7 +86,7 @@ Scope: 99 recovered candidate files, eight byte-identical duplicates, 91 distinc
 | 79 | Consolidated alternate | See candidate 64 |
 | 80 | Contextual study artwork | Human kingdoms and pure worship |
 | 81 | Contextual study artwork | The 66-book Bible |
-| 82 | Needs review / clean source | Comparative testimony artwork makes historical claims requiring source review before publication. |
+| 82 | Topic addressed; original withheld | Corrected comparative testimony study — written accounts, firsthand versus later reports, independent evidence distinguished; original not republished. |
 | 83 | Contextual study artwork | Syriac Bible — additional writings |
 | 84 | Contextual study artwork | Catholic Bible — additional writings |
 | 85 | Contextual study artwork | Religious divisions and canon development |
@@ -95,3 +95,11 @@ Scope: 99 recovered candidate files, eight byte-identical duplicates, 91 distinc
 | 88 | Contextual study artwork | Jewish roots of the Christian Greek Scriptures |
 | 89 | Contextual study artwork | The Bible through time and place |
 | 90 | Contextual study artwork | Eastern Orthodox Bible — additional writings |
+
+## Update 102 — outstanding source disposition
+
+All nine outstanding candidate files now have a contextual research disposition; their topics remain accessible. The nine original files were **not** published. The three Melchizedek captures contain UI obstructions and a chronology error; Spanish comparative art and testimony art overstate evidence; the execution illustrations are unverified reconstructions; the Hindu flood screenshot credits a stock-photo source. No claims are made that clear originals or licenses were obtained.
+
+The Hindu flood study now uses a local JPEG of the public-domain Mewar painting (c. 1840; artist unknown), [Wikimedia Commons source and licensing](https://commons.wikimedia.org/wiki/File:Matsya_and_Manu.jpg), reproduced from the retrieved original artwork; 1000 × 653, verified JPEG. It depicts a traditional story, not an ancient eyewitness account. The source metadata and links remain visible.
+
+Corrected study references include Watchtower Online Library's Shem, Melchizedek and published timeline articles; Quran verses 2:127, 14:37, 3:67, 9:33 and 96:1; Manitoba's world religions educational resource; Metropolitan Museum of Art history essays; the University of Cambridge Fenstanton discovery; and the Latter-day Saint history resource on First Vision accounts. The source links are alongside the studies. All nine original files remain in their owner's Library.

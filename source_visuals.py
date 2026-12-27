@@ -66,9 +66,6 @@ def visual_sources(key, *, book=None, ids=None):
             st.warning(t("The original artwork is temporarily unavailable. The textual research and references remain accessible."))
 
 
-def melchizedek_study():
-    with st.expander(t("Melchizedek — king and priest"), expanded=False):
-        st.write(t("Genesis 14:18–20 identifies Melchizedek as king of Salem and priest of the Most High God. Psalm 110:4 and Hebrews 7 explain the priestly comparison with Christ. Scripture does not identify Melchizedek as Shem; a chronological possibility is not evidence of identity."))
-        for book, chapter in (("Genesis", 14), ("Psalms", 110), ("Hebrews", 7)):
-            st.markdown(f"[{t(book)} {chapter}]({chapter_link(book, chapter)})")
-        st.caption(t("The supplied Melchizedek captures contain obstructing phone controls. The textual study is available while a clear original is sought."))
+def melchizedek_study(key):
+    from reviewed_visual_studies import melchizedek_study as reviewed
+    reviewed(key)
