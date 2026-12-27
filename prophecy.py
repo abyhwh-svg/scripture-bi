@@ -104,3 +104,7 @@ def prophecy_panel():
             view_chart(fig,use_container_width=True,key='prophecy_map')
         st.caption(t('Locations are historical context, not locations of symbolic or heavenly events.'))
         st.write(t('Related research')+': '+t({'1914':'Context and authorship; comparative canon','Babylon':'Isaiah; Nabonidus Chronicle; Cyrus Cylinder; Great Isaiah Scroll','World powers':'Josephus, Antiquities 11.8; comparative canon and Hellenistic history'}[topic]))
+    if topic == "Babylon":
+        from jeremiah_study import jeremiah_study
+        st.divider()
+        jeremiah_study("prophecy_babylon")
