@@ -29,6 +29,10 @@ def research_panel(data):
         st.info('No curated evidence matches these filters. This does not establish that no evidence exists.')
     else:
         evidence_atlas(data)
+    # Keep the unconfirmed site separate from curated artifact records.
+    from early_human_study import ark_research
+    st.divider()
+    ark_research("archaeology_ark")
 
 
 def evidence_atlas(data):
