@@ -80,6 +80,10 @@ def book_study(books, *, key, default=None):
         from conduct_study import conduct_study
         with st.expander(t("Christian conduct — Scripture and practical application"), expanded=False):
             conduct_study(f"{key}_{book}_conduct",initial=CONDUCT_BOOKS[book])
+    from source_visuals import visual_sources, melchizedek_study
+    visual_sources(f"{key}_{book}", book=book)
+    if book in {"Genesis", "Psalms", "Hebrews"}:
+        melchizedek_study()
     if book in ROYAL_BOOKS:
         from royal_study import royal_book_study
         royal_book_study(key,book)
@@ -131,3 +135,4 @@ def exile_study():
         st.write("The Cylinder describes Cyrus’s conquest of Babylon in 539 BCE and restoration policies. The inscription does not name Jerusalem or the Jewish return described in Ezra 1.")
         st.link_button("Read The Met’s Cyrus Cylinder overview", "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder")
         featured_evidence(load_evidence(ROOT).query("id == 'a01'"))
+

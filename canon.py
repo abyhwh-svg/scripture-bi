@@ -9,6 +9,8 @@ def canon_panel():
     if selected == 'Jewish':
         from jewish_roots import jewish_roots_panel
         jewish_roots_panel("canon_jewish")
+        from source_visuals import visual_sources
+        visual_sources("canon_jewish_sources", ids={22, 23, 27, 88})
         return
     if selected != 'Christendom':
         return
@@ -32,4 +34,7 @@ def canon_panel():
         for key,value in df[df.Writing==title].iloc[0].items(): st.write(f"**{key}:** {value}")
     from jewish_roots import jewish_roots_panel
     jewish_roots_panel("canon_christendom", initial=2)
+    from source_visuals import visual_sources, CANON_IDS
+    visual_sources("canon_christendom_sources", ids=CANON_IDS)
     st.markdown("Research starting points: [Dead Sea Scrolls Digital Library](https://www.deadseascrolls.org.il/) · [British Library](https://www.bl.uk/) · [Digital Vatican Library](https://digi.vatlib.it/)")
+
