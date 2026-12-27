@@ -60,7 +60,12 @@ def book_study(books, *, key, default=None):
     if book == "Daniel":
         from daniel_study import daniel_study
         daniel_study(key)
+    if book == "Ezekiel":
+        from ezekiel_study import ezekiel_study
+        ezekiel_study(key)
     if book in ROYAL_BOOKS:
+        from royal_study import royal_book_study
+        royal_book_study(key,book)
         with st.expander("Visual chart — Kings, marriages, and power struggles", expanded=True):
             st.caption("Read alongside 2 Chronicles 18 and 21–24. The Ahaziah who preceded Athaliah in Judah was her son and Joash’s father. The chart also shows a different Ahaziah in the northern kingdom of Israel. Joash was Athaliah’s grandson. The chart uses 586 BCE for Jerusalem’s fall.")
             st.link_button("Read 2 Chronicles 22", "https://www.jw.org/en/library/bible/nwt/books/2-chronicles/22/")

@@ -2,8 +2,10 @@ from view_only import view_chart
 import streamlit as st
 import plotly.graph_objects as go
 
-ISRAEL = "Jeroboam I,Nadab,Baasha,Elah,Zimri,Omri,Ahab,Ahaziah,Jehoram,Jehu,Jehoahaz,Jehoash,Jeroboam II,Zechariah,Shallum,Menahem,Pekahiah,Pekah,Hoshea".split(",")
-JUDAH = "Rehoboam,Abijah,Asa,Jehoshaphat,Jehoram,Ahaziah,Athaliah,Jehoash,Amaziah,Uzziah,Jotham,Ahaz,Hezekiah,Manasseh,Amon,Josiah,Jehoahaz,Jehoiakim,Jehoiachin,Zedekiah".split(",")
+from royal_study import RULERS, ruler_profile, royal_relationship_study
+
+ISRAEL = list(RULERS["Israel"])
+JUDAH = list(RULERS["Judah"])
 
 def royal_history_panel():
     st.subheader("Israel and Judah — royal history")
@@ -20,9 +22,5 @@ def royal_history_panel():
     fig.update_geos(projection_scale=7)
     view_chart(fig,use_container_width=True,key="royal_spherical")
     ruler=st.selectbox("Ruler",ISRAEL if kingdom=="Israel" else JUDAH,key="ruler_"+kingdom)
-    st.write("Selected ruler:",ruler)
-    st.caption("Royal accounts: 1 and 2 Kings; for Judah also 2 Chronicles. Individual reign profiles are pending.")
-    with st.expander("Historical drama: Athaliah and the preservation of David's line",expanded=kingdom=="Judah" and ruler in ["Athaliah","Ahaziah","Jehoash","Jehoram"]):
-        st.graphviz_chart('digraph { rankdir=TB; Ahab [label="House of Ahab"]; Ahab -> Athaliah; Athaliah -> Ahaziah; Jehoram -> Ahaziah; Ahaziah -> Jehoash; Jehoshabeath -> Jehoash [label="rescued",style=dashed]; Jehoiada -> Jehoash [label="protected and crowned",style=dashed]; }')
-        st.write("After Ahaziah died, Athaliah seized power. Jehoshabeath rescued Jehoash, who was hidden for six years. Jehoiada arranged his coronation at age seven.")
-        st.caption("2 Kings 8:18,26; 11:1–21; 2 Chronicles 22–23.")
+    ruler_profile(kingdom,ruler)
+    royal_relationship_study("royal_history", initial=2)
