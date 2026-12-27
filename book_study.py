@@ -75,6 +75,11 @@ def book_study(books, *, key, default=None):
     if book == "Revelation":
         from revelation_speakers import revelation_study
         revelation_study(f"{key}_revelation")
+    from conduct_study import BOOK_SECTIONS as CONDUCT_BOOKS
+    if book in CONDUCT_BOOKS:
+        from conduct_study import conduct_study
+        with st.expander(t("Christian conduct — Scripture and practical application"), expanded=False):
+            conduct_study(f"{key}_{book}_conduct",initial=CONDUCT_BOOKS[book])
     if book in ROYAL_BOOKS:
         from royal_study import royal_book_study
         royal_book_study(key,book)

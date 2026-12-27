@@ -20,6 +20,10 @@ def context_panel():
     with st.expander("Revelation — contextual speaker identification", expanded=False):
         revelation_study("context_revelation")
 
+    from conduct_study import conduct_study
+    with st.expander("Christian conduct — evidence and sound reasoning", expanded=False):
+        conduct_study("context_conduct",initial=3)
+
 def authorship_panel():
     data=pd.read_csv(ROOT/'authorship.csv')
     names=st.multiselect('Filter writers',sorted(data.Writer.unique()),key='authorship_filter')
