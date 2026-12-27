@@ -40,7 +40,7 @@ RESEARCH = {
     "September 2026 — field research": ("University project announcement", "Sivas Cumhuriyet University reported completion of its 2026 field investigation, including surveys and sampling for laboratory analysis. That is a research milestone, not an authenticated discovery.", "https://www.cumhuriyet.edu.tr/m/haberler-icerik.php?haberid=18791"),
     "November 24, 2026 — initial radiocarbon results": ("Project-partner press release; preliminary", "Noah’s Ark Scans reported two calibrated date ranges for charcoal samples. Further analyses and the formal research report are required to establish their context and interpretation. No independently verified Ark identification was located in the sources reviewed as of December 27, 2026.", "https://www.globenewswire.com/news-release/2026/11/24/3409234/0/en/world-shaking-match-carbon-dating-confirms-wood-from-the-durup%C4%B1nar-noah-s-ark-site-is-from-the-flood-era.html"),
 }
-SECTIONS = ["Early human chronology", "Eden and comparative readings", "Noah’s Ark geography and research"]
+SECTIONS = ["Early human chronology", "Eden and comparative readings", "Noah’s Ark geography and research", "Flood traditions — Genesis, Manu and Matsya"]
 
 def contains_bce(bounds, year):
     older, younger = bounds
@@ -172,5 +172,8 @@ def early_human_study(key):
         st.markdown("**"+t("Ararat and al-Judi")+"**")
         st.write(t("Genesis 8:4 describes the mountains of Ararat; Quran 11:44 refers to al-Judi. These distinct textual descriptions do not authenticate a present-day archaeological site."))
         st.link_button(t("Read Quran 11:44"),"https://quran.com/hud/44")
-    else:
+    elif section==SECTIONS[2]:
         ark_research(key)
+    else:
+        from flood_traditions import flood_traditions
+        flood_traditions(key)
