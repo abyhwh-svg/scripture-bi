@@ -6,6 +6,10 @@ ROOT=Path(__file__).parent
 def canon_panel():
     from additional_writings import additional_departments
     selected=additional_departments()
+    if selected == 'Jewish':
+        from jewish_roots import jewish_roots_panel
+        jewish_roots_panel("canon_jewish")
+        return
     if selected != 'Christendom':
         return
     st.header("Comparative canon history")
@@ -26,10 +30,6 @@ def canon_panel():
     if not df.empty:
         title=st.selectbox("Inspect a writing", df.Writing.tolist(), key="canon_title")
         for key,value in df[df.Writing==title].iloc[0].items(): st.write(f"**{key}:** {value}")
-    st.subheader("Political and manuscript context")
-    st.table(pd.DataFrame([("336–323 BCE", "Alexander's reign; Daniel 8:20–22 in traditional interpretation"),("After 323 BCE", "Successor kingdoms and Hellenistic expansion"),("3rd century BCE onward", "Greek translation of Hebrew scriptures"),("167–160 BCE", "Maccabean revolt"),("63 BCE", "Roman intervention in Judea"),("325 CE", "Nicaea: doctrinal council, not a biblical canon decision"),("393–419 CE", "Hippo and Carthage regional canon decisions")],columns=["Period","Context"]))
-    st.write("Research hypothesis: political settings may have influenced the Greek expansions of Daniel and Esther. A common motive has not been established.")
-    st.subheader("Divine name in manuscript history")
-    st.table(pd.DataFrame([("Papyrus Fouad 266","1st century BCE","Hebrew divine name within Greek Deuteronomy"),("8HevXIIgr","Around turn of era","Paleo-Hebrew divine name within Greek Minor Prophets"),("P.Oxy. 3522","1st century CE, approximate","Hebrew divine name in Greek Job"),("Later Greek codices","4th century CE onward","Greek titles such as Kyrios"),("Emphatic Diaglott","1864","Benjamin Wilson; Greek-English Christian Scriptures, Jehovah in selected passages")],columns=["Witness","Date","Evidence"]))
-    st.caption("Surviving fragments establish variation in transmission, not a uniform practice across every original Greek translation.")
+    from jewish_roots import jewish_roots_panel
+    jewish_roots_panel("canon_christendom", initial=2)
     st.markdown("Research starting points: [Dead Sea Scrolls Digital Library](https://www.deadseascrolls.org.il/) · [British Library](https://www.bl.uk/) · [Digital Vatican Library](https://digi.vatlib.it/)")
