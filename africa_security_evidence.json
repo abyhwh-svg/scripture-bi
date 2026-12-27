@@ -1,0 +1,328 @@
+{
+  "NAM": [
+    {
+      "date": "1996-05-30",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2010-05-20",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2011-09-07",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "ERI": [
+    {
+      "date": "1997-02-14",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "ETH": [
+    {
+      "date": "1998-02-09",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2021-08-24",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "DZA": [
+    {
+      "date": "1999-04-01",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "COD": [
+    {
+      "date": "1999-07-21",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "LBY": [
+    {
+      "date": "1999-10-14",
+      "status": "Historical government — present applicability not inferred"
+    }
+  ],
+  "TCD": [
+    {
+      "date": "2000-08-24",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2017-08-22",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "CPV": [
+    {
+      "date": "2000-11-17",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2018-06-27",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "COG": [
+    {
+      "date": "2001-07-27",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "GAB": [
+    {
+      "date": "2002-07-24",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "MLI": [
+    {
+      "date": "2003-03-25",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2006-12-21",
+      "status": "Provisionally applied in source snapshot"
+    },
+    {
+      "date": "2019-06-25",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "UGA": [
+    {
+      "date": "2003-11-18",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2021-08-23",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2022-08-15",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "AGO": [
+    {
+      "date": "2006-10-31",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "BFA": [
+    {
+      "date": "2006-11-22",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2018-08-21",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "SEN": [
+    {
+      "date": "2007-09-14",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "BEN": [
+    {
+      "date": "2010-10-05",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "GNQ": [
+    {
+      "date": "2011-06-06",
+      "status": "Provisionally applied in source snapshot"
+    },
+    {
+      "date": "2015-07-20",
+      "status": "Provisionally applied in source snapshot"
+    },
+    {
+      "date": "2025-03-03",
+      "status": "Not in force in source snapshot"
+    }
+  ],
+  "MAR": [
+    {
+      "date": "2012-02-09",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2016-03-15",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2017-10-11",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "DJI": [
+    {
+      "date": "2012-09-27",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "CMR": [
+    {
+      "date": "2015-04-15",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "ZWE": [
+    {
+      "date": "2015-10-28",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "EGY": [
+    {
+      "date": "2015-11-24",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "MOZ": [
+    {
+      "date": "2015-12-22",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2018-04-04",
+      "status": "Provisionally applied in source snapshot"
+    }
+  ],
+  "RWA": [
+    {
+      "date": "2016-10-25",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2019-01-10",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "TUN": [
+    {
+      "date": "2016-11-16",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "SWZ": [
+    {
+      "date": "2017-02-08",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2017-02-15",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "ZMB": [
+    {
+      "date": "2017-04-13",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "NER": [
+    {
+      "date": "2017-08-22",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "NGA": [
+    {
+      "date": "2017-08-22",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "TZA": [
+    {
+      "date": "2018-01-11",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "SLE": [
+    {
+      "date": "2018-08-22",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "BDI": [
+    {
+      "date": "2018-08-23",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2022-08-15",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "BWA": [
+    {
+      "date": "2018-08-28",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "MDG": [
+    {
+      "date": "2018-09-28",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2022-01-18",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "GNB": [
+    {
+      "date": "2018-11-20",
+      "status": "In force in source snapshot"
+    }
+  ],
+  "CAF": [
+    {
+      "date": "2019-04-24",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2024-08-13",
+      "status": "Unclear status in source snapshot"
+    }
+  ],
+  "SDN": [
+    {
+      "date": "2019-05-08",
+      "status": "Provisionally applied in source snapshot"
+    },
+    {
+      "date": "2019-05-09",
+      "status": "In force in source snapshot"
+    },
+    {
+      "date": "2019-07-23",
+      "status": "Provisionally applied in source snapshot"
+    }
+  ],
+  "STP": [
+    {
+      "date": "2024-04-24",
+      "status": "Provisionally applied in source snapshot"
+    },
+    {
+      "date": "2024-04-24",
+      "status": "Not in force in source snapshot"
+    }
+  ],
+  "TGO": [
+    {
+      "date": "2025-03-27",
+      "status": "Not in force in source snapshot"
+    }
+  ]
+}
