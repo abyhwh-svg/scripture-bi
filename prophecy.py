@@ -1,5 +1,6 @@
 from view_only import view_chart
 from network_language import translate as t
+from geopolitical_localization import locale, tr as geopolitical_tr
 from pathlib import Path
 import pandas as pd
 import streamlit as st
@@ -11,6 +12,12 @@ def prophecy_panel():
     st.header(t('Prophecy and fulfillment'))
     st.info(t('Context determines meaning: examine surrounding verses, language, audience, history and related passages. Distinguish explicit explanations from interpretive applications.'))
     subjects = {"Babylon":"Babylon — literal and symbolic","Future":"Future of Earth","Alexander":"Alexander — Daniel 8","Woman":"Woman and offspring — Genesis 3:15","1914":"Daniel 2 — Succession of world powers","Geopolitics":"King of the north and south","Messiah":"Jesus Christ — the promised Messiah"}
+    def subject_label(key):
+        # Reuse the Daniel 11 catalog for its menu button and page title, not
+        # a separate untranslated network string. Keep canonical navigation keys.
+        if key == "Geopolitics" and locale() != "en":
+            return geopolitical_tr("King of the north and king of the south")
+        return t(subjects[key])
     topic=st.session_state.get("prophecy_topic")
     if topic not in subjects:
         from prophecy_art import entrance_style
@@ -20,7 +27,7 @@ def prophecy_panel():
         for col,keys in [(left,["Babylon","Alexander","1914"]),(right,["Future","Woman","Geopolitics"])]:
             with col:
                 for key in keys:
-                    if st.button(t(subjects[key]),key="subject_"+key,use_container_width=True):
+                    if st.button(subject_label(key),key="subject_"+key,use_container_width=True):
                         st.session_state.prophecy_topic=key
                         st.rerun()
         with center:
@@ -32,7 +39,7 @@ def prophecy_panel():
     if st.button(t("← RETURN TO BIBLE PROPHECY"),type="primary",use_container_width=True):
         st.session_state.prophecy_topic=None
         st.rerun()
-    st.title(t(subjects[topic]))
+    st.title(subject_label(topic))
     if topic == "Future":
         from future_of_earth import future_of_earth_panel
         from geopolitical_prophecy import geopolitical_panel

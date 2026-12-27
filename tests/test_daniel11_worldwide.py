@@ -141,3 +141,15 @@ class Daniel11WorldwideTests(unittest.TestCase):
         app.radio(key="prophecy_region").set_value("South America").run()
         self.assertFalse(list(app.exception),str(app.exception))
         self.assertEqual(app.radio(key="prophecy_region").value,"South America")
+
+    @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit not installed locally")
+    def test_prophecy_entry_point_uses_daniel11_locale(self):
+        from streamlit.testing.v1 import AppTest
+        app=AppTest.from_string("from prophecy import prophecy_panel\nprophecy_panel()",default_timeout=60)
+        app.query_params["lang"]="nan"
+        app.run()
+        self.assertFalse(list(app.exception),str(app.exception))
+        self.assertEqual(app.button(key="subject_Geopolitics").label,"北方的王佮南方的王")
+        app.button(key="subject_Geopolitics").click().run()
+        self.assertFalse(list(app.exception),str(app.exception))
+        self.assertTrue(any(h.value=="北方的王佮南方的王" for h in app.title))
