@@ -295,6 +295,9 @@ def messiah_panel():
             st.write(refs)
     from word_study import word_study
     word_study("messiah")
+    from revelation_speakers import revelation_study
+    with st.expander(t("Revelation — speakers and titles"), expanded=False):
+        revelation_study("messiah_revelation",initial=1)
     with st.expander("Manuscripts and historical evidence"):
         from pathlib import Path
         sources = pd.read_csv(Path(__file__).with_name("historical_sources.csv"), keep_default_na=False)

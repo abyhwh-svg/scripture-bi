@@ -16,6 +16,10 @@ def context_panel():
             st.write(r[prefix+' context'])
     st.caption('A passage may contain literal events and symbolic imagery together. Explicit textual explanations are distinguished from further interpretations.')
 
+    from revelation_speakers import revelation_study
+    with st.expander("Revelation — contextual speaker identification", expanded=False):
+        revelation_study("context_revelation")
+
 def authorship_panel():
     data=pd.read_csv(ROOT/'authorship.csv')
     names=st.multiselect('Filter writers',sorted(data.Writer.unique()),key='authorship_filter')
