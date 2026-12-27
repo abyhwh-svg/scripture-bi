@@ -45,6 +45,8 @@ def book_study(books, *, key, default=None):
         from genesis_history import genesis_author, genesis_timeline
 
         eden_study(key)
+        from early_human_study import early_human_study
+        early_human_study(key)
         genesis_timeline()
         genesis_author(row)
         from jacob_study import jacob_study

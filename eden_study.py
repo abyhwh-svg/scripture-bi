@@ -31,7 +31,7 @@ def eden_map(north):
         (41.0, 36.8, "Tigris (Hiddekel)", colors["Tigris"]),
         (43.0, 38.7, "Lake Van", "#d3e5f7"),
         (44.3, 39.6, "Mount Ararat", "#d3e5f7"),
-        (43.7, 40.35, "Noah’s ark region", "#f3a974"),
+        (43.7, 40.35, "Ararat region (Genesis 8:4)", "#f3a974"),
     ] if north else [
         (43.9, 31.6, "Euphrates", colors["Euphrates"]),
         (45.2, 33.4, "Tigris (Hiddekel)", colors["Tigris"]),
