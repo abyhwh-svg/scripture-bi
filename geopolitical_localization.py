@@ -35,6 +35,7 @@ def locale_caption():
     if locale()=="en":
         return
     keys=catalogs()["es"]
-    covered=sum(1 for key in keys if tr(key)!=key)
+    lang=locale()
+    covered=sum(1 for key in keys if key in catalogs().get(lang,{}) or key in country_names().get(lang,{}) or tr(key)!=key)
     st.caption(f"{tr('Registered section strings translated')}: {covered}/{len(keys)}")
     st.caption(tr("Untranslated section text remains in English. Country codes, dates and source links are preserved."))

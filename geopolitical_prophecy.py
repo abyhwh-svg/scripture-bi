@@ -1,6 +1,7 @@
 from view_only import view_chart
 from geopolitical_localization import tr, locale_caption, formatter
-from global_relationships import extend_groups, expand_profiles, region_countries, relationship_sources, country_relationship_details
+from global_relationships import extend_groups, expand_profiles, region_countries, relationship_sources, country_relationship_details, WORLD_CODES
+from political_evidence import vote_groups, show_country_votes
 import streamlit as st
 import plotly.graph_objects as go
 from time import monotonic
@@ -64,6 +65,8 @@ def geopolitical_panel(*, synchronized_history=False):
             st.session_state["prophecy_country_profile"]=available[0]
         selected_country=st.selectbox(tr("Choose a highlighted country"),available,format_func=formatter(),key="prophecy_country_profile")
         selected_iso,selected_category,selected_distinction,selected_source=country_profiles[selected_country]
+        map_layer=st.radio(tr("Map evidence"),["Political relationships","UN voting patterns"],format_func=formatter(),horizontal=True,key="prophecy_map_evidence")
+        plotted_groups=groups if map_layer=="Political relationships" else vote_groups(WORLD_CODES)
 
         relationship_history = {
             "Russia": [
@@ -124,21 +127,19 @@ def geopolitical_panel(*, synchronized_history=False):
                 st.write(tr("No dated treaty milestones have been added to this profile yet. The map's strategic or independent relationship label should not be mistaken for a formal treaty."))
             st.caption(tr("Dates distinguish signature from entry into force where known. A treaty record describes a political relationship; it does not by itself establish a prophetic identity."))
 
-        active={"north":[0,3,4,5],"south":[1,2,7,8,9],"allies":list(range(3,len(groups)-1)),"all":list(range(len(groups)))}[focus]
         region_lon={"Africa":20,"South America":-60}.get(region)
         longitude=region_lon if region_lon is not None else {"north":90,"south":-100,"allies":25,"all":0}[focus]
-        for i,(label,codes,color) in enumerate(groups):
-            if i not in active:
-                color="#555d69"
+        # Every category retains its evidence color. Focus rotates the globe rather than hiding evidence.
+        for i,(label,codes,color) in enumerate(plotted_groups):
             fig.add_trace(go.Choropleth(locations=codes,z=[1]*len(codes),locationmode="ISO-3",colorscale=[[0,color],[1,color]],showscale=False,showlegend=True,name=label,hovertemplate="%{location}<extra>"+label+"</extra>",marker_line_width=.65,marker_line_color="#344354"))
         fig.add_trace(go.Choropleth(locations=[selected_iso],z=[1],locationmode="ISO-3",
             colorscale=[[0,"#f2c45c"],[1,"#f2c45c"]],showscale=False,
             marker_line_color="#fff3bf",marker_line_width=2.8,
             showlegend=True,name=tr("Selected country: ")+tr(selected_country),
             hovertemplate="%{location}<extra>"+tr("Selected: ")+tr(selected_country)+"</extra>"))
-        fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon=longitude,lat=25),showland=True,landcolor="#a5a5a5",showcountries=True,countrycolor="#344354",countrywidth=.65,showcoastlines=True,coastlinecolor="#344354",showocean=True,oceancolor="#142b44",showframe=False)
+        fig.update_geos(projection_type="orthographic",projection_rotation=dict(lon=longitude,lat=25),showland=True,landcolor="#B09AC7",showcountries=True,countrycolor="#344354",countrywidth=.65,showcoastlines=True,coastlinecolor="#344354",showocean=True,oceancolor="#142b44",showframe=False)
         fig.update_layout(height=690,margin=dict(l=0,r=0,t=0,b=130),legend=dict(orientation="h",y=-.03,font=dict(size=10)),dragmode="pan")
-        view_chart(fig,use_container_width=True,key="daniel_global_globe_"+focus)
+        view_chart(fig,use_container_width=True,key="daniel_global_globe_"+focus+"_"+map_layer)
         st.caption(tr("Full territorial fills use ISO-3 country polygons, not point markers. Rotate to view the opposite hemisphere."))
         with st.container(border=True):
             st.markdown("### "+tr(selected_country))
@@ -147,16 +148,17 @@ def geopolitical_panel(*, synchronized_history=False):
             if selected_source:
                 st.markdown(tr("**Source trail:** [Open supporting source](")+selected_source+")")
             country_relationship_details(selected_iso)
+            show_country_votes(selected_iso, selected_country)
             st.caption(tr("The gold border on the globe marks the selected country. Choose another country above to update the highlight and profile."))
         with st.expander(tr("Country-by-country map key")):
-            for label,codes,color in groups:
+            for label,codes,color in plotted_groups:
                 st.markdown(f"**{label}** — " + ", ".join(codes))
         if focus in ("all","allies"):
-            st.info(tr("Worldwide scope includes all governments, including unclassified countries; colors describe relationships, not exemption."))
+            st.info(tr("Worldwide scope includes all governments; colors distinguish documented ties, voting patterns and locations without a separate vote."))
         if focus == "allies":
-            st.info(tr("Allying governments include associated powers and overlapping partnerships. Unclassified governments remain within the broader prophetic scope; gray does not imply an alliance."))
-        st.caption(tr("Dark blue identifies Russia; dark red identifies the United States; Britain is shown in lighter red. Different lighter shades distinguish treaty frameworks from strategic cooperation. India is shown separately as an independently multi-aligned state, not as an exclusive member of either bloc. Gray countries are not classified in this illustrative map."))
-        st.caption(tr("Drag to rotate the globe. Gray indicates countries not classified in this illustrative selection. Membership and partnership details require current verification; India maintains strategic partnerships with both Russia and the United States."))
+            st.info(tr("Allies mode retains documented treaty, security and political relationships; voting similarity is separate evidence, not an alliance."))
+        st.caption(tr("Political colors prioritize treaty and security relationships. The separate UN voting map compares patterns across all 193 member states."))
+        st.caption(tr("Drag to rotate the globe. Select a country to inspect the sources, voting record and overlapping associations."))
         relationship_sources()
         st.markdown(tr("**Relationship evidence:** [India–Russia partnership (2025)](https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156315&lang=1&reg=3) · [India’s multiple defence partnerships (2026)](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2273854&lang=2&reg=48) · [China, Russia, Iran and North Korea (2025)](https://www.uscc.gov/annual-report/2025/chapter-3-axis-of-autocracy)"))
     with right:
@@ -173,7 +175,7 @@ def geopolitical_panel(*, synchronized_history=False):
     st.write(tr("An ally may be a treaty partner; strategic cooperation, economic ties and diplomatic support are distinct relationships. China, India, the Korean peninsula and Middle Eastern countries should be considered individually rather than treated as a single bloc."))
     st.markdown(tr("**Level 2 — All human political rulership**"))
     st.write(tr("Daniel 2:44 describes God's Kingdom replacing the other kingdoms. Revelation 16:14,16 describes the kings of the entire inhabited earth gathering; Revelation 19:19 describes the kings of the earth and their armies. Revelation 12:9,12 supplies the wider context of Satan's activity and its consequences for the earth. In Jehovah's Witness interpretation, the scope extends beyond the two leading powers."))
-    st.info(tr("Gray or mixed map colors describe uncertain or overlapping political relationships only. They do not indicate exemption from the broader prophetic application. Political governments and individual inhabitants must not be conflated."))
+    st.info(tr("Voting similarity does not establish a formal alliance, and overlapping relationships do not indicate exemption from the broader prophetic application. Governments and inhabitants must not be conflated."))
     st.markdown(tr("**Research references:** Daniel 2:44; 11:40–45; 12:1; Revelation 12:9–12; 16:14,16; 19:19; Acts 10:34–35."))
     st.markdown(tr("[Read the Bible passages](https://www.jw.org/en/library/bible/)"))
 
@@ -185,8 +187,8 @@ def geopolitical_panel(*, synchronized_history=False):
         st.write(tr("China and Iran are displayed as strategic partners in selected areas, not as members of a single mutual-defence alliance with Russia."))
         st.markdown(tr("**Independent or overlapping relationships**"))
         st.write(tr("India maintains significant defence and strategic relationships with Russia and the United States while pursuing an independent foreign policy. Its pale-blue category is deliberately distinct from formal bloc membership."))
-        st.markdown(tr("**Unclassified / gray**"))
-        st.write(tr("Gray means this map does not assign the country to one of these selected relationship categories. It does not mean neutral, uninvolved, or outside the worldwide scope of the prophecy discussion."))
+        st.markdown(tr("**Voting patterns and non-member locations**"))
+        st.write(tr("Every UN member has observed voting evidence. ISO areas without a separate UN vote are distinguished; their diplomacy and political status must be assessed individually."))
         st.caption(tr("These are present-day political relationship categories, not direct identifications stated by Daniel. Membership and treaty status should be checked against current official records before publication."))
 
 
@@ -366,7 +368,7 @@ def geopolitical_panel(*, synchronized_history=False):
     world.update_geos(
         projection_type="orthographic",
         projection_rotation=dict(lon=0,lat=18),
-        showland=True,landcolor="#929aa2",
+        showland=True,landcolor="#B09AC7",
         showcountries=True,countrycolor="#344354",countrywidth=.7,
         showcoastlines=True,coastlinecolor="#344354",
         showocean=True,oceancolor="#142b44",showframe=False)
@@ -376,7 +378,7 @@ def geopolitical_panel(*, synchronized_history=False):
         transition=dict(duration=1100,easing="cubic-in-out"),
         dragmode="pan")
     view_chart(world,use_container_width=True,key="daniel_12_worldwide_context")
-    st.caption(tr("This is a separate global overview from the rotating King of the North / King of the South / Allies focus map. Colors show the illustrative relationship categories described above; gray countries are not classified here."))
+    st.caption(tr("This is a separate global overview of the documented political relationship and voting-evidence categories described above."))
 
 
 def historical_king_timeline(selected_country, *, synchronized):
@@ -610,7 +612,7 @@ def render_historical_period(selected_country, milestones, labels, chosen, *, sy
     historical_fig.update_geos(
         projection_type="orthographic",
         projection_rotation=dict(lon=view_lon,lat=view_lat),
-        showland=True,landcolor="#929aa2",
+        showland=True,landcolor="#B09AC7",
         showcountries=True,countrycolor="#344354",countrywidth=.65,
         showocean=True,oceancolor="#142b44",
         showcoastlines=True,coastlinecolor="#344354",showframe=False)
