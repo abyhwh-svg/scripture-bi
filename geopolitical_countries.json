@@ -1,0 +1,998 @@
+{
+  "ABW": {
+    "name": "Aruba",
+    "region": "Other regions"
+  },
+  "AFG": {
+    "name": "Afghanistan",
+    "region": "Other regions"
+  },
+  "AGO": {
+    "name": "Angola",
+    "region": "Africa"
+  },
+  "AIA": {
+    "name": "Anguilla",
+    "region": "Other regions"
+  },
+  "ALA": {
+    "name": "Åland Islands",
+    "region": "Other regions"
+  },
+  "ALB": {
+    "name": "Albania",
+    "region": "Other regions"
+  },
+  "AND": {
+    "name": "Andorra",
+    "region": "Other regions"
+  },
+  "ARE": {
+    "name": "United Arab Emirates",
+    "region": "Other regions"
+  },
+  "ARG": {
+    "name": "Argentina",
+    "region": "South America"
+  },
+  "ARM": {
+    "name": "Armenia",
+    "region": "Other regions"
+  },
+  "ASM": {
+    "name": "American Samoa",
+    "region": "Other regions"
+  },
+  "ATA": {
+    "name": "Antarctica",
+    "region": "Other regions"
+  },
+  "ATF": {
+    "name": "French Southern Territories",
+    "region": "Other regions"
+  },
+  "ATG": {
+    "name": "Antigua and Barbuda",
+    "region": "Other regions"
+  },
+  "AUS": {
+    "name": "Australia",
+    "region": "Other regions"
+  },
+  "AUT": {
+    "name": "Austria",
+    "region": "Other regions"
+  },
+  "AZE": {
+    "name": "Azerbaijan",
+    "region": "Other regions"
+  },
+  "BDI": {
+    "name": "Burundi",
+    "region": "Africa"
+  },
+  "BEL": {
+    "name": "Belgium",
+    "region": "Other regions"
+  },
+  "BEN": {
+    "name": "Benin",
+    "region": "Africa"
+  },
+  "BES": {
+    "name": "Bonaire, Sint Eustatius and Saba",
+    "region": "Other regions"
+  },
+  "BFA": {
+    "name": "Burkina Faso",
+    "region": "Africa"
+  },
+  "BGD": {
+    "name": "Bangladesh",
+    "region": "Other regions"
+  },
+  "BGR": {
+    "name": "Bulgaria",
+    "region": "Other regions"
+  },
+  "BHR": {
+    "name": "Bahrain",
+    "region": "Other regions"
+  },
+  "BHS": {
+    "name": "Bahamas",
+    "region": "Other regions"
+  },
+  "BIH": {
+    "name": "Bosnia and Herzegovina",
+    "region": "Other regions"
+  },
+  "BLM": {
+    "name": "Saint Barthélemy",
+    "region": "Other regions"
+  },
+  "BLR": {
+    "name": "Belarus",
+    "region": "Other regions"
+  },
+  "BLZ": {
+    "name": "Belize",
+    "region": "Other regions"
+  },
+  "BMU": {
+    "name": "Bermuda",
+    "region": "Other regions"
+  },
+  "BOL": {
+    "name": "Bolivia",
+    "region": "South America"
+  },
+  "BRA": {
+    "name": "Brazil",
+    "region": "South America"
+  },
+  "BRB": {
+    "name": "Barbados",
+    "region": "Other regions"
+  },
+  "BRN": {
+    "name": "Brunei",
+    "region": "Other regions"
+  },
+  "BTN": {
+    "name": "Bhutan",
+    "region": "Other regions"
+  },
+  "BVT": {
+    "name": "Bouvet Island",
+    "region": "Other regions"
+  },
+  "BWA": {
+    "name": "Botswana",
+    "region": "Africa"
+  },
+  "CAF": {
+    "name": "Central African Republic",
+    "region": "Africa"
+  },
+  "CAN": {
+    "name": "Canada",
+    "region": "Other regions"
+  },
+  "CCK": {
+    "name": "Cocos (Keeling) Islands",
+    "region": "Other regions"
+  },
+  "CHE": {
+    "name": "Switzerland",
+    "region": "Other regions"
+  },
+  "CHL": {
+    "name": "Chile",
+    "region": "South America"
+  },
+  "CHN": {
+    "name": "China",
+    "region": "Other regions"
+  },
+  "CIV": {
+    "name": "Côte d'Ivoire",
+    "region": "Africa"
+  },
+  "CMR": {
+    "name": "Cameroon",
+    "region": "Africa"
+  },
+  "COD": {
+    "name": "Democratic Republic of the Congo",
+    "region": "Africa"
+  },
+  "COG": {
+    "name": "Congo",
+    "region": "Africa"
+  },
+  "COK": {
+    "name": "Cook Islands",
+    "region": "Other regions"
+  },
+  "COL": {
+    "name": "Colombia",
+    "region": "South America"
+  },
+  "COM": {
+    "name": "Comoros",
+    "region": "Africa"
+  },
+  "CPV": {
+    "name": "Cabo Verde",
+    "region": "Africa"
+  },
+  "CRI": {
+    "name": "Costa Rica",
+    "region": "Other regions"
+  },
+  "CUB": {
+    "name": "Cuba",
+    "region": "Other regions"
+  },
+  "CUW": {
+    "name": "Curaçao",
+    "region": "Other regions"
+  },
+  "CXR": {
+    "name": "Christmas Island",
+    "region": "Other regions"
+  },
+  "CYM": {
+    "name": "Cayman Islands",
+    "region": "Other regions"
+  },
+  "CYP": {
+    "name": "Cyprus",
+    "region": "Other regions"
+  },
+  "CZE": {
+    "name": "Czechia",
+    "region": "Other regions"
+  },
+  "DEU": {
+    "name": "Germany",
+    "region": "Other regions"
+  },
+  "DJI": {
+    "name": "Djibouti",
+    "region": "Africa"
+  },
+  "DMA": {
+    "name": "Dominica",
+    "region": "Other regions"
+  },
+  "DNK": {
+    "name": "Denmark",
+    "region": "Other regions"
+  },
+  "DOM": {
+    "name": "Dominican Republic",
+    "region": "Other regions"
+  },
+  "DZA": {
+    "name": "Algeria",
+    "region": "Africa"
+  },
+  "ECU": {
+    "name": "Ecuador",
+    "region": "South America"
+  },
+  "EGY": {
+    "name": "Egypt",
+    "region": "Africa"
+  },
+  "ERI": {
+    "name": "Eritrea",
+    "region": "Africa"
+  },
+  "ESH": {
+    "name": "Western Sahara",
+    "region": "Africa"
+  },
+  "ESP": {
+    "name": "Spain",
+    "region": "Other regions"
+  },
+  "EST": {
+    "name": "Estonia",
+    "region": "Other regions"
+  },
+  "ETH": {
+    "name": "Ethiopia",
+    "region": "Africa"
+  },
+  "FIN": {
+    "name": "Finland",
+    "region": "Other regions"
+  },
+  "FJI": {
+    "name": "Fiji",
+    "region": "Other regions"
+  },
+  "FLK": {
+    "name": "Falkland Islands",
+    "region": "South America"
+  },
+  "FRA": {
+    "name": "France",
+    "region": "Other regions"
+  },
+  "FRO": {
+    "name": "Faroe Islands",
+    "region": "Other regions"
+  },
+  "FSM": {
+    "name": "Micronesia, Federated States of",
+    "region": "Other regions"
+  },
+  "GAB": {
+    "name": "Gabon",
+    "region": "Africa"
+  },
+  "GBR": {
+    "name": "United Kingdom",
+    "region": "Other regions"
+  },
+  "GEO": {
+    "name": "Georgia",
+    "region": "Other regions"
+  },
+  "GGY": {
+    "name": "Guernsey",
+    "region": "Other regions"
+  },
+  "GHA": {
+    "name": "Ghana",
+    "region": "Africa"
+  },
+  "GIB": {
+    "name": "Gibraltar",
+    "region": "Other regions"
+  },
+  "GIN": {
+    "name": "Guinea",
+    "region": "Africa"
+  },
+  "GLP": {
+    "name": "Guadeloupe",
+    "region": "Other regions"
+  },
+  "GMB": {
+    "name": "Gambia",
+    "region": "Africa"
+  },
+  "GNB": {
+    "name": "Guinea-Bissau",
+    "region": "Africa"
+  },
+  "GNQ": {
+    "name": "Equatorial Guinea",
+    "region": "Africa"
+  },
+  "GRC": {
+    "name": "Greece",
+    "region": "Other regions"
+  },
+  "GRD": {
+    "name": "Grenada",
+    "region": "Other regions"
+  },
+  "GRL": {
+    "name": "Greenland",
+    "region": "Other regions"
+  },
+  "GTM": {
+    "name": "Guatemala",
+    "region": "Other regions"
+  },
+  "GUF": {
+    "name": "French Guiana",
+    "region": "South America"
+  },
+  "GUM": {
+    "name": "Guam",
+    "region": "Other regions"
+  },
+  "GUY": {
+    "name": "Guyana",
+    "region": "South America"
+  },
+  "HKG": {
+    "name": "Hong Kong",
+    "region": "Other regions"
+  },
+  "HMD": {
+    "name": "Heard Island and McDonald Islands",
+    "region": "Other regions"
+  },
+  "HND": {
+    "name": "Honduras",
+    "region": "Other regions"
+  },
+  "HRV": {
+    "name": "Croatia",
+    "region": "Other regions"
+  },
+  "HTI": {
+    "name": "Haiti",
+    "region": "Other regions"
+  },
+  "HUN": {
+    "name": "Hungary",
+    "region": "Other regions"
+  },
+  "IDN": {
+    "name": "Indonesia",
+    "region": "Other regions"
+  },
+  "IMN": {
+    "name": "Isle of Man",
+    "region": "Other regions"
+  },
+  "IND": {
+    "name": "India",
+    "region": "Other regions"
+  },
+  "IOT": {
+    "name": "British Indian Ocean Territory",
+    "region": "Africa"
+  },
+  "IRL": {
+    "name": "Ireland",
+    "region": "Other regions"
+  },
+  "IRN": {
+    "name": "Iran",
+    "region": "Other regions"
+  },
+  "IRQ": {
+    "name": "Iraq",
+    "region": "Other regions"
+  },
+  "ISL": {
+    "name": "Iceland",
+    "region": "Other regions"
+  },
+  "ISR": {
+    "name": "Israel",
+    "region": "Other regions"
+  },
+  "ITA": {
+    "name": "Italy",
+    "region": "Other regions"
+  },
+  "JAM": {
+    "name": "Jamaica",
+    "region": "Other regions"
+  },
+  "JEY": {
+    "name": "Jersey",
+    "region": "Other regions"
+  },
+  "JOR": {
+    "name": "Jordan",
+    "region": "Other regions"
+  },
+  "JPN": {
+    "name": "Japan",
+    "region": "Other regions"
+  },
+  "KAZ": {
+    "name": "Kazakhstan",
+    "region": "Other regions"
+  },
+  "KEN": {
+    "name": "Kenya",
+    "region": "Africa"
+  },
+  "KGZ": {
+    "name": "Kyrgyzstan",
+    "region": "Other regions"
+  },
+  "KHM": {
+    "name": "Cambodia",
+    "region": "Other regions"
+  },
+  "KIR": {
+    "name": "Kiribati",
+    "region": "Other regions"
+  },
+  "KNA": {
+    "name": "Saint Kitts and Nevis",
+    "region": "Other regions"
+  },
+  "KOR": {
+    "name": "South Korea",
+    "region": "Other regions"
+  },
+  "KWT": {
+    "name": "Kuwait",
+    "region": "Other regions"
+  },
+  "LAO": {
+    "name": "Laos",
+    "region": "Other regions"
+  },
+  "LBN": {
+    "name": "Lebanon",
+    "region": "Other regions"
+  },
+  "LBR": {
+    "name": "Liberia",
+    "region": "Africa"
+  },
+  "LBY": {
+    "name": "Libya",
+    "region": "Africa"
+  },
+  "LCA": {
+    "name": "Saint Lucia",
+    "region": "Other regions"
+  },
+  "LIE": {
+    "name": "Liechtenstein",
+    "region": "Other regions"
+  },
+  "LKA": {
+    "name": "Sri Lanka",
+    "region": "Other regions"
+  },
+  "LSO": {
+    "name": "Lesotho",
+    "region": "Africa"
+  },
+  "LTU": {
+    "name": "Lithuania",
+    "region": "Other regions"
+  },
+  "LUX": {
+    "name": "Luxembourg",
+    "region": "Other regions"
+  },
+  "LVA": {
+    "name": "Latvia",
+    "region": "Other regions"
+  },
+  "MAC": {
+    "name": "Macao",
+    "region": "Other regions"
+  },
+  "MAF": {
+    "name": "Saint Martin (French part)",
+    "region": "Other regions"
+  },
+  "MAR": {
+    "name": "Morocco",
+    "region": "Africa"
+  },
+  "MCO": {
+    "name": "Monaco",
+    "region": "Other regions"
+  },
+  "MDA": {
+    "name": "Moldova",
+    "region": "Other regions"
+  },
+  "MDG": {
+    "name": "Madagascar",
+    "region": "Africa"
+  },
+  "MDV": {
+    "name": "Maldives",
+    "region": "Other regions"
+  },
+  "MEX": {
+    "name": "Mexico",
+    "region": "Other regions"
+  },
+  "MHL": {
+    "name": "Marshall Islands",
+    "region": "Other regions"
+  },
+  "MKD": {
+    "name": "North Macedonia",
+    "region": "Other regions"
+  },
+  "MLI": {
+    "name": "Mali",
+    "region": "Africa"
+  },
+  "MLT": {
+    "name": "Malta",
+    "region": "Other regions"
+  },
+  "MMR": {
+    "name": "Myanmar",
+    "region": "Other regions"
+  },
+  "MNE": {
+    "name": "Montenegro",
+    "region": "Other regions"
+  },
+  "MNG": {
+    "name": "Mongolia",
+    "region": "Other regions"
+  },
+  "MNP": {
+    "name": "Northern Mariana Islands",
+    "region": "Other regions"
+  },
+  "MOZ": {
+    "name": "Mozambique",
+    "region": "Africa"
+  },
+  "MRT": {
+    "name": "Mauritania",
+    "region": "Africa"
+  },
+  "MSR": {
+    "name": "Montserrat",
+    "region": "Other regions"
+  },
+  "MTQ": {
+    "name": "Martinique",
+    "region": "Other regions"
+  },
+  "MUS": {
+    "name": "Mauritius",
+    "region": "Africa"
+  },
+  "MWI": {
+    "name": "Malawi",
+    "region": "Africa"
+  },
+  "MYS": {
+    "name": "Malaysia",
+    "region": "Other regions"
+  },
+  "MYT": {
+    "name": "Mayotte",
+    "region": "Africa"
+  },
+  "NAM": {
+    "name": "Namibia",
+    "region": "Africa"
+  },
+  "NCL": {
+    "name": "New Caledonia",
+    "region": "Other regions"
+  },
+  "NER": {
+    "name": "Niger",
+    "region": "Africa"
+  },
+  "NFK": {
+    "name": "Norfolk Island",
+    "region": "Other regions"
+  },
+  "NGA": {
+    "name": "Nigeria",
+    "region": "Africa"
+  },
+  "NIC": {
+    "name": "Nicaragua",
+    "region": "Other regions"
+  },
+  "NIU": {
+    "name": "Niue",
+    "region": "Other regions"
+  },
+  "NLD": {
+    "name": "Netherlands",
+    "region": "Other regions"
+  },
+  "NOR": {
+    "name": "Norway",
+    "region": "Other regions"
+  },
+  "NPL": {
+    "name": "Nepal",
+    "region": "Other regions"
+  },
+  "NRU": {
+    "name": "Nauru",
+    "region": "Other regions"
+  },
+  "NZL": {
+    "name": "New Zealand",
+    "region": "Other regions"
+  },
+  "OMN": {
+    "name": "Oman",
+    "region": "Other regions"
+  },
+  "PAK": {
+    "name": "Pakistan",
+    "region": "Other regions"
+  },
+  "PAN": {
+    "name": "Panama",
+    "region": "Other regions"
+  },
+  "PCN": {
+    "name": "Pitcairn",
+    "region": "Other regions"
+  },
+  "PER": {
+    "name": "Peru",
+    "region": "South America"
+  },
+  "PHL": {
+    "name": "Philippines",
+    "region": "Other regions"
+  },
+  "PLW": {
+    "name": "Palau",
+    "region": "Other regions"
+  },
+  "PNG": {
+    "name": "Papua New Guinea",
+    "region": "Other regions"
+  },
+  "POL": {
+    "name": "Poland",
+    "region": "Other regions"
+  },
+  "PRI": {
+    "name": "Puerto Rico",
+    "region": "Other regions"
+  },
+  "PRK": {
+    "name": "North Korea",
+    "region": "Other regions"
+  },
+  "PRT": {
+    "name": "Portugal",
+    "region": "Other regions"
+  },
+  "PRY": {
+    "name": "Paraguay",
+    "region": "South America"
+  },
+  "PSE": {
+    "name": "Palestine",
+    "region": "Other regions"
+  },
+  "PYF": {
+    "name": "French Polynesia",
+    "region": "Other regions"
+  },
+  "QAT": {
+    "name": "Qatar",
+    "region": "Other regions"
+  },
+  "REU": {
+    "name": "Réunion",
+    "region": "Africa"
+  },
+  "ROU": {
+    "name": "Romania",
+    "region": "Other regions"
+  },
+  "RUS": {
+    "name": "Russia",
+    "region": "Other regions"
+  },
+  "RWA": {
+    "name": "Rwanda",
+    "region": "Africa"
+  },
+  "SAU": {
+    "name": "Saudi Arabia",
+    "region": "Other regions"
+  },
+  "SDN": {
+    "name": "Sudan",
+    "region": "Africa"
+  },
+  "SEN": {
+    "name": "Senegal",
+    "region": "Africa"
+  },
+  "SGP": {
+    "name": "Singapore",
+    "region": "Other regions"
+  },
+  "SGS": {
+    "name": "South Georgia and the South Sandwich Islands",
+    "region": "South America"
+  },
+  "SHN": {
+    "name": "Saint Helena, Ascension and Tristan da Cunha",
+    "region": "Africa"
+  },
+  "SJM": {
+    "name": "Svalbard and Jan Mayen",
+    "region": "Other regions"
+  },
+  "SLB": {
+    "name": "Solomon Islands",
+    "region": "Other regions"
+  },
+  "SLE": {
+    "name": "Sierra Leone",
+    "region": "Africa"
+  },
+  "SLV": {
+    "name": "El Salvador",
+    "region": "Other regions"
+  },
+  "SMR": {
+    "name": "San Marino",
+    "region": "Other regions"
+  },
+  "SOM": {
+    "name": "Somalia",
+    "region": "Africa"
+  },
+  "SPM": {
+    "name": "Saint Pierre and Miquelon",
+    "region": "Other regions"
+  },
+  "SRB": {
+    "name": "Serbia",
+    "region": "Other regions"
+  },
+  "SSD": {
+    "name": "South Sudan",
+    "region": "Africa"
+  },
+  "STP": {
+    "name": "Sao Tome and Principe",
+    "region": "Africa"
+  },
+  "SUR": {
+    "name": "Suriname",
+    "region": "South America"
+  },
+  "SVK": {
+    "name": "Slovakia",
+    "region": "Other regions"
+  },
+  "SVN": {
+    "name": "Slovenia",
+    "region": "Other regions"
+  },
+  "SWE": {
+    "name": "Sweden",
+    "region": "Other regions"
+  },
+  "SWZ": {
+    "name": "Eswatini",
+    "region": "Africa"
+  },
+  "SXM": {
+    "name": "Sint Maarten (Dutch part)",
+    "region": "Other regions"
+  },
+  "SYC": {
+    "name": "Seychelles",
+    "region": "Africa"
+  },
+  "SYR": {
+    "name": "Syria",
+    "region": "Other regions"
+  },
+  "TCA": {
+    "name": "Turks and Caicos Islands",
+    "region": "Other regions"
+  },
+  "TCD": {
+    "name": "Chad",
+    "region": "Africa"
+  },
+  "TGO": {
+    "name": "Togo",
+    "region": "Africa"
+  },
+  "THA": {
+    "name": "Thailand",
+    "region": "Other regions"
+  },
+  "TJK": {
+    "name": "Tajikistan",
+    "region": "Other regions"
+  },
+  "TKL": {
+    "name": "Tokelau",
+    "region": "Other regions"
+  },
+  "TKM": {
+    "name": "Turkmenistan",
+    "region": "Other regions"
+  },
+  "TLS": {
+    "name": "Timor-Leste",
+    "region": "Other regions"
+  },
+  "TON": {
+    "name": "Tonga",
+    "region": "Other regions"
+  },
+  "TTO": {
+    "name": "Trinidad and Tobago",
+    "region": "Other regions"
+  },
+  "TUN": {
+    "name": "Tunisia",
+    "region": "Africa"
+  },
+  "TUR": {
+    "name": "Türkiye",
+    "region": "Other regions"
+  },
+  "TUV": {
+    "name": "Tuvalu",
+    "region": "Other regions"
+  },
+  "TWN": {
+    "name": "Taiwan",
+    "region": "Other regions"
+  },
+  "TZA": {
+    "name": "Tanzania",
+    "region": "Africa"
+  },
+  "UGA": {
+    "name": "Uganda",
+    "region": "Africa"
+  },
+  "UKR": {
+    "name": "Ukraine",
+    "region": "Other regions"
+  },
+  "UMI": {
+    "name": "United States Minor Outlying Islands",
+    "region": "Other regions"
+  },
+  "URY": {
+    "name": "Uruguay",
+    "region": "South America"
+  },
+  "USA": {
+    "name": "United States",
+    "region": "Other regions"
+  },
+  "UZB": {
+    "name": "Uzbekistan",
+    "region": "Other regions"
+  },
+  "VAT": {
+    "name": "Holy See (Vatican City State)",
+    "region": "Other regions"
+  },
+  "VCT": {
+    "name": "Saint Vincent and the Grenadines",
+    "region": "Other regions"
+  },
+  "VEN": {
+    "name": "Venezuela",
+    "region": "South America"
+  },
+  "VGB": {
+    "name": "Virgin Islands, British",
+    "region": "Other regions"
+  },
+  "VIR": {
+    "name": "Virgin Islands, U.S.",
+    "region": "Other regions"
+  },
+  "VNM": {
+    "name": "Vietnam",
+    "region": "Other regions"
+  },
+  "VUT": {
+    "name": "Vanuatu",
+    "region": "Other regions"
+  },
+  "WLF": {
+    "name": "Wallis and Futuna",
+    "region": "Other regions"
+  },
+  "WSM": {
+    "name": "Samoa",
+    "region": "Other regions"
+  },
+  "YEM": {
+    "name": "Yemen",
+    "region": "Other regions"
+  },
+  "ZAF": {
+    "name": "South Africa",
+    "region": "Africa"
+  },
+  "ZMB": {
+    "name": "Zambia",
+    "region": "Africa"
+  },
+  "ZWE": {
+    "name": "Zimbabwe",
+    "region": "Africa"
+  }
+}
