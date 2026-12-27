@@ -72,6 +72,9 @@ def book_study(books, *, key, default=None):
         from word_study import word_study
         with st.expander(t("The Word, Michael and the last Adam"), expanded=False):
             word_study(f"{key}_{book}",initial=WORD_BOOK_SECTIONS[book])
+    if book == "Revelation":
+        from revelation_speakers import revelation_study
+        revelation_study(f"{key}_revelation")
     if book in ROYAL_BOOKS:
         from royal_study import royal_book_study
         royal_book_study(key,book)
