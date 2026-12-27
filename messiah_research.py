@@ -293,6 +293,8 @@ def messiah_panel():
         ("Restoration and return of Kingdom authority","Revelation 21:3–4; 1 Corinthians 15:24–28")]:
         with st.expander(title):
             st.write(refs)
+    from word_study import word_study
+    word_study("messiah")
     with st.expander("Manuscripts and historical evidence"):
         from pathlib import Path
         sources = pd.read_csv(Path(__file__).with_name("historical_sources.csv"), keep_default_na=False)
