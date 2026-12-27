@@ -110,6 +110,9 @@ def prophecy_panel():
         from jeremiah_study import jeremiah_study
         st.divider()
         jeremiah_study("prophecy_babylon")
+        from ezekiel_study import ezekiel_study
+        st.divider()
+        ezekiel_study("prophecy_babylon")
 
     if topic in ("World powers", "1914"):
         from daniel_study import daniel_study
