@@ -6,7 +6,7 @@ LUKE="Jesus,Joseph,Heli,Matthat,Levi,Melchi,Jannai,Joseph,Mattathias,Amos,Nahum,
 PEOPLE=[
 ("Joseph","Carpenter","Matthew 13:55","Death and resurrection not recorded."),
 ("Jesus","Carpenter; teacher","Mark 6:3; Matthew 4:23","Death and resurrection recorded."),
-("Peter","Fisherman","Matthew 4:18","Apostle"),
+("Peter","Fisherman","Matthew 4:18; 8:14; 1 Corinthians 9:5","Apostle; married"),
 ("Andrew","Fisherman","Matthew 4:18","Apostle"),
 ("James son of Zebedee","Fisherman","Matthew 4:21","Apostle"),
 ("John son of Zebedee","Fisherman","Matthew 4:21","Apostle"),
@@ -30,3 +30,5 @@ def people_panel():
     q=st.text_input("Search people or occupations").casefold()
     if q: df=df[df.apply(lambda r:q in " ".join(r).casefold(),axis=1)]
     st.dataframe(df,hide_index=True)
+    from christian_study import christian_study
+    christian_study("people_research",initial=1)

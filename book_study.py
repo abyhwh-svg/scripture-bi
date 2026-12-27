@@ -63,6 +63,10 @@ def book_study(books, *, key, default=None):
     if book == "Ezekiel":
         from ezekiel_study import ezekiel_study
         ezekiel_study(key)
+    from christian_study import BOOK_SECTIONS
+    if book in BOOK_SECTIONS:
+        from christian_study import christian_study
+        christian_study(key,initial=BOOK_SECTIONS[book])
     if book in ROYAL_BOOKS:
         from royal_study import royal_book_study
         royal_book_study(key,book)
