@@ -1,5 +1,5 @@
 from view_only import view_chart
-from geopolitical_localization import tr, locale_caption
+from geopolitical_localization import tr, locale_caption, formatter
 from global_relationships import extend_groups, expand_profiles, region_countries, relationship_sources, country_relationship_details
 import streamlit as st
 import plotly.graph_objects as go
@@ -57,12 +57,12 @@ def geopolitical_panel(*, synchronized_history=False):
             "Germany": ("DEU",tr("NATO member; the historical timeline separately discusses Nazi Germany's role in the published interpretation during World War II."),tr("Present-day Germany and Nazi Germany are different historical political entities; modern borders are not a substitute for historical borders."),"https://www.nato.int/en/what-we-do/partnerships-and-cooperation/enlargement-and-article-10")
         }
         country_profiles=expand_profiles(country_profiles, groups)
-        region=st.radio(tr("Explore a region"), ["All countries", "Africa", "South America"], format_func=tr,
+        region=st.radio(tr("Explore a region"), ["All countries", "Africa", "South America"], format_func=formatter(),
                         horizontal=True, key="prophecy_region")
         available=region_countries(country_profiles, region)
         if st.session_state.get("prophecy_country_profile") not in available:
             st.session_state["prophecy_country_profile"]=available[0]
-        selected_country=st.selectbox(tr("Choose a highlighted country"),available,format_func=tr,key="prophecy_country_profile")
+        selected_country=st.selectbox(tr("Choose a highlighted country"),available,format_func=formatter(),key="prophecy_country_profile")
         selected_iso,selected_category,selected_distinction,selected_source=country_profiles[selected_country]
 
         relationship_history = {
@@ -234,7 +234,7 @@ def geopolitical_panel(*, synchronized_history=False):
     st.divider()
     st.subheader(tr("Alliance history — when memberships actually changed"))
     st.caption(tr("This is a separate political-history layer. It records treaty and organization dates, not prophetic appointments. NATO membership does not automatically mean every member is individually identified in Daniel as the king of the south's ally."))
-    alliance_track = st.radio(tr("Choose an alliance history"),["NATO enlargement","Collective Security Treaty / CSTO","Russia–North Korea treaty"],format_func=tr,horizontal=True,key="alliance_history_track")
+    alliance_track = st.radio(tr("Choose an alliance history"),["NATO enlargement","Collective Security Treaty / CSTO","Russia–North Korea treaty"],format_func=formatter(),horizontal=True,key="alliance_history_track")
     if alliance_track == "NATO enlargement":
         events = [
             ("1949",tr("Founding — 12 members"),tr("Belgium, Canada, Denmark, France, Iceland, Italy, Luxembourg, Netherlands, Norway, Portugal, United Kingdom, United States."),["BEL","CAN","DNK","FRA","ISL","ITA","LUX","NLD","NOR","PRT","GBR","USA"]),
@@ -271,7 +271,7 @@ def geopolitical_panel(*, synchronized_history=False):
         source_url="https://en.yna.co.kr/view/AEN20241205000900315"
         source_label=tr("Yonhap report citing KCNA on entry into force")
     event_labels=[e[0] for e in events]
-    selected_event=st.select_slider(tr("Select a membership or treaty milestone"),options=event_labels,value=event_labels[-1],format_func=tr,key="alliance_history_event")
+    selected_event=st.select_slider(tr("Select a membership or treaty milestone"),options=event_labels,value=event_labels[-1],format_func=formatter(),key="alliance_history_event")
     event=next(e for e in events if e[0]==selected_event)
     st.markdown("**"+tr(event[0])+" — "+event[1]+"**")
     st.write(event[2])
@@ -305,7 +305,7 @@ def geopolitical_panel(*, synchronized_history=False):
         "NATO / King of the South relationship category",
         "CSTO and Russia-linked treaty category",
         "Strategic cooperation and independent alignments"
-    ],format_func=tr,horizontal=False,key="history_current_comparison")
+    ],format_func=formatter(),horizontal=False,key="history_current_comparison")
     if compare_choice=="NATO / King of the South relationship category":
         current_codes=["USA","GBR","ALB","BEL","BGR","CAN","HRV","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","ISL","ITA","LVA","LTU","LUX","MNE","NLD","MKD","NOR","POL","PRT","ROU","SVK","SVN","ESP","SWE","TUR","AUS","JPN","KOR","PHL","THA"]
         current_title=tr("Selected current US/NATO treaty relationships")
@@ -396,7 +396,7 @@ def historical_king_timeline(selected_country, *, synchronized):
     if synchronized:
         render_synchronized_history(selected_country, milestones, labels)
     else:
-        chosen = st.select_slider(tr("Move through the historical timeline"), options=labels, value="2018", format_func=tr)
+        chosen = st.select_slider(tr("Move through the historical timeline"), options=labels, value="2018", format_func=formatter())
         render_historical_period(selected_country, milestones, labels, chosen, synchronized=False)
 
 
@@ -437,7 +437,7 @@ def render_synchronized_history(selected_country, milestones, labels):
         with selector:
             chosen = st.selectbox(
                 tr("Daniel 11 timeline period"), labels,
-                format_func=lambda period: f"{tr(period)} — {titles[period]}",
+                format_func=lambda period, fmt=formatter(): f"{fmt(period)} — {titles[period]}",
                 key=period_key, on_change=select_period,
             )
         with playback:

@@ -18,13 +18,18 @@ def country_names():
 def locale():
     return st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
 
-def tr(text):
+def tr(text, lang=None):
     if not isinstance(text,str):
         return text
-    lang=locale()
+    lang=locale() if lang is None else lang
     if lang=="en":
         return text
     return catalogs().get(lang,{}).get(text) or country_names().get(lang,{}).get(text) or network_translate(text)
+
+def formatter():
+    """Capture the active locale for callbacks that execute outside the script context."""
+    lang = locale()
+    return lambda text: tr(text, lang)
 
 def locale_caption():
     if locale()=="en":
