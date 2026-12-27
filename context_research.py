@@ -21,3 +21,5 @@ def authorship_panel():
     names=st.multiselect('Filter writers',sorted(data.Writer.unique()),key='authorship_filter')
     st.dataframe(data[data.Writer.isin(names)] if names else data,hide_index=True)
     st.caption('Biblical cross-references are primary textual evidence; external manuscript and historical verification is a separate research step.')
+    from jewish_roots import jewish_roots_panel
+    jewish_roots_panel("context_authorship", initial=1)
