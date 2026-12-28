@@ -122,20 +122,28 @@ def evidence_atlas(data):
         st.markdown(f"[Research documentation]({selected.source_url})")
 
 
-def featured_evidence(data):
+def featured_evidence(data, *, translator=None):
+    # Optional scoped display localization. Callers without a translator keep
+    # their original English evidence cards and canonical artifact IDs.
+    tr = translator if translator is not None else (lambda value: value)
+    if data.empty:
+        st.info(tr("No archaeology record is available."))
+        return
     r = data.iloc[0]
     if len(data) > 1:
-        choice = st.selectbox("Artifact", data.id.tolist(), format_func=lambda i: data.set_index('id').loc[i,'name'])
+        labels = {row.id: tr(row.name) for row in data.itertuples()}
+        choice = st.selectbox(tr("Artifact"), data.id.tolist(), format_func=labels.__getitem__)
         r = data[data.id == choice].iloc[0]
-    st.write(f"**{r['name']}**")
+    st.write(f"**{tr(r['name'])}**")
     if r.photo_file:
         filename = r.photo_file.replace(' ', '_')
         h = hashlib.md5(filename.encode()).hexdigest()
-        st.image(f'https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{quote(filename)}', caption='Modern copy (not original stone)' if r.id=='a04' else r['name'])
-        st.caption(f'Photo: {r.credit} | {r.license}')
-        st.markdown(f'[Photo source](https://commons.wikimedia.org/wiki/File:{quote(filename)})')
-    st.write(f"**Scripture:** {r.references}")
-    st.write(f"**Dating:** {r.date}")
-    st.write(f"**Physical evidence:** {r.evidence}")
-    st.write(f"**Limits:** {r.limits}")
-    st.markdown(f'[Research documentation]({r.source_url})')
+        st.image(f'https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{quote(filename)}',
+                 caption=tr('Modern copy (not original stone)') if r.id=='a04' else tr(r['name']))
+        st.caption(f'{tr("Photo")}: {r.credit} | {r.license}')
+        st.markdown(f'[{tr("Photo source")}](https://commons.wikimedia.org/wiki/File:{quote(filename)})')
+    st.write(f"**{tr('Scripture')}:** {tr(r.references)}")
+    st.write(f"**{tr('Dating')}:** {tr(r.date)}")
+    st.write(f"**{tr('Physical evidence')}:** {tr(r.evidence)}")
+    st.write(f"**{tr('Limits')}:** {tr(r.limits)}")
+    st.markdown(f'[{tr("Research documentation")}]({r.source_url})')
