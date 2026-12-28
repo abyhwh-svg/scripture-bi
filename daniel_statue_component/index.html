@@ -4,12 +4,12 @@
 <style>
   body { margin: 0; background: transparent; }
   svg { width: 100%; height: min(620px, 233vw); display: block; }
-  path {
+  path[data-kingdom] {
     fill: transparent; stroke: transparent; stroke-width: 2.5;
     vector-effect: non-scaling-stroke; cursor: pointer; outline: none;
   }
-  path:hover, path:focus-visible { fill: #ffe2a039; stroke: #fff4d6; }
-  path[aria-pressed="true"] {
+  path[data-kingdom]:hover, path[data-kingdom]:focus-visible { fill: #ffe2a039; stroke: #fff4d6; }
+  path[data-kingdom][aria-pressed="true"] {
     fill: #ffce7829; stroke: #ffdc93; filter: drop-shadow(0 0 5px #ffb93c);
   }
 </style>
@@ -26,6 +26,11 @@
   <path data-kingdom="Anglo-American" aria-label="Iron and clay — Anglo-American"
         d="M66 791L133 791 139 824 169 879 166 894 69 895 53 883 59 851Z
            M160 795L219 792 218 823 245 850 295 874 299 891 214 893 170 872 153 850Z"/>
+  <defs><clipPath id="reflection-clip"><path id="reflection-region"/></clipPath></defs>
+  <g clip-path="url(#reflection-clip)" aria-hidden="true" pointer-events="none">
+    <g id="reflection-shadow" fill="none" stroke="#46331e" stroke-width="0.13" opacity="0.8" stroke-linecap="round" stroke-linejoin="round"></g>
+    <g id="reflection-light" fill="none" stroke="#fff1c6" stroke-width="0.075" opacity="0.9" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px #fff0bb)"></g>
+  </g>
 </svg>
 <script>
   const send = (type, extra = {}) => parent.postMessage({isStreamlitMessage: true, type, ...extra}, "*");
@@ -46,18 +51,53 @@
       }
     });
   }
+  // Reuse the same symbolic animal line art as the globe. Clip to the
+  // selected material so the motif reads as a reflection, not a floating icon.
+  const ns = "http://www.w3.org/2000/svg";
+  const renderReflection = (selected, motifs) => {
+    const region = [...regions].find(r => r.dataset.kingdom === selected);
+    const strokes = motifs[selected] || [];
+    const shadow = document.getElementById("reflection-shadow");
+    const light = document.getElementById("reflection-light");
+    shadow.replaceChildren();
+    light.replaceChildren();
+    if (!region || !strokes.length) return;
+    document.getElementById("reflection-region").setAttribute("d", region.getAttribute("d"));
+    const b = region.getBBox();
+    const areas = {
+      "Babylon":[b.x+b.width*.39,b.y+b.height*.32,b.width*.22,b.height*.32],
+      "Medo-Persia":[b.x+b.width*.35,b.y+b.height*.40,b.width*.37,b.height*.35],
+      "Greece":[b.x+b.width*.31,b.y+b.height*.27,b.width*.43,b.height*.49],
+      "Rome":[b.x+b.width*.14,b.y+b.height*.43,b.width*.28,b.height*.36],
+      "Anglo-American":[b.x+b.width*.09,b.y+b.height*.37,b.width*.30,b.height*.36]
+    };
+    const [x,y,w,h] = areas[selected] || [b.x,b.y,b.width,b.height];
+    const pts=strokes.flat(), xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+    const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const scale=Math.min(w/Math.max(1,x1-x0),h/Math.max(1,y1-y0));
+    const cx=x+w/2-scale*(x0+x1)/2,cy=y+h/2+scale*(y0+y1)/2;
+    light.setAttribute("transform", `translate(${cx},${cy}) scale(${scale},${-scale})`);
+    shadow.setAttribute("transform", `translate(${cx+1.2},${cy+1.2}) scale(${scale},${-scale})`);
+    for (const stroke of strokes) {
+      const line=document.createElementNS(ns,"polyline");
+      line.setAttribute("points",stroke.map(p=>p.join(",")).join(" "));
+      shadow.append(line.cloneNode());
+      light.append(line);
+    }
+  };
   const resize = () => send("streamlit:setFrameHeight", {height: Math.ceil(document.body.getBoundingClientRect().height)});
   window.addEventListener("message", event => {
     if (event.source !== parent || event.data?.type !== "streamlit:render") return;
-    const {art, selected, labels = {}, title, locale = 'en'} = event.data.args;
+    const {art, selected, labels = {}, motifs = {}, title, locale = 'en'} = event.data.args;
     document.documentElement.lang = locale;
-    document.documentElement.dir = ['ar', 'he', 'fa', 'ur'].includes(locale) ? 'rtl' : 'ltr';
+    document.documentElement.dir = ['ar', 'he', 'fa', 'ur', 'ps'].includes(locale) ? 'rtl' : 'ltr';
     if (title) document.querySelector('svg').setAttribute('aria-label', title);
     if (image.getAttribute("href") !== art) image.setAttribute("href", art);
     for (const region of regions) {
       region.setAttribute("aria-pressed", String(region.dataset.kingdom === selected));
       if (labels[region.dataset.kingdom]) region.setAttribute("aria-label", labels[region.dataset.kingdom]);
     }
+    renderReflection(selected, motifs);
     resize();
   });
   new ResizeObserver(resize).observe(document.body);
