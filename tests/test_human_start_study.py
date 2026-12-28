@@ -65,9 +65,13 @@ class HumanStartTests(unittest.TestCase):
             and any(getattr(t,"id",None)=="LANGUAGES" for t in n.targets))
         data=locale_catalog()
         self.assertEqual(set(data),set(languages))
-        self.assertEqual(sum(translation_complete(l) for l in languages),8)
+        self.assertEqual(sum(translation_complete(l) for l in languages),13)
         coverage=[l for l in languages if study()["title"] in data[l]]
         self.assertEqual(len(coverage),12)
+        for code in coverage:
+            self.assertTrue(translation_complete(code))
+            self.assertEqual(set(data[code]),set(data['es']))
+            self.assertTrue(all(data[code].values()))
         labels=data["he"]
         payload=comparison_payload(lambda text:labels.get(text,text),"he")
         self.assertEqual(payload["locale"],"he")
