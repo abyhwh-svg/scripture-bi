@@ -72,6 +72,9 @@ def prophecy_panel():
         testament_panel()
         from babylon_captures import babylon_captures_panel
         babylon_captures_panel(key="prophecy_1914_captures")
+        from isaiah_cyrus_study import isaiah_cyrus_panel, original_chart_panel
+        isaiah_cyrus_panel(key="prophecy_1914_cyrus")
+        original_chart_panel()
         from photodrama_study import photodrama_study
         photodrama_study()
         from book_study import exile_study
@@ -122,6 +125,8 @@ def prophecy_panel():
         from babylon_captures import babylon_captures_panel
         st.divider()
         babylon_captures_panel(key="prophecy_babylon_captures")
+        from isaiah_cyrus_study import isaiah_cyrus_panel
+        isaiah_cyrus_panel(key="prophecy_babylon_cyrus")
         from jeremiah_study import jeremiah_study
         st.divider()
         jeremiah_study("prophecy_babylon")
