@@ -1,0 +1,177 @@
+{
+  "title": "Why trust Scripture? — Isaiah and Cyrus",
+  "intro": "The prophecy about Cyrus connects the Hebrew Scriptures with the Christian Greek Scriptures’ teaching about divine inspiration.",
+  "old": "Hebrew Scriptures (Old Testament)",
+  "new": "Christian Greek Scriptures (New Testament)",
+  "prophecy": "Isaiah names Cyrus",
+  "prophecy_desc": "Isaiah 44:27–28 and 45:1–3 name Cyrus and describe Jehovah’s purpose for Jerusalem and its temple. Isaiah 13:17–19 also foretells Babylon’s downfall.",
+  "faith": "Confidence in Scripture",
+  "faith_desc": "In 2 Timothy 3:16 Paul emphasizes the divine inspiration of Scripture. Jehovah’s Witnesses regard the fulfillment of prophecy as a reason to trust the whole Bible.",
+  "old_refs": [
+    [
+      "Isaiah",
+      44,
+      "27–28"
+    ],
+    [
+      "Isaiah",
+      45,
+      "1–3"
+    ],
+    [
+      "Isaiah",
+      13,
+      "17–19"
+    ]
+  ],
+  "new_refs": [
+    [
+      "2 Timothy",
+      3,
+      "16–17"
+    ],
+    [
+      "John",
+      17,
+      "3"
+    ]
+  ],
+  "date_heading": "How far in advance?",
+  "trad_label": "Traditional / Jehovah’s Witness dating",
+  "trad_date": "Eighth century BCE",
+  "trad_desc": "Jehovah’s Witnesses attribute Isaiah to the eighth-century prophet and date the book’s completion to after 732 BCE. On that understanding, the prophecy preceded Cyrus’s conquest by about 200 years.",
+  "academic_label": "Mainstream biblical scholarship",
+  "academic_date": "Sixth century BCE",
+  "academic_desc": "Many scholars date Isaiah 40–55 to the later Babylonian exile, citing its language, historical setting and references to Cyrus. The dating of these chapters is disputed; the 200-year interval depends on the traditional attribution.",
+  "fall_date": "539 BCE",
+  "fall_label": "Babylon falls to Cyrus",
+  "fall_desc": "The conquest of Babylon by Cyrus in 539 BCE is recognized in both chronological frameworks.",
+  "choose": "Select evidence to examine",
+  "evidence": [
+    {
+      "id": "chronicle",
+      "title": "Nabonidus Chronicle",
+      "date": "539 BCE",
+      "detail": "Babylonian court records describe the end of Nabonidus’s reign and the rise of Persian rule. They support the historical conquest date, not the date Isaiah was written.",
+      "source": [
+        "Read the Nabonidus Chronicle (ABC 7)",
+        "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-7-nabonidus-chronicle/"
+      ]
+    },
+    {
+      "id": "cylinder",
+      "title": "Cyrus Cylinder",
+      "date": "539–538 BCE",
+      "detail": "The cylinder supports Cyrus’s policy of restoring cults and returning displaced people. It does not name Jerusalem or establish the date of the Jewish decree or return.",
+      "source": [
+        "The Metropolitan Museum of Art — Cyrus Cylinder",
+        "https://www.metmuseum.org/perspectives/cyrus-the-great"
+      ]
+    },
+    {
+      "id": "ezra",
+      "title": "Cyrus’s decree in Scripture",
+      "date": "After Babylon’s fall",
+      "detail": "Ezra and 2 Chronicles describe permission to return and rebuild Jehovah’s temple at Jerusalem. The conquest, decree and return are separate events.",
+      "refs": [
+        [
+          "Ezra",
+          1,
+          "1–4"
+        ],
+        [
+          "2 Chronicles",
+          36,
+          "22–23"
+        ]
+      ]
+    },
+    {
+      "id": "scroll",
+      "title": "Great Isaiah Scroll",
+      "date": "About 125 BCE",
+      "detail": "The copy preserved among the Dead Sea Scrolls contains all 66 chapters of Isaiah. It shows that the text existed by that time, but is not a manuscript from before Cyrus.",
+      "source": [
+        "Israel Museum — Great Isaiah Scroll",
+        "https://www.imj.org.il/sites/default/files/IMJ%20Great%20Isaiah%20Scroll%20Exhibition.pdf"
+      ]
+    },
+    {
+      "id": "josephus",
+      "title": "Josephus — Antiquities 11.1",
+      "date": "First century CE",
+      "detail": "Josephus retells the seventy years and Cyrus’s decree, including a tradition that Cyrus read Isaiah. His later account is historical testimony about that tradition, not independent proof of when Isaiah’s prophecy was written.",
+      "source": [
+        "Read Antiquities, Book XI",
+        "https://penelope.uchicago.edu/josephus/ant-11.html"
+      ]
+    }
+  ],
+  "connection_heading": "Why this matters to the 1914 study",
+  "connection": "Jehovah’s Witnesses connect Jeremiah’s seventy years with Jerusalem’s desolation from 607 to 537 BCE, then apply Daniel 4, Ezekiel 4:6, Luke 21:24 and Revelation 12 to the 2,520-year interpretation ending in 1914 CE. The 539 BCE conquest and fulfilled-prophecy argument support confidence in Scripture within that interpretation; they do not independently establish 607 BCE, which differs from the mainstream date of 587/586 BCE.",
+  "connection_refs": [
+    [
+      "Jeremiah",
+      25,
+      "11–12"
+    ],
+    [
+      "Daniel",
+      9,
+      "1–2"
+    ],
+    [
+      "Daniel",
+      4,
+      "25–26"
+    ],
+    [
+      "Ezekiel",
+      4,
+      "6"
+    ],
+    [
+      "Luke",
+      21,
+      "24"
+    ],
+    [
+      "Revelation",
+      12,
+      "6, 14"
+    ],
+    [
+      "Daniel",
+      2,
+      "44"
+    ],
+    [
+      "Psalms",
+      119,
+      "160"
+    ]
+  ],
+  "source_heading": "Sources for the two dating approaches",
+  "sources": [
+    [
+      "Jehovah’s Witnesses — Isaiah’s prophecy about Cyrus",
+      "https://www.jw.org/en/library/jw-meeting-workbook/january-2017-mwb/meeting-schedule-jan30-feb5/jehovah-god-of-true-prophecy/"
+    ],
+    [
+      "Jehovah’s Witnesses — authorship and dating of Isaiah",
+      "https://www.jw.org/en/library/books/All-Scripture-Is-Inspired-of-God-and-Beneficial/Bible-Book-Number-23-Isaiah/"
+    ],
+    [
+      "USCCB — historical-critical introduction to Isaiah 40",
+      "https://bible.usccb.org/bible/isaiah/40"
+    ],
+    [
+      "Encyclopaedia Iranica — Isaiah as a historical source",
+      "https://www.iranicaonline.org/articles/bible-i/"
+    ]
+  ],
+  "chart_label": "View the original 1914 • Apostasy • Trust in Scripture chart",
+  "chart_note": "Original English teaching chart supplied for this study. The readable comparisons and source notes on this page accompany the image.",
+  "read_scripture": "Read Scripture",
+  "source_label": "Source"
+}
