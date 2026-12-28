@@ -70,6 +70,8 @@ def prophecy_panel():
     if topic == "1914":
         from testament_study import testament_panel
         testament_panel()
+        from babylon_captures import babylon_captures_panel
+        babylon_captures_panel(key="prophecy_1914_captures")
         from photodrama_study import photodrama_study
         photodrama_study()
         from book_study import exile_study
@@ -117,6 +119,9 @@ def prophecy_panel():
         st.caption(t('Locations are historical context, not locations of symbolic or heavenly events.'))
         st.write(t('Related research')+': '+t({'1914':'Context and authorship; comparative canon','Babylon':'Isaiah; Nabonidus Chronicle; Cyrus Cylinder; Great Isaiah Scroll','World powers':'Josephus, Antiquities 11.8; comparative canon and Hellenistic history'}[topic]))
     if topic == "Babylon":
+        from babylon_captures import babylon_captures_panel
+        st.divider()
+        babylon_captures_panel(key="prophecy_babylon_captures")
         from jeremiah_study import jeremiah_study
         st.divider()
         jeremiah_study("prophecy_babylon")
