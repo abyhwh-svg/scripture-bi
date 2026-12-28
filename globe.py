@@ -9,7 +9,8 @@ def globe(welcome=False, points=None, lat=32, lon=34, zoom=1, flat=False):
     root=Path(__file__).resolve().parent
     texture=base64.b64encode((root/'earth_texture.jpg').read_bytes()).decode()
     locale = st.query_params.get("lang", "en")
-    labels = _GLOBE_LABELS.get(locale, _GLOBE_LABELS["en"])
+    from scripture_ui_locale import globe_labels
+    labels = globe_labels(locale, _GLOBE_LABELS.get(locale, _GLOBE_LABELS["en"]))
     config=json.dumps(dict(welcome=welcome, points=points or [], lat=lat, lon=lon, zoom=zoom, flat=flat, labels=labels, locale=locale)).replace('<','\\u003c')
     html=(root/('welcome_globe.html' if welcome else 'globe.html')).read_text(encoding='utf8').replace('__CONFIG__',config).replace('__TEXTURE__',texture)
     components.html(html,height=390 if welcome else 540,scrolling=False)
