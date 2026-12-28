@@ -41,7 +41,7 @@ input[type=range]{width:100%;accent-color:var(--gold);margin:8px 0 4px;min-heigh
 const send=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type,...extra},"*");
 const scroller=document.getElementById("scroller"),track=document.getElementById("track"),slider=document.getElementById("slider");
 const prev=document.getElementById("prev"),next=document.getElementById("next"),current=document.getElementById("current"),legend=document.getElementById("legend");
-let items=[],index=0,step=170,pad=0,timer=null,ignoreUntil=0,lastArgs="",lastSent=null,lastServer=null;
+let items=[],index=0,step=170,timer=null,ignoreUntil=0,lastArgs="",lastSent=null,lastServer=null;
 function resizeFrame(){send("streamlit:setFrameHeight",{height:Math.ceil(document.body.getBoundingClientRect().height)+10})}
 const clamp=i=>Math.max(0,Math.min(items.length-1,i));
 function mark(){
@@ -54,7 +54,8 @@ function mark(){
 }
 function center(i){
   ignoreUntil=performance.now()+180;
-  scroller.scrollLeft=i*step;
+  const distance=Math.max(0,scroller.scrollWidth-scroller.clientWidth);
+  scroller.scrollLeft=items.length>1?distance*i/(items.length-1):0;
 }
 function select(i,emit=true,move=true){
   if(!items.length)return;
@@ -67,9 +68,7 @@ function select(i,emit=true,move=true){
 }
 function layout(){
   step=scroller.clientWidth<480?142:174;
-  pad=Math.max(0,(scroller.clientWidth-step)/2);
   track.style.setProperty("--step",step+"px");
-  track.style.paddingInline=pad+"px";
   center(index);resizeFrame();
 }
 function build(){
@@ -87,7 +86,9 @@ function build(){
 }
 scroller.addEventListener("scroll",()=>{
   if(performance.now()<ignoreUntil||!items.length)return;
-  clearTimeout(timer);index=clamp(Math.round(scroller.scrollLeft/step));mark();
+  const distance=scroller.scrollWidth-scroller.clientWidth;
+  if(distance<=0)return;
+  clearTimeout(timer);index=clamp(Math.round(scroller.scrollLeft/distance*(items.length-1)));mark();
   timer=setTimeout(()=>select(index,true,false),180);
 },{passive:true});
 slider.addEventListener("input",()=>select(Number(slider.value),false,true));
