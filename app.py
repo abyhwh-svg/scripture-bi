@@ -182,8 +182,26 @@ if page != "Atlas":
         from canon import canon_panel
         canon_panel()
     elif workspace == "Prophecy":
-        from prophecy import prophecy_panel
-        prophecy_panel()
+        # Streamlit can retain imported modules across repository updates.
+        # Refresh the study modules once per source/data revision, as with
+        # the language catalog above, without reloading on every interaction.
+        _prophecy_modules = (
+            ("babylon_captures", ("babylon_captures.json", "babylon_captures_translations.json")),
+            ("isaiah_cyrus_study", ("isaiah_cyrus_study.json", "isaiah_cyrus_translations.json",
+                                  "assets/study/1914-apostasy-trust-in-scripture.webp.b64")),
+            ("prophecy", ()),
+        )
+        _locale_importlib.invalidate_caches()
+        for _module_name, _data_paths in _prophecy_modules:
+            _study_module = _locale_importlib.import_module(_module_name)
+            _revision = tuple(
+                _locale_sha256(path.read_bytes()).hexdigest()
+                for path in (Path(_study_module.__file__), *(ROOT / p for p in _data_paths))
+            )
+            if getattr(_study_module, "_loaded_source_revision", None) != _revision:
+                _study_module = _locale_importlib.reload(_study_module)
+                _study_module._loaded_source_revision = _revision
+        _study_module.prophecy_panel()
     elif workspace == "Bible writers":
         from writers import writers_panel
         writers_panel()
