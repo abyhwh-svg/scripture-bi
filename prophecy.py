@@ -9,6 +9,9 @@ ROOT=Path(__file__).parent
 TOPICS={'1914':'Kingdom, resurrection and restoration','Babylon':'Literal and symbolic Babylon','World powers':'Nebuchadnezzar and Alexander'}
 COLORS={'1914':'#b99b60','Babylon':'#a78bfa','World powers':'#60a5fa'}
 def prophecy_panel():
+    from network_language import TRANSLATIONS
+    from scripture_ui_locale import register
+    register(TRANSLATIONS)
     st.header(t('Prophecy and fulfillment'))
     st.info(t('Context determines meaning: examine surrounding verses, language, audience, history and related passages. Distinguish explicit explanations from interpretive applications.'))
     subjects = {"Babylon":"Babylon — literal and symbolic","Future":"Future of Earth","Alexander":"Alexander — Daniel 8","Woman":"Woman and offspring — Genesis 3:15","1914":"Daniel 2 — Succession of world powers","Geopolitics":"King of the north and south","Messiah":"Jesus Christ — the promised Messiah"}
