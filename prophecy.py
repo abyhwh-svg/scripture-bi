@@ -129,7 +129,8 @@ def prophecy_panel():
         from historical_globes import SUCCESSOR_KINGDOMS
         linked = (
             st.session_state.get("alexander_successor")
-            if topic == "World powers" and st.session_state.get("alexander_era") == SUCCESSOR_KINGDOMS
+            if topic == "World powers" and st.session_state.get("alexander_legacy_overview", False)
+            and st.session_state.get("alexander_era") == SUCCESSOR_KINGDOMS
             else None
         )
         st.divider()
