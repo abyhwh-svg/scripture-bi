@@ -75,7 +75,7 @@ def _engrave_territory(fig, features, power):
             xs,ys=segment.xy
             fig.add_trace(go.Scattergeo(lon=list(xs),lat=list(ys),mode="lines",line=dict(color="rgba(255,239,195,0.65)",width=2.5),hoverinfo="skip",showlegend=False))
 
-def world_power_panel():
+def world_power_panel(inside_expander=False):
     st.subheader(t("Daniel 2:30–44 — World powers"))
     st.caption(t("Tap or click a metal on the statue to see its kingdom on the globe."))
     names = [power[0] for power in POWERS]
@@ -99,7 +99,7 @@ def world_power_panel():
     left, right = st.columns([2, 3], gap="large")
     selected = st.session_state["daniel_metal"]
     with left:
-        event = statue_picker(art=_statue_art(), selected=selected, labels=labels, title=t("Daniel 2 statue"), locale=st.query_params.get("lang", "en"), key="daniel_statue_picker")
+        event = statue_picker(art=_statue_art(), selected=selected, labels=labels, motifs=BEAST_MOTIFS, title=t("Daniel 2 statue"), locale=st.query_params.get("lang", "en"), key="daniel_statue_picker")
         if event and event["event"] != st.session_state.get("daniel_statue_event"):
             st.session_state["daniel_statue_event"] = event["event"]
             choose_kingdom(event["kingdom"])
@@ -196,7 +196,12 @@ def world_power_panel():
             st.info(t("No matching historical polity polygons were found for {kingdom} in {year}. Try a nearby year or inspect the source dataset's polity names.").format(kingdom=t(selected), year=year))
         st.caption(CLIOPATRIA_ATTRIBUTION)
 
-    with st.expander(t("Literal and symbolic Jerusalem")):
+    # Avoid nested Streamlit expanders inside the comparison disclosure.
+    with (st.container() if inside_expander else st.expander(t("Literal and symbolic Jerusalem"))):
+        if inside_expander:
+            st.markdown("**"+t("Literal and symbolic Jerusalem")+"**")
         st.write("1 Chronicles 29:23; Luke 21:24; Galatians 4:26; Hebrews 12:22; Revelation 21:2. "+t("Distinguish Davidic Jerusalem, Jerusalem above, heavenly Jerusalem and New Jerusalem in their respective contexts."))
-    with st.expander(t("International political organizations")):
+    with (st.container() if inside_expander else st.expander(t("International political organizations"))):
+        if inside_expander:
+            st.markdown("**"+t("International political organizations")+"**")
         st.write("Revelation 13:14–15; 17:8–11. "+t("Jehovah’s Witness interpretation associates the image of the beast with the League of Nations and United Nations."))
