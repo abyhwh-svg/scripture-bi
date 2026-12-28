@@ -52,9 +52,12 @@ class BibleMessageTests(unittest.TestCase):
         expected=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
             and any(getattr(t,"id",None)=="LANGUAGES" for t in n.targets))
         self.assertEqual(set(locale_catalog()),set(expected))
-        self.assertEqual(sum(translation_complete(l) for l in expected),8)
+        self.assertEqual(sum(translation_complete(l) for l in expected),13)
         for code in ("es","pt","ar","he","ja","zh","zh-Hant","de","fr","hi","hy","uz"):
             labels=locale_catalog()[code]
+            self.assertTrue(translation_complete(code))
+            self.assertEqual(set(labels),set(locale_catalog()['es']))
+            self.assertTrue(all(labels.values()))
             for m in milestones():
                 self.assertTrue(labels[m["title"]])
                 self.assertTrue(labels[m["period"]])
