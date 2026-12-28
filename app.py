@@ -164,6 +164,9 @@ if page != "Atlas":
     elif workspace == "Human Start":
         from book_study import book_study
         st.header(t("Human Start"))
+        from human_start_study import human_start_panel
+        human_start_panel()
+        st.divider()
         book_study(books, key="study_book", default="Genesis")
     elif workspace == "Context and authorship":
         from context_research import context_panel, authorship_panel
