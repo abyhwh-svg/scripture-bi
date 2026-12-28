@@ -65,9 +65,9 @@ class HumanStartTests(unittest.TestCase):
             and any(getattr(t,"id",None)=="LANGUAGES" for t in n.targets))
         data=locale_catalog()
         self.assertEqual(set(data),set(languages))
-        self.assertEqual(sum(translation_complete(l) for l in languages),13)
+        self.assertEqual(sum(translation_complete(l) for l in languages),15)
         coverage=[l for l in languages if study()["title"] in data[l]]
-        self.assertEqual(len(coverage),12)
+        self.assertEqual(len(coverage),14)
         for code in coverage:
             self.assertTrue(translation_complete(code))
             self.assertEqual(set(data[code]),set(data['es']))
@@ -78,6 +78,15 @@ class HumanStartTests(unittest.TestCase):
         self.assertEqual(payload["paths"][0]["stages"][1]["title"],"הנחש מטעה את חוה")
         self.assertIn("קורינתים",payload["paths"][1]["stages"][1]["refs"][2]["label"])
         self.assertIn('dir="rtl"',role_chart(lambda text:labels.get(text,text),"he"))
+        for code in ("ru","el"):
+            labels=data[code]
+            payload=comparison_payload(lambda text: labels.get(text,text),code)
+            for path in payload["paths"]:
+                for stage in path["stages"]:
+                    self.assertTrue(stage["description"])
+                    self.assertNotIn(stage["description"],data["es"])
+            self.assertNotEqual(labels[study()["authority"][-1]["description"]],
+                                study()["authority"][-1]["description"])
         self.assertFalse(translation_complete("nv"))
 
     def test_component_and_app_integration(self):
