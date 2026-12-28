@@ -1,0 +1,169 @@
+{
+  "title": "Jerusalem under Babylon — two separate captures",
+  "intro": "Nebuchadnezzar’s earlier pressure on Judah included Jehoiakim’s vassalage and rebellion. This study focuses on the two later captures: the change of king and the destruction of the temple.",
+  "event": "Event",
+  "mainstream": "Mainstream historical chronology",
+  "witness": "Jehovah’s Witness chronology",
+  "bce": "BCE",
+  "choose": "Select an event for its Scripture connections",
+  "source_heading": "How are the dates determined?",
+  "shared": "Both chronologies place the fall of Babylon in 539 BCE. They disagree on the absolute year of Jerusalem’s destruction, not on which of these two events destroyed the temple.",
+  "mainstream_method": "Historians correlate the Babylonian Chronicle, dated administrative and astronomical tablets, regnal years, archaeology and biblical accounts. The surviving Chronicle BM 21946 records the earlier capture and change of king, not the later destruction.",
+  "witness_method": "Jehovah’s Witnesses understand Jeremiah’s 70 years as Jerusalem and Judah’s desolation, ending with the return in 537 BCE. Counting back gives 607 BCE. This is a religious chronology, not the mainstream historical dating.",
+  "earlier_refs": [
+    [
+      "2 Kings",
+      24,
+      "1–7"
+    ]
+  ],
+  "witness_refs": [
+    [
+      "Jeremiah",
+      25,
+      "11–12"
+    ],
+    [
+      "Jeremiah",
+      29,
+      "10"
+    ],
+    [
+      "Daniel",
+      9,
+      "1–2"
+    ],
+    [
+      "2 Chronicles",
+      36,
+      "20–23"
+    ],
+    [
+      "Ezra",
+      3,
+      "1–3"
+    ]
+  ],
+  "stages": [
+    {
+      "id": "replacement",
+      "title": "First capture — king replaced",
+      "mainstream": "597",
+      "witness": "617",
+      "status": "Temple still standing",
+      "summary": "Jehoiachin surrendered and was taken into exile. Nebuchadnezzar appointed Mattaniah (renamed Zedekiah) as king. Temple treasures were removed, but the temple was not destroyed at this time.",
+      "refs": [
+        [
+          "2 Kings",
+          24,
+          "8–17"
+        ],
+        [
+          "2 Chronicles",
+          36,
+          "9–10"
+        ],
+        [
+          "Jeremiah",
+          37,
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "oath",
+      "title": "Zedekiah breaks his oath",
+      "mainstream": null,
+      "witness": null,
+      "status": "Covenant broken",
+      "summary": "Zedekiah had sworn an oath to Nebuchadnezzar in God’s name. He rebelled and sought help from Egypt. Ezekiel connects his broken covenant with divine judgment; it explains the relationship between the two captures.",
+      "refs": [
+        [
+          "2 Kings",
+          24,
+          "18–20"
+        ],
+        [
+          "2 Chronicles",
+          36,
+          "11–13"
+        ],
+        [
+          "Ezekiel",
+          17,
+          "11–21"
+        ]
+      ]
+    },
+    {
+      "id": "destruction",
+      "title": "Second capture — temple destroyed",
+      "mainstream": "587/586",
+      "witness": "607",
+      "status": "Temple and city destroyed",
+      "summary": "In the later conquest, Jerusalem and Solomon’s temple were destroyed, Zedekiah’s kingship ended, and further exile followed. This is the event associated with Jerusalem’s desolation in the Witness interpretation.",
+      "refs": [
+        [
+          "2 Kings",
+          25,
+          "8–12"
+        ],
+        [
+          "2 Chronicles",
+          36,
+          "15–21"
+        ],
+        [
+          "Jeremiah",
+          52,
+          "12–15"
+        ]
+      ]
+    },
+    {
+      "id": "cyrus",
+      "title": "Babylon falls to Cyrus",
+      "mainstream": "539",
+      "witness": "539",
+      "status": "Persian rule begins",
+      "summary": "Cyrus conquered Babylon. His subsequent decree allowed the Jews to return and rebuild the temple. The conquest, decree and return are distinct events; the Witness chronology dates the return to 537 BCE.",
+      "refs": [
+        [
+          "Daniel",
+          5,
+          "30–31"
+        ],
+        [
+          "Ezra",
+          1,
+          "1–4"
+        ]
+      ]
+    }
+  ],
+  "undated": "During Zedekiah’s reign",
+  "read_scripture": "Read Scripture",
+  "historical_sources": "Historical and interpretive sources",
+  "sources": [
+    [
+      "Babylonian Chronicle BM 21946 (ABC 5)",
+      "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/"
+    ],
+    [
+      "Archaeological context: Jerusalem and the First Temple",
+      "https://biblical-archaeology.org/en/locations/destruction-of-jerusalem/"
+    ],
+    [
+      "Witness chronology: When Was Ancient Jerusalem Destroyed? (1)",
+      "https://www.jw.org/en/library/magazines/wp20111001/When-Was-Ancient-Jerusalem-Destroyed-Part-One/"
+    ],
+    [
+      "Witness chronology: What the Clay Documents Really Show (2)",
+      "https://www.jw.org/en/library/magazines/wp20111101/When-Was-Ancient-Jerusalem-Destroyed-Part-Two/"
+    ],
+    [
+      "The Met: Cyrus Cylinder",
+      "https://www.metmuseum.org/perspectives/cyrus-the-great"
+    ]
+  ]
+}
