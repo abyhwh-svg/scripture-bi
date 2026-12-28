@@ -162,11 +162,14 @@ def photodrama_study(key="prophecy_1914"):
                 else:
                     st.session_state[focus_key] = None
 
+    # Capture localized option strings now; Streamlit can evaluate format_func
+    # outside the current script context when serializing widget selections.
+    event_labels = {event_id: t(event["date"]) + " — " + t(event["title"])
+                    for event_id, event in EVENTS.items()}
     left, right = st.columns([1, 2])
     with left:
         chosen = st.selectbox(t("Explore the timeline"), list(EVENTS), index=1, key=event_key,
-                              format_func=lambda event_id: t(EVENTS[event_id]["date"])+" — "+t(EVENTS[event_id]["title"]),
-                              on_change=choose_event)
+                              format_func=event_labels.__getitem__, on_change=choose_event)
         event = EVENTS[chosen]
         st.markdown("**"+t(event["title"])+"**")
         st.caption(t(event["kind"]))
