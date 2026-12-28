@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root {color-scheme:dark}
+* {box-sizing:border-box}
+body{margin:0;background:transparent;font-family:system-ui,-apple-system,sans-serif;color:#efece4;}
+.toolbar{display:flex;align-items:center;gap:.6rem;margin:0 0 .4rem;min-height:44px;}
+.toolbar strong{flex:1;font-size:1.04rem;overflow-wrap:anywhere;}
+.current{font-variant-numeric:tabular-nums;font-weight:700;color:#f0ca7b;}
+button{cursor:pointer;color:#f1e6d0;background:#20364a;border:1px solid #586b79;border-radius:8px;padding:8px 11px;font:inherit;}
+button:hover,button:focus-visible{border-color:#efcb78;outline:2px solid #efcb78;outline-offset:1px;}
+.scroller{direction:ltr;overflow-x:auto;overflow-y:hidden;width:100%;scrollbar-color:#a98d53 #17283b;scrollbar-width:auto;border:1px solid #465970;background:#142638;border-radius:10px;position:relative;overscroll-behavior-x:contain;}
+.track{position:relative;height:132px;min-width:100%;padding:0;}
+.line{position:absolute;top:64px;height:2px;background:#7b8c9d;left:0;right:0;}
+.tick{position:absolute;top:57px;height:15px;width:1px;background:#bba577;pointer-events:none;}
+.tick span{position:absolute;top:19px;left:0;transform:translateX(-50%);font-size:.66rem;white-space:nowrap;color:#c6cbd0;}
+.tick.major{height:22px;top:53px;width:2px;}
+.tick.major span{font-size:.72rem;}
+.milestone{position:absolute;top:9px;transform:translateX(-50%);width:108px;min-height:42px;max-height:72px;line-height:1.03;font-size:.7rem;padding:3px 5px;background:#263d51;color:#fff0c8;overflow-wrap:anywhere;z-index:2;}
+.milestone::after{content:"";position:absolute;left:50%;top:100%;height:9px;border-left:1px solid #dbb96d;pointer-events:none;}
+.milestone.bottom{top:79px;min-height:40px;}
+.milestone.bottom::after{top:auto;bottom:100%;height:8px;}
+.milestone[aria-current="true"]{border-color:#e7c36f;background:#685427;color:white;}
+.reticle{position:sticky;float:left;left:50%;width:2px;height:130px;background:#ffdf8c;box-shadow:0 0 7px #ffd276;pointer-events:none;z-index:3;}
+input[type=range]{width:100%;accent-color:#e8c16c;margin:.5rem 0 .35rem;min-height:24px;}
+@media(max-width:480px){.milestone{font-size:.66rem;width:86px;}.toolbar{gap:.3rem}.toolbar button{padding:8px}}
+</style>
+<div class="toolbar">
+  <strong id="title"></strong><button id="prev" type="button">‹</button><output class="current" id="current" aria-live="polite"></output><button id="next" type="button">›</button>
+</div>
+<div class="scroller" id="scroller" role="region" tabindex="0">
+  <div class="track" id="track"><div class="line"></div><div class="reticle" aria-hidden="true"></div></div>
+</div>
+<input id="year" type="range" step="1">
+<script>
+const send=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type,...extra},"*");
+const scroller=document.getElementById("scroller"), track=document.getElementById("track");
+const slider=document.getElementById("year"), current=document.getElementById("current");
+const prev=document.getElementById("prev"), next=document.getElementById("next");
+let years=[],milestones=[],index=0,step=7,pad=0,timer=null,suppressUntil=0,lastArgs="",lastSent=null,lastServerYear=null;
+const clamp=(n)=>Math.max(0,Math.min(years.length-1,n));
+const centerFor=(i)=>i*step;
+function resizeFrame(){send("streamlit:setFrameHeight",{height:Math.ceil(document.body.getBoundingClientRect().height)+8})}
+function mark(){
+  slider.value=String(index);
+  current.textContent=years[index]?.label||"";
+  slider.setAttribute("aria-valuetext",current.textContent);
+  for(const b of track.querySelectorAll(".milestone"))b.setAttribute("aria-current",String(Number(b.dataset.year)===years[index]?.year));
+}
+function scrollToIndex(i){
+  suppressUntil=performance.now()+150;
+  scroller.scrollLeft=centerFor(i);
+}
+function choose(i,sendEvent=true,move=true){
+  if(!years.length)return;
+  index=clamp(i);mark();if(move)scrollToIndex(index);
+  if(sendEvent&&lastSent!==years[index].year){
+    lastSent=years[index].year;
+    send("streamlit:setComponentValue",{value:{year:years[index].year,event:performance.timeOrigin+performance.now()},dataType:"json"});
+  }
+}
+function rebuild(){
+  track.querySelectorAll(".tick,.milestone").forEach(node=>node.remove());
+  pad=scroller.clientWidth/2;
+  step=Math.max(12,scroller.clientWidth/80);
+  track.style.width=(2*pad+step*(years.length-1))+"px";
+  const place=(i)=>pad+i*step;
+  years.forEach((y,i)=>{
+    if(y.year%10!==0&&i!==0&&i!==years.length-1)return;
+    const div=document.createElement("div");div.className="tick"+(y.year%50===0?" major":"");
+    div.style.left=place(i)+"px";
+    if(y.year%50===0||i===0||i===years.length-1){const label=document.createElement("span");label.textContent=y.label;div.append(label)}
+    track.append(div);
+  });
+  let lastTop=-1000,lastBottom=-1000;
+  milestones.forEach(m=>{
+    const i=years.findIndex(y=>y.year===m.year);if(i<0)return;
+    const b=document.createElement("button");b.type="button";b.className="milestone";
+    const p=place(i);
+    if(p-lastTop<112&&p-lastBottom>=112){b.classList.add("bottom");lastBottom=p;}
+    else if(p-lastTop<112&&p-lastBottom<112){
+      // Tight clusters keep their notches and have an accessible compact button.
+      b.classList.add("bottom"); b.style.width="58px"; b.textContent=m.label;
+      b.title=m.title;lastBottom=p;
+    }else{lastTop=p;}
+    if(!b.textContent)b.textContent=m.label+" · "+m.title;
+    b.dataset.year=String(m.year);b.style.left=p+"px";
+    b.setAttribute("aria-label",m.label+" — "+m.title);
+    b.addEventListener("click",()=>choose(i));track.append(b);
+  });
+  scrollToIndex(index);mark();resizeFrame();
+}
+slider.addEventListener("input",()=>choose(Number(slider.value),false));
+slider.addEventListener("change",()=>choose(Number(slider.value)));
+prev.addEventListener("click",()=>choose(index-1));
+next.addEventListener("click",()=>choose(index+1));
+scroller.addEventListener("scroll",()=>{
+  if(performance.now()<suppressUntil||!years.length)return;
+  clearTimeout(timer);
+  index=clamp(Math.round(scroller.scrollLeft/step));mark();
+  timer=setTimeout(()=>choose(index,true,false),220);
+},{passive:true});
+scroller.addEventListener("keydown",event=>{
+  if(event.target!==scroller)return;
+  const d={ArrowLeft:-1,ArrowRight:1,PageUp:-10,PageDown:10};
+  if(event.key in d){event.preventDefault();choose(index+d[event.key]);}
+  if(event.key==="Home"||event.key==="End"){event.preventDefault();choose(event.key==="Home"?0:years.length-1);}
+});
+window.addEventListener("message",event=>{
+  if(event.source!==parent||event.data?.type!=="streamlit:render")return;
+  const a=event.data.args;
+  document.documentElement.lang=a.locale||"en";
+  document.documentElement.dir=["ar","he","fa","ur","ps"].includes(a.locale)?"rtl":"ltr";
+  document.getElementById("title").textContent=a.title;
+  slider.setAttribute("aria-label",a.title);scroller.setAttribute("aria-label",a.title);
+  prev.setAttribute("aria-label",a.previous);next.setAttribute("aria-label",a.following);
+  let newArgs=JSON.stringify([a.years,a.milestones]);
+  let selected=a.years.findIndex(y=>y.year===a.selected);
+  if(newArgs!==lastArgs){
+    lastArgs=newArgs;years=a.years;milestones=a.milestones;index=clamp(selected);lastSent=years[index].year;lastServerYear=a.selected;
+    slider.min="0";slider.max=String(years.length-1);rebuild();
+  }else if(selected>=0){
+    // Ignore an old server render while a user scroll selection is in flight.
+    // A new server selection (e.g. choosing a book) is allowed to move the strip.
+    if(a.selected!==lastServerYear){
+      lastServerYear=a.selected;
+      if(selected!==index)choose(selected,false,true);
+      lastSent=a.selected;
+    }
+  }
+  resizeFrame();
+});
+new ResizeObserver(()=>{if(years.length)rebuild();else resizeFrame()}).observe(scroller);
+send("streamlit:componentReady",{apiVersion:1});
+resizeFrame();
+</script>
+</html>
