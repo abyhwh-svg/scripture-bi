@@ -1,0 +1,526 @@
+[
+  {
+    "id": "spirit",
+    "title": "Spirit life before humanity",
+    "period": "Before human life",
+    "section": "Hebrew Scriptures",
+    "kind": "Scripture and Witness understanding",
+    "description": "Job describes heavenly sons of God rejoicing when the earth was founded. Jehovah’s Witnesses understand the firstborn Son as existing before human life.",
+    "refs": [
+      [
+        "Job",
+        38,
+        "4–7"
+      ],
+      [
+        "Colossians",
+        1,
+        "15–17"
+      ],
+      [
+        "John",
+        1,
+        "1–3"
+      ]
+    ],
+    "asset": "assets/study/originals/64-the-word-spirit-son-and-jesus-christ.webp",
+    "primary": [
+      "Human Start"
+    ],
+    "secondary": [
+      "Book study",
+      "John"
+    ]
+  },
+  {
+    "id": "creation",
+    "title": "Creation and human purpose",
+    "period": "Human beginning",
+    "section": "Hebrew Scriptures",
+    "kind": "Scriptural account",
+    "description": "Genesis describes humans made in God’s image, with the responsibility to care for the earth. God’s original purpose frames the rest of the Bible.",
+    "refs": [
+      [
+        "Genesis",
+        1,
+        "26–28"
+      ],
+      [
+        "Genesis",
+        2,
+        "7–17"
+      ],
+      [
+        "Psalms",
+        115,
+        "16"
+      ]
+    ],
+    "asset": "assets/study/originals/01-adam-s-response-and-responsibility.webp",
+    "primary": [
+      "Human Start"
+    ]
+  },
+  {
+    "id": "rebellion",
+    "title": "Rebellion and promised offspring",
+    "period": "Eden",
+    "section": "Hebrew Scriptures",
+    "kind": "Scriptural account",
+    "description": "The serpent’s deception and Adam’s disobedience introduce sin and death. Genesis 3:15 introduces a promise concerning the woman’s offspring; Revelation identifies the original serpent as Satan.",
+    "refs": [
+      [
+        "Genesis",
+        3,
+        "1–15"
+      ],
+      [
+        "Romans",
+        5,
+        "12"
+      ],
+      [
+        "Revelation",
+        12,
+        "9"
+      ]
+    ],
+    "asset": "assets/prophecy/Woman.jpg",
+    "primary": [
+      "Prophecy",
+      "Woman"
+    ],
+    "secondary": [
+      "Human Start"
+    ]
+  },
+  {
+    "id": "flood",
+    "title": "Noah and the Flood",
+    "period": "Early human history",
+    "section": "Hebrew Scriptures",
+    "kind": "Scriptural account",
+    "description": "Genesis describes the Flood, Noah’s faith and the covenant after the Flood. The account continues the story of God’s purpose for the earth.",
+    "refs": [
+      [
+        "Genesis",
+        6,
+        "9–22"
+      ],
+      [
+        "Genesis",
+        9,
+        "8–17"
+      ],
+      [
+        "Hebrews",
+        11,
+        "7"
+      ]
+    ],
+    "asset": "assets/study/originals/10-noah-s-ark-construction-and-dimensions.webp",
+    "primary": [
+      "Human Start"
+    ],
+    "secondary": [
+      "Book study",
+      "Genesis"
+    ]
+  },
+  {
+    "id": "promise",
+    "title": "Abraham and the promise",
+    "period": "Patriarchs",
+    "section": "Hebrew Scriptures",
+    "kind": "Scriptural account",
+    "description": "Jehovah promises that all nations will be blessed through Abraham’s offspring. The promise continues through Isaac, Jacob and Judah; Paul connects it with Christ.",
+    "refs": [
+      [
+        "Genesis",
+        22,
+        "15–18"
+      ],
+      [
+        "Genesis",
+        49,
+        "10"
+      ],
+      [
+        "Galatians",
+        3,
+        "16"
+      ]
+    ],
+    "asset": "assets/study/originals/50-judah-family-and-leadership.webp",
+    "primary": [
+      "Book study",
+      "Genesis"
+    ],
+    "secondary": [
+      "Messianic lineage and people"
+    ]
+  },
+  {
+    "id": "law",
+    "title": "Moses and the Law",
+    "period": "Exodus and covenant",
+    "section": "Hebrew Scriptures",
+    "kind": "Scriptural account",
+    "description": "Israel is delivered from Egypt and receives the Law covenant. Galatians connects the Law’s role with the coming of Christ.",
+    "refs": [
+      [
+        "Exodus",
+        19,
+        "3–8"
+      ],
+      [
+        "Exodus",
+        20,
+        "1–17"
+      ],
+      [
+        "Galatians",
+        3,
+        "24"
+      ]
+    ],
+    "asset": "assets/study/originals/15-moses-hebrew-origins-and-egyptian-education.webp",
+    "primary": [
+      "Book study",
+      "Exodus"
+    ],
+    "secondary": [
+      "Book study",
+      "Galatians"
+    ]
+  },
+  {
+    "id": "david",
+    "title": "David and the kingdom promise",
+    "period": "Israel’s kings",
+    "section": "Hebrew Scriptures",
+    "kind": "Scriptural account",
+    "description": "Jehovah promises David an enduring royal line. The angel’s message to Mary connects Jesus with David’s throne, linking the Testaments.",
+    "refs": [
+      [
+        "2 Samuel",
+        7,
+        "12–16"
+      ],
+      [
+        "1 Chronicles",
+        29,
+        "23"
+      ],
+      [
+        "Luke",
+        1,
+        "32–33"
+      ]
+    ],
+    "asset": "assets/study/kings-marriages-and-power-struggles.webp",
+    "primary": [
+      "Kingdoms and royal history"
+    ],
+    "secondary": [
+      "Book study",
+      "2 Samuel"
+    ]
+  },
+  {
+    "id": "exile",
+    "title": "Jerusalem falls to Babylon",
+    "period": "Babylonian exile",
+    "section": "Hebrew Scriptures",
+    "kind": "Chronology differs",
+    "description": "The biblical account describes Jerusalem’s destruction after Judah’s rebellion. Witness chronology dates it to 607 BCE; conventional historical chronology dates it to 587/586 BCE.",
+    "refs": [
+      [
+        "2 Kings",
+        24,
+        "10–20"
+      ],
+      [
+        "2 Kings",
+        25,
+        "1–10"
+      ],
+      [
+        "Daniel",
+        9,
+        "1–2"
+      ]
+    ],
+    "asset": "assets/prophecy/Babylon.jpg",
+    "primary": [
+      "Prophecy",
+      "Babylon"
+    ],
+    "secondary": [
+      "Book study",
+      "2 Kings"
+    ]
+  },
+  {
+    "id": "return",
+    "title": "Cyrus and the return",
+    "period": "Persian period",
+    "section": "Hebrew Scriptures",
+    "kind": "Scripture and documented history",
+    "description": "Isaiah names Cyrus in connection with restoration; Ezra records the decree that allowed the rebuilding of Jehovah’s house. Babylon’s fall to Cyrus in 539 BCE is a historical anchor.",
+    "refs": [
+      [
+        "Isaiah",
+        44,
+        "27–28"
+      ],
+      [
+        "Isaiah",
+        45,
+        "1–3"
+      ],
+      [
+        "Ezra",
+        1,
+        "1–4"
+      ]
+    ],
+    "asset": "assets/archaeology/pasargadae.webp",
+    "primary": [
+      "Book study",
+      "Isaiah"
+    ],
+    "secondary": [
+      "Archaeology"
+    ]
+  },
+  {
+    "id": "greece",
+    "title": "Alexander and successor kingdoms",
+    "period": "Hellenistic period",
+    "section": "Historical context",
+    "kind": "Scripture and documented history",
+    "description": "Daniel 8 identifies the ram with Media-Persia and the goat with Greece. The successor kingdoms provide historical context for additional writings that are outside the 66-book canon used here.",
+    "refs": [
+      [
+        "Daniel",
+        8,
+        "20–22"
+      ],
+      [
+        "Daniel",
+        11,
+        "3–4"
+      ]
+    ],
+    "asset": "assets/prophecy/Alexander.jpg",
+    "primary": [
+      "Prophecy",
+      "Alexander"
+    ],
+    "secondary": [
+      "Comparative canon",
+      "Jewish"
+    ]
+  },
+  {
+    "id": "messiah",
+    "title": "Jesus the promised Messiah",
+    "period": "Gospel accounts",
+    "section": "Christian Greek Scriptures",
+    "kind": "Scriptural account",
+    "description": "The Gospel accounts identify Jesus as the promised Messiah, a descendant of Abraham and David. John describes the Word becoming flesh.",
+    "refs": [
+      [
+        "Matthew",
+        1,
+        "1"
+      ],
+      [
+        "Luke",
+        1,
+        "30–33"
+      ],
+      [
+        "John",
+        1,
+        "14"
+      ]
+    ],
+    "asset": "assets/prophecy/Messiah.jpg",
+    "primary": [
+      "Prophecy",
+      "Messiah"
+    ],
+    "secondary": [
+      "Book study",
+      "John"
+    ]
+  },
+  {
+    "id": "ransom",
+    "title": "Ransom and resurrection",
+    "period": "Jesus’ death and resurrection",
+    "section": "Christian Greek Scriptures",
+    "kind": "Scriptural account",
+    "description": "Jesus gives his life as a ransom. Paul contrasts Adam and Christ, calling Christ the last Adam; his resurrection is central to the Christian hope.",
+    "refs": [
+      [
+        "Matthew",
+        20,
+        "28"
+      ],
+      [
+        "Romans",
+        5,
+        "18–19"
+      ],
+      [
+        "1 Corinthians",
+        15,
+        "21–22, 45"
+      ]
+    ],
+    "asset": "assets/study/originals/56-authority-integrity-and-the-ransom.webp",
+    "primary": [
+      "Book study",
+      "1 Corinthians"
+    ],
+    "secondary": [
+      "Prophecy",
+      "Messiah"
+    ]
+  },
+  {
+    "id": "congregation",
+    "title": "Christian congregation",
+    "period": "First century CE",
+    "section": "Christian Greek Scriptures",
+    "kind": "Scriptural account",
+    "description": "Acts describes holy spirit at Pentecost and the spread of the Christian message. Jesus commissions his disciples to teach people of all nations.",
+    "refs": [
+      [
+        "Acts",
+        2,
+        "1–4"
+      ],
+      [
+        "Acts",
+        1,
+        "8"
+      ],
+      [
+        "Matthew",
+        28,
+        "19–20"
+      ]
+    ],
+    "asset": "assets/study/originals/88-jewish-roots-of-the-christian-greek-scriptures.webp",
+    "primary": [
+      "Book study",
+      "Acts"
+    ],
+    "secondary": [
+      "Comparative canon",
+      "Jewish"
+    ]
+  },
+  {
+    "id": "apostasy",
+    "title": "Apostasy foretold",
+    "period": "After the apostles",
+    "section": "Christian Greek Scriptures",
+    "kind": "Scriptural warning",
+    "description": "The Christian Greek Scriptures warn of apostasy and distorted teaching. The warnings invite readers to examine the Scriptures rather than rely on human traditions.",
+    "refs": [
+      [
+        "Acts",
+        20,
+        "29–30"
+      ],
+      [
+        "2 Thessalonians",
+        2,
+        "2–3"
+      ],
+      [
+        "2 Peter",
+        3,
+        "16"
+      ]
+    ],
+    "asset": "assets/study/originals/06-apostasy-and-rebellion.webp",
+    "primary": [
+      "Prophecy",
+      "1914"
+    ],
+    "secondary": [
+      "Book study",
+      "2 Thessalonians"
+    ]
+  },
+  {
+    "id": "kingdom",
+    "title": "1914 and Kingdom interpretation",
+    "period": "1914 CE",
+    "section": "Later history",
+    "kind": "Jehovah’s Witness interpretation",
+    "description": "Jehovah’s Witnesses understand the appointed times to have ended in 1914. The separate historical study documents the Photo-Drama of Creation and the year’s world events; these are distinct from the prophetic interpretation.",
+    "refs": [
+      [
+        "Daniel",
+        4,
+        "25–26"
+      ],
+      [
+        "Luke",
+        21,
+        "24"
+      ],
+      [
+        "Revelation",
+        12,
+        "10"
+      ]
+    ],
+    "asset": "assets/study/originals/80-human-kingdoms-and-pure-worship.webp",
+    "primary": [
+      "Prophecy",
+      "1914"
+    ]
+  },
+  {
+    "id": "restoration",
+    "title": "Kingdom and restored earth",
+    "period": "Future hope",
+    "section": "Christian Greek Scriptures",
+    "kind": "Scriptural promise",
+    "description": "Daniel describes God’s enduring Kingdom. Revelation promises the removal of death and suffering. First Corinthians describes Christ handing the Kingdom back to his God and Father after overcoming death.",
+    "refs": [
+      [
+        "Daniel",
+        2,
+        "44"
+      ],
+      [
+        "Revelation",
+        21,
+        "3–4"
+      ],
+      [
+        "1 Corinthians",
+        15,
+        "24–28"
+      ]
+    ],
+    "asset": "assets/prophecy/Future.jpg",
+    "primary": [
+      "Prophecy",
+      "Future"
+    ],
+    "secondary": [
+      "Book study",
+      "1 Corinthians"
+    ]
+  }
+]

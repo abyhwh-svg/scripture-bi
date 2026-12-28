@@ -126,7 +126,8 @@ books["testament"] = books["Scripture Division"].map({"Hebrew Scriptures":"Old T
 
 st.title(t("Scripture"))
 st.caption(t("Explore scripture, geography and physical evidence • approximate historical coordinates"))
-areas = ["Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Human Start"]
+from bible_message_timeline import timeline_panel, translator as timeline_translate
+areas = ["Book study", "Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Human Start"]
 page = st.session_state.get("atlas_page","Atlas")
 navigation = [
     ("BIBLE PROPHECY", "Prophecy"),
@@ -142,8 +143,19 @@ if page != "Atlas":
     if st.button(t("← Return to Bible atlas")):
         st.session_state.atlas_page="Atlas"
         st.rerun()
-    workspace = st.selectbox(t("Choose research area"), areas, index=areas.index(page), format_func=t)
-    if workspace == "Archaeology":
+    current_locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
+    workspace_label = timeline_translate(current_locale, t)
+    if st.session_state.get("atlas_workspace") != page:
+        st.session_state["atlas_workspace"] = page
+    def _remember_workspace():
+        st.session_state.atlas_page = st.session_state["atlas_workspace"]
+    workspace = st.selectbox(t("Choose research area"), areas, format_func=workspace_label,
+                             key="atlas_workspace", on_change=_remember_workspace)
+    if workspace == "Book study":
+        from book_study import book_study
+        st.header(workspace_label("Book study"))
+        book_study(books, key="timeline_book_study", default=st.session_state.get("timeline_target_book", "Genesis"))
+    elif workspace == "Archaeology":
         from archaeology import load_evidence, research_panel
         evidence = load_evidence(ROOT)
         from archaeology_photos import photo_archive
@@ -181,9 +193,11 @@ if page != "Atlas":
     st.stop()
 with st.expander(t("More research workspaces")):
     for area in areas:
-        if st.button(t(area),key="nav_"+area):
+        if st.button(timeline_translate(st.query_params.get("lang", st.session_state.get("ns_network_language", "en")), t)(area),key="nav_"+area):
             st.session_state.atlas_page=area
             st.rerun()
+
+timeline_panel()
 
 a,b,c,d = st.columns(4)
 a.metric(t("Bible books"), len(books))
