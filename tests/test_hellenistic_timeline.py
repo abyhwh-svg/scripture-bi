@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 from hellenistic_timeline import (YEARS, MILESTONES, writings, locale_catalog, active_writings,
-    composition_markers, midpoint, schematic_regions, figure_for_year, year_label, translator)
+    composition_markers, midpoint, schematic_regions, figure_for_year, year_label, translator, required_translation_keys, translation_complete)
 ROOT=Path(__file__).resolve().parents[1]
 
 class HellenisticTests(unittest.TestCase):
@@ -61,9 +61,20 @@ class HellenisticTests(unittest.TestCase):
         self.assertEqual(set(data),set(expected))
         key="Alexander and the additional writings"
         self.assertEqual(sum(key in labels for labels in data.values()),67)
-        for code in ("es","pt","ja","zh","zh-Hant","he","ar"):
+        for code in ("es","pt","ja","zh","zh-Hant","he","ar","ru","el"):
             self.assertNotEqual(data[code][key],key)
             self.assertTrue(all(r["name"] in data[code] for r in writings()))
+        self.assertEqual(sum(translation_complete(code) for code in expected),3)
+        for code in ("ru","el"):
+            self.assertEqual(set(data[code]),required_translation_keys())
+            self.assertTrue(translation_complete(code))
+            self.assertTrue(all(data[code][key].strip() for key in required_translation_keys()))
+            tr=translator(code)
+            for r in writings():
+                for field in ("name","context","author","manuscripts","traditions"):
+                    self.assertNotEqual(tr(r[field]),r[field])
+            self.assertNotEqual(tr("Maccabean revolt"),"Maccabean revolt")
+        self.assertFalse(translation_complete("es"))
         component=(ROOT/"hellenistic_timeline_component"/"index.html").read_text()
         self.assertIn('scroller.addEventListener("scroll"',component)
         self.assertIn("streamlit:setComponentValue",component)
@@ -81,6 +92,14 @@ class HellenisticTests(unittest.TestCase):
         fig2,_=figure_for_year(-323,lambda t:t,view="world")
         self.assertFalse(any(t.name=="Composition locations" for t in fig2.data))
         self.assertEqual(fig2.layout.geo.projection.type,"natural earth")
+        for locale in ("ru","el"):
+            tr=translator(locale)
+            localized,_=figure_for_year(-301,tr,locale)
+            self.assertIn(tr("Seleucus"),{trace.name for trace in localized.data})
+            localized,_=figure_for_year(-180,tr,locale)
+            marker=next(trace for trace in localized.data if trace.name==tr("Composition locations"))
+            self.assertIn(tr("Sirach"),marker.text[0])
+            self.assertIn(tr("Jerusalem"),marker.text[0])
 
     @unittest.skipUnless(importlib.util.find_spec("streamlit") and importlib.util.find_spec("plotly"),"Runtime not installed")
     def test_streamlit_panel_book_selection_moves_date(self):

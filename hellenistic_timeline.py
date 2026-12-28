@@ -38,6 +38,70 @@ def writings():
 def locale_catalog():
     return json.loads((ROOT / "hellenistic_translations.json").read_text(encoding="utf-8"))
 
+# Every authored UI string and catalog field included in this study.
+REQUIRED_UI_LABELS = (
+    "Alexander and the additional writings",
+    "Writings in this period",
+    "All additional writings",
+    "Choose a writing",
+    "Writer",
+    "Writing location",
+    "Unknown or disputed",
+    "World map",
+    "Regional map",
+    "Load source boundaries",
+    "Choose a year",
+    "Year",
+    "Composition locations",
+    "Undated",
+    "Explore the timeline",
+    "Historical sources",
+    "Language",
+    "Previous",
+    "Next",
+    "Estimated composition window",
+    "Broad disputed research window",
+    "Probable city",
+    "Probable region",
+    "Manuscript evidence",
+    "Traditions",
+    "No dated writings overlap this year.",
+    "○ Composition location unknown; no map pin.",
+    "Historical boundaries are schematic approximations.",
+    "Gold markers show probable composition locations, not narrative settings or manuscript discoveries.",
+    "Map view",
+    "Show original empire comparison",
+    "BCE",
+    "CE",
+    "Translation of this historical study is incomplete in this language.",
+    "Daniel identifies Media-Persia and Greece; the four horns correspond to successor kingdoms in the Witness interpretation.",
+    "Loading historical boundaries",
+    "Historical source unavailable",
+    "Boundaries from the historical Cliopatria dataset; reconstructed, not surveyed.",
+    "No matching source boundaries for this year; showing the schematic overview.",
+    "Existing catalog entry; source review pending.",
+    "Estimated windows are not exact dates; later manuscript evidence is separate. Undated works remain available in the index. These writings are outside the 66-book canon used by Scripture BI; other traditions differ.",
+)
+
+def required_translation_keys():
+    """Include prose, metadata, map legends and source labels, not just titles."""
+    needed = set(REQUIRED_UI_LABELS)
+    needed.update(label for _, title, detail in MILESTONES for label in (title, detail))
+    needed.update(label for label, _ in SOURCES)
+    needed.update(COLORS)
+    for record in writings():
+        needed.update(record[k] for k in ("name", "range_kind", "author", "language",
+                                           "context", "manuscripts", "traditions"))
+        if record["point"]:
+            needed.update(record["point"][k] for k in ("place", "confidence"))
+    return needed
+
+def translation_complete(locale):
+    if locale == "en":
+        return True
+    labels = locale_catalog().get(locale, {})
+    return all(labels.get(key, "").strip() for key in required_translation_keys())
+
 def translator(locale, fallback=lambda text: text):
     from photodrama_locale import translate as pd_translate
     labels = locale_catalog().get(locale, {})
@@ -233,6 +297,8 @@ def hellenistic_panel(key="hellenistic"):
     records=writings()
     by_id={r["id"]:r for r in records}
     st.subheader(tr("Alexander and the additional writings"))
+    if not translation_complete(locale):
+        st.caption(tr("Translation of this historical study is incomplete in this language."))
     st.caption(tr("Daniel 8:20–22") + " · " + tr("Daniel identifies Media-Persia and Greece; the four horns correspond to successor kingdoms in the Witness interpretation."))
     timeline=components.declare_component("hellenistic_timeline",path=str(ROOT/"hellenistic_timeline_component"))
     year_labels={y:yl(y) for y in YEARS}
