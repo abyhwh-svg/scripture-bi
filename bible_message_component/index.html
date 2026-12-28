@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--gold:#e8c98d;--blue:#91c8fa;--neutral:#b8c4ce}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;font-family:system-ui,-apple-system,sans-serif;color:#efeee9}
+.toolbar{display:flex;gap:8px;align-items:center;min-height:40px;margin-bottom:6px}
+.toolbar strong{flex:1}
+button{cursor:pointer;font:inherit;border:1px solid #536c80;background:#203649;color:inherit;border-radius:8px}
+button:focus-visible{outline:2px solid #fff0b9;outline-offset:2px}
+.nav{min-width:40px;height:40px;font-size:1.35rem}
+.nav:disabled{opacity:.35;cursor:default}
+output{color:var(--gold);font-weight:650;font-size:.84rem;text-align:center;max-width:50%;overflow-wrap:anywhere}
+.scroller{direction:ltr;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-color:#c6a369 #152638;border:1px solid #455d70;background:linear-gradient(180deg,#162b3e,#101e2c);border-radius:12px;scrollbar-width:auto}
+.track{display:flex;position:relative;align-items:stretch;width:max-content;min-height:146px;gap:0}
+.track::before{content:"";position:absolute;top:28px;left:0;right:0;height:2px;background:#8293a2}
+.milestone{position:relative;flex:0 0 var(--step,170px);width:var(--step,170px);min-height:145px;text-align:center;border:0;border-radius:0;background:none;padding:43px 8px 10px;line-height:1.23;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;overflow-wrap:anywhere}
+.milestone::before{content:"";position:absolute;top:20px;left:calc(50% - 8px);width:16px;height:16px;border:2px solid var(--tone);border-radius:50%;background:#132536;z-index:2}
+.milestone.hebrew{--tone:var(--gold)}
+.milestone.greek{--tone:var(--blue)}
+.milestone.history{--tone:var(--neutral)}
+.milestone .title{font-size:.88rem;font-weight:650;color:var(--tone);max-width:100%}
+.milestone .period{font-size:.72rem;color:#c4d1db;max-width:100%}
+.milestone:hover{background:#233a4d}
+.milestone[aria-current=true]{background:#314358;box-shadow:inset 0 -3px var(--tone)}
+.milestone[aria-current=true]::before{background:var(--tone);box-shadow:0 0 12px var(--tone)}
+.milestone:focus-visible{outline-offset:-3px}
+input[type=range]{width:100%;accent-color:var(--gold);margin:8px 0 4px;min-height:24px;direction:ltr}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;color:#d4dfe5;font-size:.72rem}
+.legend span::before{content:"";display:inline-block;background:var(--tone);width:8px;height:8px;border-radius:50%;margin-inline-end:5px}
+.legend .hebrew{--tone:var(--gold)}.legend .greek{--tone:var(--blue)}.legend .history{--tone:var(--neutral)}
+@media(max-width:560px){.toolbar{gap:5px}.toolbar strong{font-size:.83rem}.milestone{min-height:150px}.milestone .title{font-size:.82rem}.legend{font-size:.66rem}}
+</style>
+<div class="toolbar"><strong id="header"></strong><button class="nav" type="button" id="prev">‹</button><output id="current" aria-live="polite"></output><button class="nav" type="button" id="next">›</button></div>
+<div class="scroller" id="scroller" role="region" tabindex="0"><div class="track" id="track"></div></div>
+<input type="range" id="slider" min="0" max="0" step="1">
+<div class="legend" id="legend"></div>
+<script>
+const send=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type,...extra},"*");
+const scroller=document.getElementById("scroller"),track=document.getElementById("track"),slider=document.getElementById("slider");
+const prev=document.getElementById("prev"),next=document.getElementById("next"),current=document.getElementById("current"),legend=document.getElementById("legend");
+let items=[],index=0,step=170,pad=0,timer=null,ignoreUntil=0,lastArgs="",lastSent=null,lastServer=null;
+function resizeFrame(){send("streamlit:setFrameHeight",{height:Math.ceil(document.body.getBoundingClientRect().height)+10})}
+const clamp=i=>Math.max(0,Math.min(items.length-1,i));
+function mark(){
+  if(!items.length)return;
+  const item=items[index];
+  slider.value=index;slider.setAttribute("aria-valuetext",item.title+" — "+item.period);
+  current.textContent=item.period;
+  prev.disabled=index===0;next.disabled=index===items.length-1;
+  track.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",String(i===index)));
+}
+function center(i){
+  ignoreUntil=performance.now()+180;
+  scroller.scrollLeft=i*step;
+}
+function select(i,emit=true,move=true){
+  if(!items.length)return;
+  clearTimeout(timer);index=clamp(i);mark();
+  if(move)center(index);
+  if(emit&&lastSent!==items[index].id){
+    lastSent=items[index].id;
+    send("streamlit:setComponentValue",{value:{id:items[index].id,event:performance.timeOrigin+performance.now()},dataType:"json"});
+  }
+}
+function layout(){
+  step=scroller.clientWidth<480?142:174;
+  pad=Math.max(0,(scroller.clientWidth-step)/2);
+  track.style.setProperty("--step",step+"px");
+  track.style.paddingInline=pad+"px";
+  center(index);resizeFrame();
+}
+function build(){
+  track.replaceChildren();legend.replaceChildren();
+  const legends=new Set();
+  items.forEach((m,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="milestone "+m.section;
+    b.dataset.id=m.id;b.dir="auto";b.setAttribute("aria-label",m.title+" — "+m.period);
+    const title=document.createElement("span"),period=document.createElement("span");
+    title.className="title";title.textContent=m.title;period.className="period";period.textContent=m.period;
+    b.append(title,period);b.addEventListener("click",()=>select(i));track.append(b);
+    if(!legends.has(m.section)){legends.add(m.section);const l=document.createElement("span");l.className=m.section;l.textContent=m.sectionLabel;legend.append(l);}
+  });
+  slider.max=String(items.length-1);layout();mark();
+}
+scroller.addEventListener("scroll",()=>{
+  if(performance.now()<ignoreUntil||!items.length)return;
+  clearTimeout(timer);index=clamp(Math.round(scroller.scrollLeft/step));mark();
+  timer=setTimeout(()=>select(index,true,false),180);
+},{passive:true});
+slider.addEventListener("input",()=>select(Number(slider.value),false,true));
+slider.addEventListener("change",()=>select(Number(slider.value)));
+prev.addEventListener("click",()=>select(index-1));
+next.addEventListener("click",()=>select(index+1));
+scroller.addEventListener("keydown",e=>{
+  if(e.target!==scroller)return;
+  if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){
+    e.preventDefault();select(e.key==="Home"?0:e.key==="End"?items.length-1:index+(e.key==="ArrowLeft"?-1:1));
+  }
+});
+window.addEventListener("message",e=>{
+  if(e.source!==parent||e.data?.type!=="streamlit:render")return;
+  const a=e.data.args;document.documentElement.lang=a.locale||"en";
+  document.documentElement.dir=["ar","he","fa","ur","ps"].includes(a.locale)?"rtl":"ltr";
+  // Keep chronological motion left-to-right; direction of milestone text is automatic.
+  document.getElementById("header").textContent=a.title;
+  scroller.setAttribute("aria-label",a.title);slider.setAttribute("aria-label",a.title);
+  prev.setAttribute("aria-label",a.previous);next.setAttribute("aria-label",a.following);
+  const args=JSON.stringify(a.events),chosen=a.events.findIndex(m=>m.id===a.selected);
+  if(args!==lastArgs){lastArgs=args;items=a.events;index=clamp(chosen);lastSent=a.selected;lastServer=a.selected;build();}
+  else if(chosen>=0&&lastServer!==a.selected){lastServer=a.selected;lastSent=a.selected;select(chosen,false,true);}
+  resizeFrame();
+});
+let lastWidth=0;
+new ResizeObserver(()=>{if(scroller.clientWidth!==lastWidth){lastWidth=scroller.clientWidth;if(items.length)layout();}resizeFrame()}).observe(scroller);
+send("streamlit:componentReady",{apiVersion:1});resizeFrame();
+</script>
+</html>
