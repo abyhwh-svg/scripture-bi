@@ -1,0 +1,368 @@
+{
+  "title": "Before humanity — the invisible spirit realm",
+  "intro": "Job depicts the sons of God rejoicing when the earth was founded. In Jehovah’s Witness understanding, this describes angels already in existence before human life.",
+  "intro_refs": [
+    [
+      "Job",
+      38,
+      "4–7"
+    ],
+    [
+      "Colossians",
+      1,
+      "15–17"
+    ]
+  ],
+  "rankTitle": "Heavenly responsibilities",
+  "rankNote": "Jehovah is the uncreated Creator, not an angel. Scripture describes different angelic roles; it does not give a complete organizational chart or specify a relative rank between cherubs and seraphs.",
+  "roles": [
+    {
+      "id": "creator",
+      "title": "Jehovah",
+      "subtitle": "Creator and supreme authority",
+      "description": "God is spirit and the source of creation. The Father is not one of the created heavenly beings.",
+      "refs": [
+        [
+          "John",
+          4,
+          "24"
+        ],
+        [
+          "Psalms",
+          90,
+          "2"
+        ],
+        [
+          "Revelation",
+          4,
+          "11"
+        ]
+      ]
+    },
+    {
+      "id": "son",
+      "title": "The Word / Michael",
+      "subtitle": "Chief angel — Witness interpretation",
+      "description": "Jehovah’s Witnesses identify the prehuman Son with Michael, the archangel. The Bible names Michael and describes Jesus’ heavenly authority; identifying them is an interpretation of the related passages.",
+      "refs": [
+        [
+          "Colossians",
+          1,
+          "15–17"
+        ],
+        [
+          "Jude",
+          1,
+          "9"
+        ],
+        [
+          "1 Thessalonians",
+          4,
+          "16"
+        ],
+        [
+          "Revelation",
+          12,
+          "7–9"
+        ]
+      ]
+    },
+    {
+      "id": "seraph",
+      "title": "Seraphs",
+      "subtitle": "High-ranking service near Jehovah’s throne",
+      "description": "Isaiah’s vision portrays seraphs praising Jehovah and serving near his throne.",
+      "refs": [
+        [
+          "Isaiah",
+          6,
+          "1–7"
+        ]
+      ]
+    },
+    {
+      "id": "cherub",
+      "title": "Cherubs",
+      "subtitle": "High-ranking special duties and guardianship",
+      "description": "Genesis describes cherubs guarding the way to the tree of life. Ezekiel portrays them in visions associated with God’s glory.",
+      "refs": [
+        [
+          "Genesis",
+          3,
+          "24"
+        ],
+        [
+          "Ezekiel",
+          10,
+          "1–20"
+        ]
+      ]
+    },
+    {
+      "id": "angel",
+      "title": "Angels and messengers",
+      "subtitle": "Ministering spirits",
+      "description": "Angels serve God’s purposes. Gabriel, for example, delivered the message to Mary about Jesus.",
+      "refs": [
+        [
+          "Hebrews",
+          1,
+          "7, 14"
+        ],
+        [
+          "Luke",
+          1,
+          "26–38"
+        ]
+      ]
+    }
+  ],
+  "comparisonTitle": "Two spirit-world connections — rebellion and restoration",
+  "comparisonNote": "Select each illustration to see the next part of the account. The colors and images are symbolic, not depictions of actual spirit bodies. The serpent transition represents Satan’s deception through the serpent, not a claim that he literally became a snake.",
+  "paths": [
+    {
+      "id": "red",
+      "title": "Rebellion",
+      "stages": [
+        {
+          "title": "A rebellious spirit creature",
+          "description": "Jehovah’s Witnesses understand Satan as a spirit creature who chose to oppose Jehovah. Angels have the ability to make moral choices.",
+          "refs": [
+            [
+              "John",
+              8,
+              "44"
+            ],
+            [
+              "Jude",
+              1,
+              "6"
+            ]
+          ],
+          "action": "Reveal the serpent"
+        },
+        {
+          "title": "The serpent deceives Eve",
+          "description": "Genesis describes the serpent’s deception. Revelation identifies the original serpent as Satan. Adam made his own choice to disobey; sin and death spread to humanity.",
+          "refs": [
+            [
+              "Genesis",
+              3,
+              "1–7, 15"
+            ],
+            [
+              "Revelation",
+              12,
+              "9"
+            ],
+            [
+              "Romans",
+              5,
+              "12"
+            ]
+          ],
+          "action": "Return to the spirit illustration"
+        }
+      ]
+    },
+    {
+      "id": "teal",
+      "title": "Faithful obedience",
+      "stages": [
+        {
+          "title": "The prehuman Son — the Word",
+          "description": "John describes the Word with God before creation. Witnesses understand this to refer to Jehovah’s firstborn Son, who willingly took a human life.",
+          "refs": [
+            [
+              "John",
+              1,
+              "1–3"
+            ],
+            [
+              "Colossians",
+              1,
+              "15–17"
+            ],
+            [
+              "Philippians",
+              2,
+              "5–7"
+            ]
+          ],
+          "action": "Reveal Jesus as a human"
+        },
+        {
+          "title": "Christ — the last Adam",
+          "description": "The Word became flesh. Jesus gave his perfect human life as a corresponding ransom for what Adam lost. He was then raised in the spirit, opening the way for resurrection.",
+          "refs": [
+            [
+              "John",
+              1,
+              "14"
+            ],
+            [
+              "1 Timothy",
+              2,
+              "5–6"
+            ],
+            [
+              "1 Corinthians",
+              15,
+              "45"
+            ],
+            [
+              "1 Peter",
+              3,
+              "18"
+            ]
+          ],
+          "action": "Return to the spirit illustration"
+        }
+      ]
+    }
+  ],
+  "ransomTitle": "Why a corresponding ransom?",
+  "ransomIntro": "The central comparison is between two human lives. The Son's prehuman existence is part of the Witness understanding, but the Bible does not say that the ransom required a spirit creature merely because Satan was a spirit creature.",
+  "ransom": [
+    {
+      "id": "adam",
+      "title": "First Adam",
+      "subtitle": "Disobedience",
+      "description": "Adam disobeyed and lost perfect human life. His descendants inherited sin and death.",
+      "refs": [
+        [
+          "Genesis",
+          3,
+          "17–19"
+        ],
+        [
+          "Romans",
+          5,
+          "12, 19"
+        ],
+        [
+          "1 Corinthians",
+          15,
+          "21–22"
+        ]
+      ]
+    },
+    {
+      "id": "christ",
+      "title": "Last Adam — Jesus Christ",
+      "subtitle": "Obedience and ransom",
+      "description": "Jesus remained obedient and gave his perfect human life. Through his sacrifice, reconciliation with God and resurrection become possible.",
+      "refs": [
+        [
+          "Romans",
+          5,
+          "18–19"
+        ],
+        [
+          "1 Timothy",
+          2,
+          "5–6"
+        ],
+        [
+          "2 Corinthians",
+          5,
+          "18–20"
+        ]
+      ]
+    }
+  ],
+  "reconcile": "God reconciles people to himself through Christ; the Christian message calls people to accept that reconciliation. — 2 Corinthians 5:18–20.",
+  "authorityTitle": "The end — Kingdom authority returned to Jehovah",
+  "authorityIntro": "Follow the order Paul describes in 1 Corinthians 15:20–28. These are scriptural promises and the Witness understanding of their fulfillment, not dated historical events.",
+  "authority": [
+    {
+      "id": "raised",
+      "title": "Christ raised",
+      "description": "Christ is raised from death as the firstfruits. Resurrection through him reverses the consequence of Adam’s sin.",
+      "refs": [
+        [
+          "1 Corinthians",
+          15,
+          "20–23"
+        ]
+      ]
+    },
+    {
+      "id": "reign",
+      "title": "Christ rules",
+      "description": "Christ exercises delegated kingly authority until the enemies of God’s purpose are subjected.",
+      "refs": [
+        [
+          "1 Corinthians",
+          15,
+          "25, 27"
+        ],
+        [
+          "Matthew",
+          28,
+          "18"
+        ]
+      ]
+    },
+    {
+      "id": "death",
+      "title": "Death overcome",
+      "description": "Paul describes death as the last enemy to be eliminated. Witnesses connect this with restored human life.",
+      "refs": [
+        [
+          "1 Corinthians",
+          15,
+          "26"
+        ],
+        [
+          "Revelation",
+          21,
+          "3–4"
+        ]
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Kingdom handed back",
+      "description": "Christ hands the Kingdom to his God and Father. The Son subjects himself to the One who gave him authority, so that God’s supremacy is fully acknowledged.",
+      "refs": [
+        [
+          "1 Corinthians",
+          15,
+          "24, 27–28"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Angelic ranks and responsibilities",
+      "https://www.jw.org/en/bible-teachings/questions/what-are-angels/"
+    ],
+    [
+      "Michael and the heavenly organization",
+      "https://www.jw.org/en/library/magazines/watchtower-no5-2017-september/truth-about-angels/"
+    ],
+    [
+      "Satan and the serpent",
+      "https://www.jw.org/en/library/books/Reasoning-From-the-Scriptures/Satan-the-Devil/"
+    ],
+    [
+      "The corresponding ransom — study notes",
+      "https://wol.jw.org/en/wol/d/r1/lp-e/1001070792"
+    ],
+    [
+      "1 Corinthians 15 — resurrection and Kingdom",
+      "https://www.jw.org/en/library/bible/study-bible/books/1-corinthians/15/"
+    ]
+  ],
+  "labels": [
+    "Explore the comparison",
+    "Follow the sequence",
+    "Read Scripture",
+    "Original symbolic illustration",
+    "Official study sources",
+    "Bible chapter links open the English study edition.",
+    "Translation of the new Human Start study is incomplete in this language."
+  ]
+}
