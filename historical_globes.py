@@ -24,7 +24,7 @@ SUCCESSOR_FOCUS = {
 }
 
 
-def alexander_panel():
+def _legacy_alexander_panel():
     st.subheader("Alexander and the successor kingdoms")
     era = st.radio("Historical territory layer", [UNITED_EMPIRE, SUCCESSOR_KINGDOMS],
                    horizontal=True, key="alexander_era")
@@ -100,3 +100,14 @@ def alexander_panel():
     with st.expander("Additional writings and historical context"):
         from additional_writings import additional_map
         additional_map()
+
+
+def alexander_panel():
+    """Primary synchronized chronology; retain the previous atlas as an optional view."""
+    from network_language import translate
+    from hellenistic_timeline import hellenistic_panel, translator
+    locale=st.query_params.get("lang",st.session_state.get("ns_network_language","en"))
+    tr=translator(locale,translate)
+    hellenistic_panel("alexander_chronology")
+    if st.toggle(tr("Show original empire comparison"),value=False,key="alexander_legacy_overview"):
+        _legacy_alexander_panel()
