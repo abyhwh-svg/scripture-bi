@@ -139,6 +139,8 @@ def _refresh_atlas_study(name, data_paths):
         module._loaded_source_revision = revision
     return module
 
+_refresh_atlas_study("hellenistic_timeline",
+                     ("hellenistic_writings.json", "hellenistic_translations.json"))
 _refresh_atlas_study("bible_message_timeline",
                      ("bible_message_milestones.json", "bible_message_translations.json"))
 from bible_message_timeline import timeline_panel, translator as timeline_translate
