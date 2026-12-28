@@ -1,0 +1,98 @@
+"""Historical chronology, uncertainty, and interaction integration tests."""
+import ast
+import importlib.util
+from pathlib import Path
+import unittest
+
+from hellenistic_timeline import (YEARS, MILESTONES, writings, locale_catalog, active_writings,
+    composition_markers, midpoint, schematic_regions, figure_for_year, year_label, translator)
+ROOT=Path(__file__).resolve().parents[1]
+
+class HellenisticTests(unittest.TestCase):
+    def test_no_year_zero_and_ordering(self):
+        self.assertEqual(YEARS[0],-400)
+        self.assertEqual(YEARS[-1],300)
+        self.assertNotIn(0,YEARS)
+        self.assertEqual(sorted(m[0] for m in MILESTONES),[m[0] for m in MILESTONES])
+        with self.assertRaises(ValueError):
+            year_label(0)
+
+    def test_catalog_includes_all_comparative_records(self):
+        import csv
+        with (ROOT/"canon.csv").open(encoding="utf-8") as source:
+            names={r["Writing"] for r in csv.DictReader(source)}
+        self.assertEqual(names,{r["name"] for r in writings()})
+        self.assertEqual(len(writings()),26)
+        self.assertEqual(len({r["id"] for r in writings()}),26)
+        for r in writings():
+            if r["start"] is None:
+                self.assertIsNone(r["end"]);self.assertIsNone(r["point"])
+            else:
+                self.assertLessEqual(r["start"],r["end"])
+                self.assertIn(midpoint(r),YEARS)
+
+    def test_dates_constrain_composition_markers(self):
+        def names(year):
+            return {r["name"] for group in composition_markers(year).values() for r in group}
+        self.assertEqual(names(-180),{"Sirach"})
+        self.assertEqual(names(-100),{"1 Maccabees","Wisdom of Solomon","3 Maccabees"})
+        self.assertEqual(names(-323),set())
+        self.assertNotIn("2 Maccabees",names(-100))
+        self.assertNotIn("Tobit",names(-180))
+        self.assertIn("Tobit",{r["name"] for r in active_writings(-180)})
+        self.assertNotIn("1 Meqabyan",{r["name"] for r in active_writings(100)})
+
+    def test_changing_political_regions(self):
+        names=lambda year:{n for n,_ in schematic_regions(year)}
+        self.assertEqual(names(-323),{"Alexander's empire"})
+        self.assertEqual(names(-315),{"Contested successor territories"})
+        self.assertEqual(names(-301),{"Cassander","Lysimachus","Seleucus","Ptolemy"})
+        self.assertNotIn("Lysimachus",names(-200))
+        self.assertIn("Hasmonean Judea",names(-120))
+        self.assertNotIn("Hasmonean Judea",names(-60))
+        self.assertNotIn("Ptolemaic Egypt",names(-30))
+        self.assertIn("Roman rule",names(70))
+
+    def test_locale_inventory_and_component(self):
+        tree=ast.parse((ROOT/"network_language.py").read_text())
+        expected=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
+            and any(getattr(t,"id",None)=="LANGUAGES" for t in n.targets))
+        data=locale_catalog()
+        self.assertEqual(set(data),set(expected))
+        key="Alexander and the additional writings"
+        self.assertEqual(sum(key in labels for labels in data.values()),67)
+        for code in ("es","pt","ja","zh","zh-Hant","he","ar"):
+            self.assertNotEqual(data[code][key],key)
+            self.assertTrue(all(r["name"] in data[code] for r in writings()))
+        component=(ROOT/"hellenistic_timeline_component"/"index.html").read_text()
+        self.assertIn('scroller.addEventListener("scroll"',component)
+        self.assertIn("streamlit:setComponentValue",component)
+        self.assertIn("aria-valuetext",component)
+        self.assertIn("hellenistic_panel", (ROOT/"historical_globes.py").read_text())
+        self.assertIn("hellenistic_panel", (ROOT/"additional_writings.py").read_text())
+
+    @unittest.skipUnless(importlib.util.find_spec("plotly"),"Plotly not installed")
+    def test_plotly_map_builds_and_has_relevant_markers(self):
+        fig,mode=figure_for_year(-180,lambda t:t)
+        self.assertEqual(mode,"schematic")
+        marks=[t for t in fig.data if t.name=="Composition locations"]
+        self.assertEqual(len(marks),1)
+        self.assertIn("Sirach",marks[0].text[0])
+        fig2,_=figure_for_year(-323,lambda t:t,view="world")
+        self.assertFalse(any(t.name=="Composition locations" for t in fig2.data))
+        self.assertEqual(fig2.layout.geo.projection.type,"natural earth")
+
+    @unittest.skipUnless(importlib.util.find_spec("streamlit") and importlib.util.find_spec("plotly"),"Runtime not installed")
+    def test_streamlit_panel_book_selection_moves_date(self):
+        from streamlit.testing.v1 import AppTest
+        app=AppTest.from_string("from hellenistic_timeline import hellenistic_panel\nhellenistic_panel('test')", default_timeout=60)
+        app.run()
+        self.assertFalse(list(app.exception),str(app.exception))
+        selected=next(r for r in writings() if r["name"]=="Sirach")
+        app.selectbox(key="test_book").select(selected["id"]).run()
+        self.assertFalse(list(app.exception),str(app.exception))
+        self.assertEqual(app.session_state["test_year"],midpoint(selected))
+        self.assertEqual(app.selectbox(key="test_book").value,selected["id"])
+
+if __name__=="__main__":
+    unittest.main()
