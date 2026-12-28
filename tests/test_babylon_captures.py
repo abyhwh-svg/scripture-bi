@@ -45,13 +45,14 @@ class BabylonCaptureTests(unittest.TestCase):
         self.assertIn("617 לפנה״ס",hebrew)
         self.assertIn("חורבן בית המקדש",hebrew)
         self.assertEqual(date_text("539",lambda x:"紀元前","ja"),"紀元前539年")
+        self.assertEqual(date_text("539",lambda x:"公元前","zh-Hant"),"公元前539年")
 
     def test_translation_strings_and_integration(self):
         d=study()
         needed={v for v in d.values() if isinstance(v,str)}
         needed.update(s[k] for s in d["stages"] for k in ("title","status","summary"))
         needed.update(label for label,_ in d["sources"])
-        for locale in ("es","pt","de","ja","he","ar","zh"):
+        for locale in ("es","pt","de","ja","he","ar","zh","ru","el","zh-Hant","fr"):
             self.assertEqual(set(catalog()[locale]),needed)
             self.assertTrue(all(catalog()[locale].values()))
         prophecy=(ROOT/"prophecy.py").read_text(encoding="utf-8")

@@ -40,10 +40,13 @@ class IsaiahCyrusTests(unittest.TestCase):
         self.assertIn("/2-timothy/3/",html)
         self.assertIn("2 Timothy 3:16",html)
         self.assertIn(["Psalms",119,"160"],d["connection_refs"])
-        for locale in ("he","ar","de","ru","el","zh"):
-            for k in ("title","trad_desc","academic_desc","connection","chart_note"):
-                self.assertIn(d[k],catalog()[locale])
-            self.assertTrue(all(item["detail"] in catalog()[locale] for item in d["evidence"]))
+        needed={v for v in d.values() if isinstance(v,str)}
+        needed.update(item[k] for item in d["evidence"] for k in ("title","date","detail"))
+        needed.update(label for label,_ in d["sources"])
+        needed.update(item["source"][0] for item in d["evidence"] if item.get("source"))
+        for locale in ("he","ar","de","ru","el","zh","es","pt","ja","zh-Hant","fr"):
+            self.assertEqual(set(catalog()[locale]),needed)
+            self.assertTrue(all(catalog()[locale].values()))
         he=catalog()["he"]
         self.assertIn('dir="rtl"',testament_connection(lambda x:he.get(x,x),"he"))
         self.assertIn("ישעיהו מציין",testament_connection(lambda x:he.get(x,x),"he"))
