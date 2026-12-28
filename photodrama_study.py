@@ -2,8 +2,15 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-from network_language import translate as t
+from network_language import translate as network_translate
+from photodrama_locale import translate as study_translate
 from view_only import view_chart
+
+def t(text):
+    # Resolve the explicit query locale before the remembered network language.
+    locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
+    return study_translate(text, locale, network_translate)
+
 
 # Historical locations are not coordinates of heavenly events.
 EVENTS = {
@@ -164,7 +171,7 @@ def photodrama_study(key="prophecy_1914"):
         st.markdown("**"+t(event["title"])+"**")
         st.caption(t(event["kind"]))
         st.write(t(event["detail"]))
-        st.write(event["reference"])
+        st.write(t(event["reference"]))
         if not event["places"]:
             st.caption(t("No geographic marker is assigned to this theological event."))
     with right:
@@ -174,7 +181,7 @@ def photodrama_study(key="prophecy_1914"):
     st.write(t("Watch Tower records report more than nine million viewers in the first year. This was a major step in international audiovisual Bible education, not the first worldwide circulation of Genesis or the beginning of all Bible preaching."))
     with st.expander(t("Scripture connections and interpretation")):
         for reference, (path, explanation) in SCRIPTURES.items():
-            st.markdown("**"+reference+"**")
+            st.markdown("**"+t(reference)+"**")
             st.write(t(explanation))
             st.link_button(t("Read the passage"), "https://www.jw.org/en/library/bible/study-bible/books/"+path+"/")
     with st.expander(t("Historical records and chronology sources")):
