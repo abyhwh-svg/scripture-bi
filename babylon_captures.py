@@ -28,7 +28,7 @@ def date_text(value, tr, locale):
     year = local_digits(value, locale)
     if locale == "ja":
         return f"{tr(study()['bce'])}{year}年"
-    if locale == "zh":
+    if locale in ("zh", "zh-Hant"):
         return f"{tr(study()['bce'])}{year}年"
     return f"{year} {tr(study()['bce'])}"
 
