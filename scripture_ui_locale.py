@@ -14,7 +14,11 @@ def catalog():
 
 def register(translations):
     """Merge into the shared network dictionary before widgets are rendered."""
-    for language, labels in catalog().items():
+    from globe_locale import catalog as globe_catalog
+    merged = catalog()
+    for language, labels in globe_catalog().items():
+        merged.setdefault(language, {}).update(labels)
+    for language, labels in merged.items():
         target = translations.get(language)
         if target is not None:
             for key, text in labels.items():
