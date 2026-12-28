@@ -99,42 +99,47 @@ def book_study(books, *, key, default=None):
 
 
 def exile_study():
-    st.subheader("1914 study — Babylonian exile and historical evidence")
-    dates, evidence = st.tabs(["Josephus and Ptolemy chronology", "Cyrus Cylinder archaeology"])
+    from exile_locale import translate as exile_translate
+    locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
+    def tr(text):
+        return exile_translate(text, locale, t)
+
+    st.subheader(tr("1914 study — Babylonian exile and historical evidence"))
+    dates, evidence = st.tabs([tr("Josephus and Ptolemy chronology"), tr("Cyrus Cylinder archaeology")])
     with dates:
-        st.markdown("#### Ptolemy chronology — Daniel 9:1–2")
-        st.write(
+        st.markdown("#### " + tr("Ptolemy chronology — Daniel 9:1–2"))
+        st.write(tr(
             "Daniel identifies the first year of Darius and says that he discerned from Jeremiah "
             "the 70 years connected with Jerusalem’s desolation. This is the main scripture for "
             "the study of the 70 years. It gives the scriptural basis for the period without "
             "specifying a BCE date for Jerusalem’s destruction."
-        )
-        st.link_button("Read Daniel 9:1–2", "https://www.jw.org/en/library/bible/study-bible/books/daniel/9/#v27009001")
-        st.write(
+        ))
+        st.link_button(tr("Read Daniel 9:1–2"), "https://www.jw.org/en/library/bible/study-bible/books/daniel/9/#v27009001")
+        st.write(tr(
             "Jehovah’s Witnesses date Jerusalem’s destruction to 607 BCE and the return to 537 BCE. "
             "The conventional historical chronology places the destruction in 587/586 BCE, drawing on "
             "Babylonian records and regnal chronology alongside the biblical accounts."
-        )
-        st.caption(
+        ))
+        st.caption(tr(
             "The supplied chart labels the two spans as the same 70-year exile. "
             "From 587/586 BCE to 537 BCE is about 50 years. Josephus’s account is a historical source, "
             "and the 607 BCE date shown is the Witness chronology. The 537 BCE date in the Witness "
             "chronology is the return, which is distinct from Cyrus’s proclamation."
+        ))
+        sources = (
+            ("Watchtower chronology", "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970"),
+            ("Josephus, Against Apion I", "https://penelope.uchicago.edu/Josephus/apion-1.html"),
+            ("Jerusalem chronology study", "https://doi.org/10.1073/pnas.2321024121"),
         )
-        st.markdown(
-            "[Watchtower chronology](https://wol.jw.org/en/wol/d/r1/lp-e/1200000970) · "
-            "[Josephus, Against Apion I](https://penelope.uchicago.edu/Josephus/apion-1.html) · "
-            "[Jerusalem chronology study](https://doi.org/10.1073/pnas.2321024121)"
-        )
-        with st.expander("View the supplied chronology chart"):
+        st.markdown(" · ".join(f"[{tr(label)}]({url})" for label, url in sources))
+        with st.expander(tr("View the supplied chronology chart")):
             study_chart(
                 "babylonian-exile-chronology.webp",
-                "Original teaching chart. Read the timing and source notes above before comparing the timelines.",
+                tr("Original teaching chart. Read the timing and source notes above before comparing the timelines."),
             )
     with evidence:
         from archaeology import featured_evidence, load_evidence
 
-        st.write("The Cylinder describes Cyrus’s conquest of Babylon in 539 BCE and restoration policies. The inscription does not name Jerusalem or the Jewish return described in Ezra 1.")
-        st.link_button("Read The Met’s Cyrus Cylinder overview", "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder")
-        featured_evidence(load_evidence(ROOT).query("id == 'a01'"))
-
+        st.write(tr("The Cylinder describes Cyrus’s conquest of Babylon in 539 BCE and restoration policies. The inscription does not name Jerusalem or the Jewish return described in Ezra 1."))
+        st.link_button(tr("Read The Met’s Cyrus Cylinder overview"), "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder")
+        featured_evidence(load_evidence(ROOT).query("id == 'a01'"), translator=tr)
