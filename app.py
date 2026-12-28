@@ -126,6 +126,21 @@ books["testament"] = books["Scripture Division"].map({"Hebrew Scriptures":"Old T
 
 st.title(t("Scripture"))
 st.caption(t("Explore scripture, geography and physical evidence • approximate historical coordinates"))
+def _refresh_atlas_study(name, data_paths):
+    """Refresh cached study data on an actual source revision."""
+    _locale_importlib.invalidate_caches()
+    module = _locale_importlib.import_module(name)
+    revision = tuple(
+        _locale_sha256(path.read_bytes()).hexdigest()
+        for path in (Path(module.__file__), *(ROOT / p for p in data_paths))
+    )
+    if getattr(module, "_loaded_source_revision", None) != revision:
+        module = _locale_importlib.reload(module)
+        module._loaded_source_revision = revision
+    return module
+
+_refresh_atlas_study("bible_message_timeline",
+                     ("bible_message_milestones.json", "bible_message_translations.json"))
 from bible_message_timeline import timeline_panel, translator as timeline_translate
 areas = ["Book study", "Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Human Start"]
 page = st.session_state.get("atlas_page","Atlas")
@@ -164,6 +179,9 @@ if page != "Atlas":
     elif workspace == "Human Start":
         from book_study import book_study
         st.header(t("Human Start"))
+        _refresh_atlas_study("human_start_study",
+                             ("human_start_study.json", "human_start_translations.json",
+                              "human_start_component/spirit-comparison.webp.b64"))
         from human_start_study import human_start_panel
         human_start_panel()
         st.divider()
