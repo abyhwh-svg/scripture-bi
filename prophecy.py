@@ -68,8 +68,8 @@ def prophecy_panel():
         geopolitical_panel(synchronized_history=True)
         return
     if topic == "1914":
-        from daniel_world_powers import world_power_panel
-        world_power_panel()
+        from testament_study import testament_panel
+        testament_panel()
         from photodrama_study import photodrama_study
         photodrama_study()
         from book_study import exile_study
