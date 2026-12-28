@@ -75,6 +75,10 @@ def additional_departments():
     st.subheader(DEPARTMENTS[selected][0])
     st.write(DEPARTMENTS[selected][1])
     st.caption("Some ancient Jewish writings were later adopted by Christian traditions; categories describe research context, not exclusive ownership.")
+    if selected in ("Jewish", "Christendom"):
+        from hellenistic_timeline import hellenistic_panel
+        hellenistic_panel("ancient_writings_chronology")
+        st.divider()
     from pathlib import Path
     catalog=pd.read_csv(Path(__file__).with_name("writing_catalog.csv"),sep="|")
     catalog=catalog[catalog.Department==selected]
