@@ -52,8 +52,8 @@ class BibleMessageTests(unittest.TestCase):
         expected=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
             and any(getattr(t,"id",None)=="LANGUAGES" for t in n.targets))
         self.assertEqual(set(locale_catalog()),set(expected))
-        self.assertEqual(sum(translation_complete(l) for l in expected),13)
-        for code in ("es","pt","ar","he","ja","zh","zh-Hant","de","fr","hi","hy","uz"):
+        self.assertEqual(sum(translation_complete(l) for l in expected),15)
+        for code in ("es","pt","ar","he","ja","zh","zh-Hant","de","fr","hi","hy","uz","ru","el"):
             labels=locale_catalog()[code]
             self.assertTrue(translation_complete(code))
             self.assertEqual(set(labels),set(locale_catalog()['es']))
@@ -63,6 +63,12 @@ class BibleMessageTests(unittest.TestCase):
                 self.assertTrue(labels[m["period"]])
                 for ref in m["refs"]:
                     self.assertIn(ref[0],labels)
+        from bible_message_timeline import translator
+        for code in ("ru","el"):
+            tr=translator(code)
+            for label in ("Two Testaments — One Unified Message","Hebrew Scriptures",
+                          "Christian Greek Scriptures","Explore the timeline","Previous","Next"):
+                self.assertNotEqual(tr(label),label)
         self.assertFalse(translation_complete("nv"))
         self.assertIn("١٥",reference_label(["1 Corinthians",15,"24–28"],locale="ar"))
 
