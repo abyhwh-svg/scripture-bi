@@ -1,0 +1,672 @@
+{
+  "hy": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Ինտերակտիվ ատլասի գլոբուս։ Պտտելու համար քաշեք կամ օգտագործեք սլաքների ստեղները։",
+    "Globe view": "Գլոբուսի տեսք",
+    "Flat map": "Հարթ քարտեզ",
+    "Zoom in": "Խոշորացնել",
+    "Zoom out": "Փոքրացնել",
+    "Reset globe": "Վերակայել գլոբուսը",
+    "Pause rotation": "Դադարեցնել պտույտը",
+    "Rotate globe": "Պտտել գլոբուսը"
+  },
+  "he": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "גלובוס אינטראקטיבי. גררו או השתמשו במקשי החצים כדי לסובב.",
+    "Globe view": "תצוגת גלובוס",
+    "Flat map": "מפה שטוחה",
+    "Zoom in": "הגדלה",
+    "Zoom out": "הקטנה",
+    "Reset globe": "איפוס הגלובוס",
+    "Pause rotation": "השהיית הסיבוב",
+    "Rotate globe": "סיבוב הגלובוס"
+  },
+  "ar": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "كرة أرضية تفاعلية. اسحبها أو استخدم مفاتيح الأسهم لتدويرها.",
+    "Globe view": "عرض الكرة الأرضية",
+    "Flat map": "خريطة مسطحة",
+    "Zoom in": "تكبير",
+    "Zoom out": "تصغير",
+    "Reset globe": "إعادة ضبط الكرة الأرضية",
+    "Pause rotation": "إيقاف الدوران مؤقتًا",
+    "Rotate globe": "تدوير الكرة الأرضية"
+  },
+  "es": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Globo interactivo del atlas. Arrastra o usa las flechas para girarlo.",
+    "Globe view": "Vista del globo",
+    "Flat map": "Mapa plano",
+    "Zoom in": "Acercar",
+    "Zoom out": "Alejar",
+    "Reset globe": "Restablecer globo",
+    "Pause rotation": "Pausar rotación",
+    "Rotate globe": "Girar globo"
+  },
+  "fr": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Globe interactif de l’atlas. Faites glisser ou utilisez les flèches pour le faire tourner.",
+    "Globe view": "Vue du globe",
+    "Flat map": "Carte plane",
+    "Zoom in": "Agrandir",
+    "Zoom out": "Réduire",
+    "Reset globe": "Réinitialiser le globe",
+    "Pause rotation": "Mettre en pause la rotation",
+    "Rotate globe": "Faire tourner le globe"
+  },
+  "de": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktiver Atlasglobus. Zum Drehen ziehen oder die Pfeiltasten verwenden.",
+    "Globe view": "Globusansicht",
+    "Flat map": "Flache Karte",
+    "Zoom in": "Vergrößern",
+    "Zoom out": "Verkleinern",
+    "Reset globe": "Globus zurücksetzen",
+    "Pause rotation": "Drehung pausieren",
+    "Rotate globe": "Globus drehen"
+  },
+  "pt": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Globo interativo do atlas. Arraste ou use as teclas de seta para girar.",
+    "Globe view": "Vista do globo",
+    "Flat map": "Mapa plano",
+    "Zoom in": "Ampliar",
+    "Zoom out": "Reduzir",
+    "Reset globe": "Redefinir globo",
+    "Pause rotation": "Pausar rotação",
+    "Rotate globe": "Girar globo"
+  },
+  "ru": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Интерактивный глобус атласа. Перетащите или используйте клавиши со стрелками для вращения.",
+    "Globe view": "Вид глобуса",
+    "Flat map": "Плоская карта",
+    "Zoom in": "Приблизить",
+    "Zoom out": "Отдалить",
+    "Reset globe": "Сбросить глобус",
+    "Pause rotation": "Приостановить вращение",
+    "Rotate globe": "Вращать глобус"
+  },
+  "ja": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "インタラクティブな地球儀。ドラッグまたは矢印キーで回転できます。",
+    "Globe view": "地球儀表示",
+    "Flat map": "平面地図",
+    "Zoom in": "拡大",
+    "Zoom out": "縮小",
+    "Reset globe": "地球儀をリセット",
+    "Pause rotation": "回転を一時停止",
+    "Rotate globe": "地球儀を回転"
+  },
+  "zh": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "交互式地图集地球仪。拖动或使用方向键旋转。",
+    "Globe view": "地球仪视图",
+    "Flat map": "平面地图",
+    "Zoom in": "放大",
+    "Zoom out": "缩小",
+    "Reset globe": "重置地球仪",
+    "Pause rotation": "暂停旋转",
+    "Rotate globe": "旋转地球仪"
+  },
+  "zh-Hant": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "互動式地圖集地球儀。拖曳或使用方向鍵旋轉。",
+    "Globe view": "地球儀檢視",
+    "Flat map": "平面地圖",
+    "Zoom in": "放大",
+    "Zoom out": "縮小",
+    "Reset globe": "重設地球儀",
+    "Pause rotation": "暫停旋轉",
+    "Rotate globe": "旋轉地球儀"
+  },
+  "ko": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "대화형 지도 지구본. 드래그하거나 화살표 키로 회전하세요.",
+    "Globe view": "지구본 보기",
+    "Flat map": "평면 지도",
+    "Zoom in": "확대",
+    "Zoom out": "축소",
+    "Reset globe": "지구본 초기화",
+    "Pause rotation": "회전 일시 정지",
+    "Rotate globe": "지구본 회전"
+  },
+  "hi": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "इंटरैक्टिव एटलस ग्लोब। घुमाने के लिए खींचें या तीर वाली कुंजियों का उपयोग करें।",
+    "Globe view": "ग्लोब दृश्य",
+    "Flat map": "समतल मानचित्र",
+    "Zoom in": "ज़ूम इन",
+    "Zoom out": "ज़ूम आउट",
+    "Reset globe": "ग्लोब रीसेट करें",
+    "Pause rotation": "घुमाव रोकें",
+    "Rotate globe": "ग्लोब घुमाएँ"
+  },
+  "it": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Globo interattivo dell’atlante. Trascina o usa i tasti freccia per ruotarlo.",
+    "Globe view": "Vista del globo",
+    "Flat map": "Mappa piatta",
+    "Zoom in": "Ingrandisci",
+    "Zoom out": "Riduci",
+    "Reset globe": "Reimposta il globo",
+    "Pause rotation": "Metti in pausa la rotazione",
+    "Rotate globe": "Ruota il globo"
+  },
+  "fa": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "کرهٔ تعاملی اطلس. برای چرخاندن بکشید یا از کلیدهای جهت‌دار استفاده کنید.",
+    "Globe view": "نمای کرهٔ زمین",
+    "Flat map": "نقشهٔ مسطح",
+    "Zoom in": "بزرگ‌نمایی",
+    "Zoom out": "کوچک‌نمایی",
+    "Reset globe": "بازنشانی کرهٔ زمین",
+    "Pause rotation": "توقف موقت چرخش",
+    "Rotate globe": "چرخاندن کرهٔ زمین"
+  },
+  "en": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interactive atlas globe. Drag or use the arrow keys to rotate.",
+    "Globe view": "Globe view",
+    "Flat map": "Flat map",
+    "Zoom in": "Zoom in",
+    "Zoom out": "Zoom out",
+    "Reset globe": "Reset globe",
+    "Pause rotation": "Pause rotation",
+    "Rotate globe": "Rotate globe"
+  },
+  "nan": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "會當操作的地球儀。用拖的抑是方向鍵來旋轉。",
+    "Globe view": "地球儀顯示",
+    "Flat map": "平面的地圖",
+    "Zoom in": "放大",
+    "Zoom out": "縮細",
+    "Reset globe": "重設地球儀",
+    "Pause rotation": "先暫停旋轉",
+    "Rotate globe": "旋轉地球儀"
+  },
+  "uk": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Інтерактивний глобус атласу. Перетягуйте або використовуйте клавіші зі стрілками для обертання.",
+    "Globe view": "Вигляд глобуса",
+    "Flat map": "Плоска карта",
+    "Zoom in": "Збільшити",
+    "Zoom out": "Зменшити",
+    "Reset globe": "Скинути глобус",
+    "Pause rotation": "Призупинити обертання",
+    "Rotate globe": "Обертати глобус"
+  },
+  "be": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Інтэрактыўны глобус атласа. Перацягвайце або карыстайцеся клавішамі са стрэлкамі для павароту.",
+    "Globe view": "Выгляд глобуса",
+    "Flat map": "Плоская карта",
+    "Zoom in": "Павялічыць",
+    "Zoom out": "Паменшыць",
+    "Reset globe": "Скінуць глобус",
+    "Pause rotation": "Прыпыніць кручэнне",
+    "Rotate globe": "Круціць глобус"
+  },
+  "el": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Διαδραστική υδρόγειος του άτλαντα. Σύρετε ή χρησιμοποιήστε τα βέλη για περιστροφή.",
+    "Globe view": "Προβολή υδρογείου",
+    "Flat map": "Επίπεδος χάρτης",
+    "Zoom in": "Μεγέθυνση",
+    "Zoom out": "Σμίκρυνση",
+    "Reset globe": "Επαναφορά υδρογείου",
+    "Pause rotation": "Παύση περιστροφής",
+    "Rotate globe": "Περιστροφή υδρογείου"
+  },
+  "ro": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Glob interactiv al atlasului. Trageți sau folosiți tastele săgeată pentru rotire.",
+    "Globe view": "Vedere glob",
+    "Flat map": "Hartă plană",
+    "Zoom in": "Mărește",
+    "Zoom out": "Micșorează",
+    "Reset globe": "Resetează globul",
+    "Pause rotation": "Oprește temporar rotirea",
+    "Rotate globe": "Rotește globul"
+  },
+  "sv": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktiv jordglob. Dra eller använd piltangenterna för att rotera.",
+    "Globe view": "Globvy",
+    "Flat map": "Platt karta",
+    "Zoom in": "Zooma in",
+    "Zoom out": "Zooma ut",
+    "Reset globe": "Återställ globen",
+    "Pause rotation": "Pausa rotation",
+    "Rotate globe": "Rotera globen"
+  },
+  "nb": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktiv globus. Dra eller bruk piltastene for å rotere.",
+    "Globe view": "Globusvisning",
+    "Flat map": "Flatt kart",
+    "Zoom in": "Zoom inn",
+    "Zoom out": "Zoom ut",
+    "Reset globe": "Tilbakestill globusen",
+    "Pause rotation": "Sett rotasjon på pause",
+    "Rotate globe": "Roter globusen"
+  },
+  "pl": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktywny globus atlasu. Przeciągnij lub użyj klawiszy strzałek, aby obrócić.",
+    "Globe view": "Widok globusa",
+    "Flat map": "Płaska mapa",
+    "Zoom in": "Powiększ",
+    "Zoom out": "Pomniejsz",
+    "Reset globe": "Zresetuj globus",
+    "Pause rotation": "Wstrzymaj obrót",
+    "Rotate globe": "Obracaj globus"
+  },
+  "lv": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktīvs atlanta globuss. Velciet vai izmantojiet bulttaustiņus, lai pagrieztu.",
+    "Globe view": "Globusa skats",
+    "Flat map": "Plakana karte",
+    "Zoom in": "Tuvināt",
+    "Zoom out": "Tālināt",
+    "Reset globe": "Atiestatīt globusu",
+    "Pause rotation": "Apturēt rotāciju",
+    "Rotate globe": "Pagriezt globusu"
+  },
+  "lt": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktyvus atlaso gaublys. Vilkite arba pasukite rodyklių klavišais.",
+    "Globe view": "Gaublio vaizdas",
+    "Flat map": "Plokščias žemėlapis",
+    "Zoom in": "Priartinti",
+    "Zoom out": "Atitolinti",
+    "Reset globe": "Atkurti gaublį",
+    "Pause rotation": "Pristabdyti sukimąsi",
+    "Rotate globe": "Sukti gaublį"
+  },
+  "ur": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "تعامل پذیر نقشے کا کرۂ ارض۔ گھمانے کے لیے کھینچیں یا تیر والے بٹن دبائیں۔",
+    "Globe view": "کرۂ ارض کا منظر",
+    "Flat map": "ہموار نقشہ",
+    "Zoom in": "بڑا کریں",
+    "Zoom out": "چھوٹا کریں",
+    "Reset globe": "کرۂ ارض دوبارہ ترتیب دیں",
+    "Pause rotation": "گردش روکیں",
+    "Rotate globe": "کرۂ ارض گھمائیں"
+  },
+  "bn": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ইন্টারঅ্যাকটিভ অ্যাটলাসের ভূগোলক। ঘোরাতে টেনে নিন অথবা তীরচিহ্নের কী ব্যবহার করুন।",
+    "Globe view": "ভূগোলক দৃশ্য",
+    "Flat map": "সমতল মানচিত্র",
+    "Zoom in": "বড় করুন",
+    "Zoom out": "ছোট করুন",
+    "Reset globe": "ভূগোলক রিসেট করুন",
+    "Pause rotation": "ঘূর্ণন থামান",
+    "Rotate globe": "ভূগোলক ঘোরান"
+  },
+  "ne": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "अन्तरक्रियात्मक नक्साको ग्लोब। घुमाउन तान्नुहोस् वा तीर कुञ्जी प्रयोग गर्नुहोस्।",
+    "Globe view": "ग्लोब दृश्य",
+    "Flat map": "समतल नक्सा",
+    "Zoom in": "ठूलो पार्नुहोस्",
+    "Zoom out": "सानो पार्नुहोस्",
+    "Reset globe": "ग्लोब पुनः सेट गर्नुहोस्",
+    "Pause rotation": "घुमाइ रोक्नुहोस्",
+    "Rotate globe": "ग्लोब घुमाउनुहोस्"
+  },
+  "mr": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "परस्परसंवादी नकाशातील पृथ्वीचा गोल. फिरवण्यासाठी ओढा किंवा बाणाच्या कळा वापरा.",
+    "Globe view": "गोलाचे दृश्य",
+    "Flat map": "सपाट नकाशा",
+    "Zoom in": "मोठे करा",
+    "Zoom out": "लहान करा",
+    "Reset globe": "गोल पूर्ववत करा",
+    "Pause rotation": "फिरणे थांबवा",
+    "Rotate globe": "गोल फिरवा"
+  },
+  "gu": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ઇન્ટરૅક્ટિવ એટલાસનો પૃથ્વીગોળો. ફેરવવા માટે ખેંચો અથવા તીરની કીઓ વાપરો.",
+    "Globe view": "પૃથ્વીગોળાનું દૃશ્ય",
+    "Flat map": "સપાટ નકશો",
+    "Zoom in": "મોટું કરો",
+    "Zoom out": "નાનું કરો",
+    "Reset globe": "પૃથ્વીગોળો ફરી સેટ કરો",
+    "Pause rotation": "ફરવાનું થોભાવો",
+    "Rotate globe": "પૃથ્વીગોળો ફેરવો"
+  },
+  "pa": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ਇੰਟਰਐਕਟਿਵ ਐਟਲਸ ਦਾ ਗਲੋਬ। ਘੁੰਮਾਉਣ ਲਈ ਖਿੱਚੋ ਜਾਂ ਤੀਰ ਵਾਲੀਆਂ ਕੁੰਜੀਆਂ ਵਰਤੋ।",
+    "Globe view": "ਗਲੋਬ ਦ੍ਰਿਸ਼",
+    "Flat map": "ਸਮਤਲ ਨਕਸ਼ਾ",
+    "Zoom in": "ਵੱਡਾ ਕਰੋ",
+    "Zoom out": "ਛੋਟਾ ਕਰੋ",
+    "Reset globe": "ਗਲੋਬ ਰੀਸੈੱਟ ਕਰੋ",
+    "Pause rotation": "ਘੁੰਮਣਾ ਰੋਕੋ",
+    "Rotate globe": "ਗਲੋਬ ਘੁੰਮਾਓ"
+  },
+  "ta": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ஊடாடும் அட்லஸின் பூகோளம். சுழற்ற இழுக்கவும் அல்லது அம்புக்குறி விசைகளைப் பயன்படுத்தவும்.",
+    "Globe view": "பூகோளக் காட்சி",
+    "Flat map": "தட்டையான வரைபடம்",
+    "Zoom in": "பெரிதாக்கு",
+    "Zoom out": "சிறிதாக்கு",
+    "Reset globe": "பூகோளத்தை மீட்டமை",
+    "Pause rotation": "சுழற்சியை நிறுத்து",
+    "Rotate globe": "பூகோளத்தைச் சுழற்று"
+  },
+  "te": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ఇంటరాక్టివ్ అట్లస్ భూగోళం. తిప్పడానికి లాగండి లేదా బాణం కీలను ఉపయోగించండి.",
+    "Globe view": "భూగోళ దృశ్యం",
+    "Flat map": "సమతల పటం",
+    "Zoom in": "పెద్దది చేయండి",
+    "Zoom out": "చిన్నది చేయండి",
+    "Reset globe": "భూగోళాన్ని రీసెట్ చేయండి",
+    "Pause rotation": "భ్రమణాన్ని ఆపండి",
+    "Rotate globe": "భూగోళాన్ని తిప్పండి"
+  },
+  "kn": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ಸಂವಾದಾತ್ಮಕ ಅಟ್ಲಾಸ್‌ನ ಭೂಗೋಳ. ತಿರುಗಿಸಲು ಎಳೆಯಿರಿ ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ.",
+    "Globe view": "ಭೂಗೋಳ ನೋಟ",
+    "Flat map": "ಸಮತಟ್ಟಾದ ನಕ್ಷೆ",
+    "Zoom in": "ದೊಡ್ಡದಾಗಿಸಿ",
+    "Zoom out": "ಚಿಕ್ಕದಾಗಿಸಿ",
+    "Reset globe": "ಭೂಗೋಳವನ್ನು ಮರುಹೊಂದಿಸಿ",
+    "Pause rotation": "ತಿರುಗುವಿಕೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಿ",
+    "Rotate globe": "ಭೂಗೋಳವನ್ನು ತಿರುಗಿಸಿ"
+  },
+  "ml": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "സംവേദനാത്മക അറ്റ്ലസിലെ ഭൂഗോളം. തിരിക്കാൻ വലിക്കുക അല്ലെങ്കിൽ ആരോ കീകൾ ഉപയോഗിക്കുക.",
+    "Globe view": "ഭൂഗോള കാഴ്ച",
+    "Flat map": "പരന്ന ഭൂപടം",
+    "Zoom in": "വലുതാക്കുക",
+    "Zoom out": "ചെറുതാക്കുക",
+    "Reset globe": "ഭൂഗോളം പുനഃക്രമീകരിക്കുക",
+    "Pause rotation": "കറക്കം നിർത്തുക",
+    "Rotate globe": "ഭൂഗോളം തിരിക്കുക"
+  },
+  "si": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "අන්තර්ක්‍රියාකාරී සිතියම් සංග්‍රහයේ ලෝක ගෝලය. කරකැවීමට අදින්න හෝ ඊතල යතුරු භාවිත කරන්න.",
+    "Globe view": "ලෝක ගෝල දසුන",
+    "Flat map": "පැතලි සිතියම",
+    "Zoom in": "විශාල කරන්න",
+    "Zoom out": "කුඩා කරන්න",
+    "Reset globe": "ලෝක ගෝලය යළි සකසන්න",
+    "Pause rotation": "භ්‍රමණය නවත්වන්න",
+    "Rotate globe": "ලෝක ගෝලය කරකවන්න"
+  },
+  "th": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ลูกโลกแผนที่แบบโต้ตอบ ลากหรือใช้ปุ่มลูกศรเพื่อหมุน",
+    "Globe view": "มุมมองลูกโลก",
+    "Flat map": "แผนที่แบบราบ",
+    "Zoom in": "ขยาย",
+    "Zoom out": "ย่อ",
+    "Reset globe": "รีเซ็ตลูกโลก",
+    "Pause rotation": "หยุดหมุนชั่วคราว",
+    "Rotate globe": "หมุนลูกโลก"
+  },
+  "vi": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Quả địa cầu tương tác của tập bản đồ. Kéo hoặc dùng phím mũi tên để xoay.",
+    "Globe view": "Chế độ quả địa cầu",
+    "Flat map": "Bản đồ phẳng",
+    "Zoom in": "Phóng to",
+    "Zoom out": "Thu nhỏ",
+    "Reset globe": "Đặt lại quả địa cầu",
+    "Pause rotation": "Tạm dừng xoay",
+    "Rotate globe": "Xoay quả địa cầu"
+  },
+  "tl": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktibong globo ng atlas. I-drag o gamitin ang mga arrow key para paikutin ito.",
+    "Globe view": "Tanaw ng globo",
+    "Flat map": "Patag na mapa",
+    "Zoom in": "Palakihin",
+    "Zoom out": "Paliitin",
+    "Reset globe": "I-reset ang globo",
+    "Pause rotation": "I-pause ang pag-ikot",
+    "Rotate globe": "Paikutin ang globo"
+  },
+  "sw": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Tufe shirikishi la atlasi. Buruta au tumia vitufe vya mishale kulizungusha.",
+    "Globe view": "Mwonekano wa tufe",
+    "Flat map": "Ramani tambarare",
+    "Zoom in": "Kuza",
+    "Zoom out": "Punguza",
+    "Reset globe": "Rejesha tufe",
+    "Pause rotation": "Sitisha mzunguko",
+    "Rotate globe": "Zungusha tufe"
+  },
+  "af": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktiewe atlasaardbol. Sleep of gebruik die pyltjietoetse om te draai.",
+    "Globe view": "Aardbol-aansig",
+    "Flat map": "Plat kaart",
+    "Zoom in": "Zoem in",
+    "Zoom out": "Zoem uit",
+    "Reset globe": "Stel aardbol terug",
+    "Pause rotation": "Onderbreek rotasie",
+    "Rotate globe": "Draai aardbol"
+  },
+  "tr": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Etkileşimli atlas küresi. Döndürmek için sürükleyin veya ok tuşlarını kullanın.",
+    "Globe view": "Küre görünümü",
+    "Flat map": "Düz harita",
+    "Zoom in": "Yakınlaştır",
+    "Zoom out": "Uzaklaştır",
+    "Reset globe": "Küreyi sıfırla",
+    "Pause rotation": "Dönüşü duraklat",
+    "Rotate globe": "Küreyi döndür"
+  },
+  "az": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "İnteraktiv atlas qlobusu. Döndərmək üçün sürükləyin və ya ox düymələrindən istifadə edin.",
+    "Globe view": "Qlobus görünüşü",
+    "Flat map": "Düz xəritə",
+    "Zoom in": "Yaxınlaşdır",
+    "Zoom out": "Uzaqlaşdır",
+    "Reset globe": "Qlobusu sıfırla",
+    "Pause rotation": "Fırlanmanı dayandır",
+    "Rotate globe": "Qlobusu fırlat"
+  },
+  "uz": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktiv atlas globusi. Aylantirish uchun torting yoki strelka tugmalaridan foydalaning.",
+    "Globe view": "Globus ko‘rinishi",
+    "Flat map": "Tekis xarita",
+    "Zoom in": "Kattalashtirish",
+    "Zoom out": "Kichraytirish",
+    "Reset globe": "Globusni tiklash",
+    "Pause rotation": "Aylanishni to‘xtatib turish",
+    "Rotate globe": "Globusni aylantirish"
+  },
+  "kk": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Интерактивті атлас глобусы. Бұру үшін сүйреңіз немесе көрсеткі пернелерін пайдаланыңыз.",
+    "Globe view": "Глобус көрінісі",
+    "Flat map": "Жазық карта",
+    "Zoom in": "Үлкейту",
+    "Zoom out": "Кішірейту",
+    "Reset globe": "Глобусты қалпына келтіру",
+    "Pause rotation": "Айналуды кідірту",
+    "Rotate globe": "Глобусты айналдыру"
+  },
+  "ky": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Интерактивдүү атлас глобусу. Буруу үчүн сүйрөңүз же жебе баскычтарын колдонуңуз.",
+    "Globe view": "Глобустун көрүнүшү",
+    "Flat map": "Жалпак карта",
+    "Zoom in": "Чоңойтуу",
+    "Zoom out": "Кичирейтүү",
+    "Reset globe": "Глобусту баштапкы абалга келтирүү",
+    "Pause rotation": "Айланууну токтото туруу",
+    "Rotate globe": "Глобусту айлантуу"
+  },
+  "mn": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Интерактив атласын бөмбөрцөг. Эргүүлэхийн тулд чирэх эсвэл сумтай товч ашиглана уу.",
+    "Globe view": "Бөмбөрцгийн харагдац",
+    "Flat map": "Хавтгай газрын зураг",
+    "Zoom in": "Томруулах",
+    "Zoom out": "Жижгэрүүлэх",
+    "Reset globe": "Бөмбөрцгийг дахин тохируулах",
+    "Pause rotation": "Эргэлтийг түр зогсоох",
+    "Rotate globe": "Бөмбөрцгийг эргүүлэх"
+  },
+  "ka": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ატლასის ინტერაქტიული გლობუსი. დასატრიალებლად გადაათრიეთ ან გამოიყენეთ ისრის კლავიშები.",
+    "Globe view": "გლობუსის ხედი",
+    "Flat map": "ბრტყელი რუკა",
+    "Zoom in": "გადიდება",
+    "Zoom out": "დაპატარავება",
+    "Reset globe": "გლობუსის საწყის მდგომარეობაში დაბრუნება",
+    "Pause rotation": "ბრუნვის შეჩერება",
+    "Rotate globe": "გლობუსის დატრიალება"
+  },
+  "my": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "အပြန်အလှန်အသုံးပြုနိုင်သော မြေပုံစာအုပ်၏ ကမ္ဘာလုံး။ လှည့်ရန် ဆွဲပါ သို့မဟုတ် မြားခလုတ်များကို သုံးပါ။",
+    "Globe view": "ကမ္ဘာလုံးမြင်ကွင်း",
+    "Flat map": "ပြားသောမြေပုံ",
+    "Zoom in": "ချဲ့ပါ",
+    "Zoom out": "ချုံ့ပါ",
+    "Reset globe": "ကမ္ဘာလုံးကို ပြန်လည်သတ်မှတ်ပါ",
+    "Pause rotation": "လည်ပတ်မှု ခေတ္တရပ်ပါ",
+    "Rotate globe": "ကမ္ဘာလုံးကို လှည့်ပါ"
+  },
+  "km": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ផែនទីពិភពលោករាងមូលដែលអាចបញ្ជាបាន។ អូស ឬប្រើគ្រាប់ចុចព្រួញដើម្បីបង្វិល។",
+    "Globe view": "ទិដ្ឋភាពផែនដីរាងមូល",
+    "Flat map": "ផែនទីរាបស្មើ",
+    "Zoom in": "ពង្រីក",
+    "Zoom out": "បង្រួម",
+    "Reset globe": "កំណត់ផែនដីឡើងវិញ",
+    "Pause rotation": "ផ្អាកការបង្វិល",
+    "Rotate globe": "បង្វិលផែនដី"
+  },
+  "lo": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "ໜ່ວຍໂລກຂອງແຜນທີ່ແບບໂຕ້ຕອບ. ລາກ ຫຼືໃຊ້ປຸ່ມລູກສອນເພື່ອໝຸນ.",
+    "Globe view": "ມຸມມອງໜ່ວຍໂລກ",
+    "Flat map": "ແຜນທີ່ແບບຮາບພຽງ",
+    "Zoom in": "ຂະຫຍາຍ",
+    "Zoom out": "ຫຍໍ້",
+    "Reset globe": "ຕັ້ງຄ່າໜ່ວຍໂລກຄືນ",
+    "Pause rotation": "ຢຸດການໝຸນຊົ່ວຄາວ",
+    "Rotate globe": "ໝຸນໜ່ວຍໂລກ"
+  },
+  "am": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "በይነተገናኝ የአትላስ የምድር ሉል። ለማዞር ይጎትቱ ወይም የቀስት ቁልፎችን ይጠቀሙ።",
+    "Globe view": "የምድር ሉል እይታ",
+    "Flat map": "ጠፍጣፋ ካርታ",
+    "Zoom in": "አጉላ",
+    "Zoom out": "አሳንስ",
+    "Reset globe": "የምድር ሉል ዳግም አስጀምር",
+    "Pause rotation": "መዞሩን ለጊዜው አቁም",
+    "Rotate globe": "የምድር ሉል አዙር"
+  },
+  "so": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Kubadda dhulka ee is-dhexgalka leh. Jiid ama isticmaal furayaasha falaarta si aad u rogto.",
+    "Globe view": "Muuqaalka kubadda dhulka",
+    "Flat map": "Khariidad siman",
+    "Zoom in": "Weynee",
+    "Zoom out": "Yaree",
+    "Reset globe": "Dib u deji kubadda dhulka",
+    "Pause rotation": "Hakinta wareegga",
+    "Rotate globe": "Rog kubadda dhulka"
+  },
+  "ps": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "د اطلس متقابله ځمکنۍ کره. د تاوولو لپاره یې کش کړئ یا د غشو کیلي وکاروئ.",
+    "Globe view": "د ځمکنۍ کرې لید",
+    "Flat map": "هواره نقشه",
+    "Zoom in": "لویه کړئ",
+    "Zoom out": "کوچنۍ کړئ",
+    "Reset globe": "کره بیا تنظیم کړئ",
+    "Pause rotation": "څرخېدل لنډمهاله ودروئ",
+    "Rotate globe": "کره وڅرخوئ"
+  },
+  "ig": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Glọb atlas a na-emekọrịta ihe. Dọrọ ya ma ọ bụ jiri igodo akụ tụgharịa ya.",
+    "Globe view": "Nlele glọb",
+    "Flat map": "Maapụ dị larịị",
+    "Zoom in": "Mee ka ọ buru ibu",
+    "Zoom out": "Mee ka ọ pere mpe",
+    "Reset globe": "Tọgharịa glọb",
+    "Pause rotation": "Kwụsị ntughari nwa oge",
+    "Rotate globe": "Tụgharịa glọb"
+  },
+  "yo": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Àwòrán ayé oníyíká tí a lè ṣàkóso. Fà á tàbí lo àwọn bọ́tìnì ọfà láti yí i.",
+    "Globe view": "Ìwò àwòrán ayé oníyíká",
+    "Flat map": "Máàpù pẹlẹbẹ",
+    "Zoom in": "Sún mọ́",
+    "Zoom out": "Sún kúrò",
+    "Reset globe": "Dá àwòrán ayé padà",
+    "Pause rotation": "Dá yíyí dúró fún ìgbà díẹ̀",
+    "Rotate globe": "Yí àwòrán ayé ká"
+  },
+  "zu": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Imbulunga yomhlaba esebenzisanayo ye-atlasi. Hudula noma usebenzise izinkinobho zemicibisholo ukuze uyizungezise.",
+    "Globe view": "Ukubuka imbulunga",
+    "Flat map": "Imephu eyisicaba",
+    "Zoom in": "Sondeza",
+    "Zoom out": "Hlehlisa",
+    "Reset globe": "Setha kabusha imbulunga",
+    "Pause rotation": "Misa ukujikeleza okwesikhashana",
+    "Rotate globe": "Zungezisa imbulunga"
+  },
+  "xh": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Iglowubhu esebenzisanayo yeatlasi. Tsala okanye sebenzisa amaqhosha aneentolo ukuyijikelezisa.",
+    "Globe view": "Imboniselo yeglowubhu",
+    "Flat map": "Imephu ethe tyaba",
+    "Zoom in": "Sondeza",
+    "Zoom out": "Yisa kude",
+    "Reset globe": "Seta kwakhona iglowubhu",
+    "Pause rotation": "Nqumamisa ukujikeleza",
+    "Rotate globe": "Jikelezisa iglowubhu"
+  },
+  "rw": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Umubumbe w'isi ushobora gukorana n'uwukoresha. Kurura cyangwa ukoreshe utubuto tw'imyambi kugira ngo uwuzengurutse.",
+    "Globe view": "Kureba umubumbe",
+    "Flat map": "Ikarita irambuye",
+    "Zoom in": "Egereza",
+    "Zoom out": "Hitarura",
+    "Reset globe": "Subiza umubumbe uko wari",
+    "Pause rotation": "Hagarika ukuzenguruka by'agateganyo",
+    "Rotate globe": "Zengurutsa umubumbe"
+  },
+  "tk": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktiw atlas globusy. Aýlamak üçin süýşüriň ýa-da peýkam düwmelerini ulanyň.",
+    "Globe view": "Globus görnüşi",
+    "Flat map": "Tekiz karta",
+    "Zoom in": "Ulalt",
+    "Zoom out": "Kiçelt",
+    "Reset globe": "Globusy öňki ýagdaýyna getir",
+    "Pause rotation": "Aýlanmagy wagtlaýyn sakla",
+    "Rotate globe": "Globusy aýla"
+  },
+  "tt": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Интерактив атлас глобусы. Борыр өчен тартыгыз яки ук төймәләрен кулланыгыз.",
+    "Globe view": "Глобус күренеше",
+    "Flat map": "Яссы карта",
+    "Zoom in": "Зурайту",
+    "Zoom out": "Кечерәйтү",
+    "Reset globe": "Глобусны башлангыч хәлгә кайтару",
+    "Pause rotation": "Әйләнүне вакытлыча туктату",
+    "Rotate globe": "Глобусны әйләндерү"
+  },
+  "crh": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "İnteraktiv atlas globusı. Aylandırmaq içün sürükleñiz ya da oq tuşlarını qullanıñız.",
+    "Globe view": "Globus körünişi",
+    "Flat map": "Tüz harita",
+    "Zoom in": "Büyüt",
+    "Zoom out": "Kiçirt",
+    "Reset globe": "Globusnı baştaki alına ketir",
+    "Pause rotation": "Aylanmanı toqtat",
+    "Rotate globe": "Globusnı aylandır"
+  },
+  "sm": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Kelope fegalegaleai o le atlas. Toso pe faaaogā ki o aū e faataamilo ai.",
+    "Globe view": "Va'aiga o le kelope",
+    "Flat map": "Faafanua mafolafola",
+    "Zoom in": "Fa'atele",
+    "Zoom out": "Fa'aitiiti",
+    "Reset globe": "Toe seti le kelope",
+    "Pause rotation": "Taofi le taamilosaga",
+    "Rotate globe": "Faataamilo le kelope"
+  },
+  "jam": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Intaraktiv gloob fi di atlas. Drag it ar yuuz di arro kii dem fi ton it.",
+    "Globe view": "Gloob vyuu",
+    "Flat map": "Flat maap",
+    "Zoom in": "Maak biga",
+    "Zoom out": "Maak smala",
+    "Reset globe": "Reset di gloob",
+    "Pause rotation": "Paaz di tonin",
+    "Rotate globe": "Ton di gloob"
+  },
+  "pdc": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "Interaktiwer Erdglobus vum Atlas. Zieh odder yuus die Pfeil-Keys fer en rumzudrehe.",
+    "Globe view": "Globus-Ansicht",
+    "Flat map": "Flachi Kaart",
+    "Zoom in": "Greesser mache",
+    "Zoom out": "Klenner mache",
+    "Reset globe": "Globus zericksetze",
+    "Pause rotation": "Drehe aahalte",
+    "Rotate globe": "Globus drehe"
+  },
+  "ti": {
+    "Interactive atlas globe. Drag or use the arrow keys to rotate.": "በይነተገናኛ ናይ ኣትላስ ሉል መሬት። ንምዝዋር ጎትቱ ወይ መፍትሕታት ፍላጻ ተጠቐሙ።",
+    "Globe view": "ትርኢት ሉል መሬት",
+    "Flat map": "ጸፍጣፋ ካርታ",
+    "Zoom in": "ኣዕቢ",
+    "Zoom out": "ኣንእስ",
+    "Reset globe": "ሉል መሬት ዳግም ኣሰናድእ",
+    "Pause rotation": "ምዝዋር ንግዚኡ ኣቋርጽ",
+    "Rotate globe": "ሉል መሬት ኣዙር"
+  }
+}
