@@ -136,5 +136,19 @@ class HealthStudyTests(unittest.TestCase):
 
 
 
+    @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit not installed")
+    def test_japanese_panel_renders(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_string(
+            'import streamlit as st\nst.session_state["ns_network_language"]="ja"\nfrom health_study import health_panel\nhealth_panel()',
+            default_timeout=90,
+        ).run()
+        self.assertFalse(list(app.exception), str(app.exception))
+        self.assertIn("人間の健康", [h.value for h in app.header])
+        self.assertIn("DPAと医療事前指示書の年表",
+                      [h.value for h in app.subheader])
+        self.assertIn("DPAの歴史的な節目を選ぶ", [w.label for w in app.selectbox])
+        self.assertIn("HLCの歴史的な節目を選ぶ", [w.label for w in app.selectbox])
+
 if __name__ == "__main__":
     unittest.main()
