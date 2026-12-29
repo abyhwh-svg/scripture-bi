@@ -64,8 +64,8 @@ class HellenisticTests(unittest.TestCase):
         for code in ("es","pt","ja","zh","zh-Hant","he","ar","ru","el","fr","de"):
             self.assertNotEqual(data[code][key],key)
             self.assertTrue(all(r["name"] in data[code] for r in writings()))
-        self.assertEqual(sum(translation_complete(code) for code in expected),33)
-        for code in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he","hi","hy","uz","ko","it","ro","uk","pl","sv","tr","az","ka","vi","th","km","my","bn","ne","fa","ur","ps"):
+        self.assertEqual(sum(translation_complete(code) for code in expected),36)
+        for code in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he","hi","hy","uz","ko","it","ro","uk","pl","sv","tr","az","ka","vi","th","km","my","bn","ne","fa","ur","ps","nb","tl","af"):
             self.assertEqual(set(data[code]),required_translation_keys())
             self.assertTrue(translation_complete(code))
             self.assertTrue(all(data[code][key].strip() for key in required_translation_keys()))
@@ -103,6 +103,12 @@ class HellenisticTests(unittest.TestCase):
         self.assertEqual(year_label(-323,translator("fa"),"fa"),"۳۲۳ پیش از میلاد")
         self.assertEqual(year_label(-323,translator("ur"),"ur"),"۳۲۳ قبل مسیح")
         self.assertEqual(year_label(-323,translator("ps"),"ps"),"۳۲۳ له میلاد مخکې")
+        self.assertEqual(year_label(-323,translator("nb"),"nb"),"323 fvt.")
+        self.assertEqual(year_label(-323,translator("tl"),"tl"),"323 B.C.E.")
+        self.assertEqual(year_label(-323,translator("af"),"af"),"323 v.G.J.")
+        self.assertEqual(year_label(70,translator("nb"),"nb"),"70 evt.")
+        self.assertEqual(year_label(70,translator("tl"),"tl"),"70 C.E.")
+        self.assertEqual(year_label(70,translator("af"),"af"),"70 G.J.")
 
     def test_rtl_text_and_chronological_controls(self):
         self.assertEqual(year_label(-323,translator("ar"),"ar"),"٣٢٣ ق.م.")
@@ -126,7 +132,7 @@ class HellenisticTests(unittest.TestCase):
         fig2,_=figure_for_year(-323,lambda t:t,view="world")
         self.assertFalse(any(t.name=="Composition locations" for t in fig2.data))
         self.assertEqual(fig2.layout.geo.projection.type,"natural earth")
-        for locale in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he","hi","hy","uz","ko","it","ro","uk","pl","sv","tr","az","ka","vi","th","km","my","bn","ne","fa","ur","ps"):
+        for locale in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he","hi","hy","uz","ko","it","ro","uk","pl","sv","tr","az","ka","vi","th","km","my","bn","ne","fa","ur","ps","nb","tl","af"):
             tr=translator(locale)
             localized,_=figure_for_year(-301,tr,locale)
             self.assertIn(tr("Seleucus"),{trace.name for trace in localized.data})
