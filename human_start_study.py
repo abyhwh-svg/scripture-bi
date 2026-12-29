@@ -110,6 +110,51 @@ def comparison_payload(tr, locale):
         ],
     }
 
+ATLAS_COMPONENT = ROOT / "human_start_atlas_component"
+
+@lru_cache(maxsize=1)
+def atlas_study():
+    return json.loads((ROOT / "human_start_atlas.json").read_text(encoding="utf-8"))
+
+def human_atlas_payload(tr, locale):
+    """The visual introduction uses the same cited study records and local map data."""
+    from testament_study import local_digits
+    d = atlas_study()
+    original = study()
+    def text(value):
+        return local_digits(tr(value), locale)
+    def record(row):
+        return {"id": row["id"], "title": text(row["title"]),
+                "description": text(row["description"]),
+                "refs": translated_references(row["refs"], tr, locale)}
+    return {
+        "locale": locale,
+        "labels": {key: text(value) for key, value in d["labels"].items()},
+        "rivers": [{"id": row["id"], "name": text(row["name"]), "note": text(row["note"])} for row in d["rivers"]],
+        "heavenly": record(d["heavenly"]),
+        "roles": [record(row) for row in original["roles"]],
+        "roleNote": text(original["rankNote"]),
+        "spiritNote": text(original["comparisonNote"]),
+        "human": [record(row) for row in d["human"]],
+        "restoration": [record(row) for row in d["restoration"]],
+        "paths": comparison_payload(tr, locale)["paths"],
+        "sprite": sprite_url(),
+        "gardenRefs": translated_references(d["gardenRefs"], tr, locale),
+        "countries": json.loads((ATLAS_COMPONENT / "turkey-region.geojson").read_text(encoding="utf-8"))["features"],
+        "modernRivers": json.loads((ROOT / "assets/study/eden-rivers.json").read_text(encoding="utf-8")),
+        "sources": [{"title": text(title), "url": url} for title, url in d["sources"]],
+    }
+
+def atlas_translation_complete(locale):
+    if locale == "en":
+        return True
+    d = atlas_study()
+    catalog = locale_catalog().get(locale, {})
+    required = list(d["labels"].values())
+    required += [v for row in [d["heavenly"], *d["human"], *d["restoration"]] for v in (row["title"], row["description"])]
+    required += [v for row in d["rivers"] for v in (row["name"], row["note"])]
+    return all(value in catalog for value in required)
+
 def human_start_panel(key="human_start"):
     import streamlit as st
     import streamlit.components.v1 as components
@@ -120,6 +165,12 @@ def human_start_panel(key="human_start"):
     tr = translator(locale,network_translate)
     text = lambda value: local_digits(tr(value),locale)
     d = study()
+    # The cinematic entrance comes first; detailed, sourced studies remain below.
+    atlas = components.declare_component("human_start_atlas", path=str(ATLAS_COMPONENT))
+    atlas(content=human_atlas_payload(tr, locale), key=f"{key}_cinematic_atlas", default=None)
+    if not atlas_translation_complete(locale):
+        st.caption(tr("Translation of the new Human Start study is incomplete in this language."))
+    st.divider()
     st.subheader(tr(d["title"]))
     st.write(text(d["intro"]))
     st.markdown(refs_markdown(d["intro_refs"],tr,locale))

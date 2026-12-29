@@ -199,7 +199,10 @@ if page != "Atlas":
         st.header(t("Human Start"))
         _refresh_atlas_study("human_start_study",
                              ("human_start_study.json", "human_start_translations.json",
-                              "human_start_component/spirit-comparison.webp.b64"))
+                              "human_start_component/spirit-comparison.webp.b64",
+                              "human_start_atlas.json", "human_start_atlas_component/index.html",
+                              "human_start_atlas_component/turkey-region.geojson",
+                              "assets/study/eden-rivers.json"))
         from human_start_study import human_start_panel
         human_start_panel()
         st.divider()
