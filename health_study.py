@@ -134,7 +134,7 @@ def visual_studio_content(locale="en"):
     locale = result["locale"]
     t = lambda value: health_translate(value, locale)
     result["atlas"] = {
-        "medicalTitle": t("### Present-day medical care and patient blood management").removeprefix("### "),
+        "medicalTitle": t("Medical innovations"),
         "partsTitle": t("Primary blood components"),
         "oldTitle": t("Old Testament"),
         "newTitle": t("New Testament"),
