@@ -130,7 +130,30 @@ def localized_component_content(directory, locale="en"):
 
 
 def visual_studio_content(locale="en"):
-    return localized_component_content("health_visuals_component", locale)
+    result = localized_component_content("health_visuals_component", locale)
+    locale = result["locale"]
+    t = lambda value: health_translate(value, locale)
+    result["atlas"] = {
+        "medicalTitle": t("### Present-day medical care and patient blood management").removeprefix("### "),
+        "partsTitle": t("Primary blood components"),
+        "oldTitle": t("Old Testament"),
+        "newTitle": t("New Testament"),
+        "reference": t("[Clinical reference]({url})").split("]")[0].lstrip("["),
+        "source": t("[Read the supporting source]({url})").split("]")[0].lstrip("["),
+        "old": [{"ref": local_digits(t(ref), locale), "text": t(detail), "url": BIBLE + slug}
+                for ref, slug, detail in OLD],
+        "new": [{"ref": local_digits(t(ref), locale), "text": t(detail), "url": BIBLE + slug}
+                for ref, slug, detail in NEW],
+        "options": [{"id": key, "title": t(title), "text": t(detail), "url": url}
+                    for key, (title, detail, url) in zip(("pbm", "iron", "epo", "salvage", "loss"), OPTIONS)],
+        "dpa": {"title": t("DPA and advance medical directive chronology"),
+                "items": [{"date": local_digits(t(date), locale), "text": t(detail), "url": url}
+                          for date, detail, url in DPA_HISTORY]},
+        "hlc": {"title": t("Hospital Liaison Committee — worldwide development"),
+                "items": [{"date": local_digits(t(date), locale), "text": t(detail), "url": url}
+                          for date, detail, url in HLC_HISTORY]},
+    }
+    return result
 
 
 def hygiene_studio_content(locale="en"):
@@ -258,8 +281,6 @@ def render_medical_history(locale="en"):
 
 def health_panel():
     import streamlit as st
-    from testament_study import translate as testament_translate
-    from network_language import translate as network_translate
     locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
     st.header(navigation_label(locale))
     t = lambda value: health_translate(value, locale)
@@ -269,15 +290,12 @@ def health_panel():
         st.info(t('English medical and legal study text — translations require review before release. The linked Bible and JW resources offer language selection.'))
     st.caption(t('Educational study • Religious interpretation and clinical evidence are distinguished. Sources reviewed December 29, 2026.'))
     st.markdown(personal_choice_html(locale), unsafe_allow_html=True)
-    render_hygiene_studio(locale)
     st.markdown(t('### The sacredness of life and blood'))
-    st.markdown(study_html(locale,
-        t("Old Testament") if locale in HEALTH_LOCALES else testament_translate("Old Testament", locale, network_translate),
-        t("New Testament") if locale in HEALTH_LOCALES else testament_translate("New Testament", locale, network_translate), include_categories=False), unsafe_allow_html=True)
+    render_visual_studio(locale)
+    render_hygiene_studio(locale)
     st.markdown(t('**Hospital Liaison Committee (HLC): [worldwide contact directory]({HLC})**').format(HLC=HLC))
     st.markdown(t('### Hematology / Blood'))
     st.write(t('Hematology is the study of blood, blood-forming tissues and blood disorders. Routine diagnostic blood work is different from receiving a transfusion.'))
-    render_visual_studio(locale)
     st.markdown(t('### Clinical and biblical reference notes'))
     sample, salvage = st.columns(2)
     with sample:

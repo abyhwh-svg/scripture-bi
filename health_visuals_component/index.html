@@ -108,6 +108,69 @@ details p{padding:4px 12px 12px;margin:0}
 .vision-comparison b{color:#f6d498}
 @media(max-width:850px){.biblical-film-grid{grid-template-columns:1fr}.contrast-heading{min-height:0}}
 
+/* Desktop mirrors the scripture atlas; adjacent medical and scripture pairs remain together. */
+.health-atlas{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.12fr) minmax(0,1.2fr) minmax(0,.94fr) minmax(0,.94fr);gap:9px;align-items:start}
+.atlas-card{min-width:0;border:1px solid #566e7e;border-radius:14px;background:linear-gradient(150deg,#1a3448,#0e2335);padding:12px;overflow-wrap:anywhere}
+.atlas-card h3{font-size:1rem;line-height:1.3;margin-bottom:12px}
+.atlas-old{border-color:#8d7955;background:linear-gradient(145deg,#34403d,#1b2a32)}
+.atlas-new{border-color:#6689a4;background:linear-gradient(145deg,#284961,#142b3e)}
+.atlas-card .timeline-item p{font-size:.83rem}
+.atlas-parts .fraction-layout{grid-template-columns:minmax(0,1fr);gap:9px}
+.atlas-parts .tube-visual{flex-direction:column;padding:8px 5px;gap:8px}
+.atlas-parts .tube-group,.atlas-parts .tube{width:76px}
+.atlas-parts .tube{height:157px}
+.atlas-parts .component-menu{width:100%}
+.atlas-parts .component-button,.medical-tabs button{padding:7px 6px;font-size:.8rem;min-height:36px;line-height:1.22}
+.atlas-parts .part-detail{min-height:0;padding:9px;font-size:.82rem}
+.atlas-parts #part-title{font-size:.95rem}
+.atlas-parts .part-detail h4{font-size:.81rem}
+.atlas-parts summary{padding:8px;font-size:.8rem}
+.atlas-parts details p{padding:5px 8px;font-size:.8rem}
+.medical-tabs{display:grid;gap:7px}
+.medical-tabs button{text-align:left}
+.atlas-center{text-align:center;align-self:start}
+.atlas-center .scene-button{padding:0;border-radius:12px;background:#101d2b;overflow:visible}
+.atlas-center .film-stage{aspect-ratio:1;border-radius:50%;border:1px solid #8b9ba7;background:#0e1d2b;max-width:280px;margin:0 auto}
+.atlas-center .film-frame{object-fit:cover}
+.atlas-center .film-caption{justify-content:center;text-align:center;padding:8px;font-size:.82rem}
+.atlas-center .symbolic-banner{display:none;top:auto;bottom:15%;left:8%;width:84%;max-width:none;font-size:.65rem;padding:4px}
+.atlas-center [data-scene="alcohol"] .symbolic-banner{display:block}
+.symbol-frame{display:grid;place-items:center;opacity:0}
+.film-stage[data-scene="symbol"] .symbol-frame{opacity:1}
+.film-stage[data-scene="symbol"] .blood-frame,.film-stage[data-scene="alcohol"] .blood-frame{opacity:0}
+.no-blood{width:70%;height:70%;border:clamp(5px,.65vw,9px) solid #ed4655;border-radius:50%;position:relative;display:grid;place-items:center;background:#172b3c}
+.no-blood::after{content:"";position:absolute;width:105%;height:7%;background:#ed4655;transform:rotate(45deg);border-radius:5px}
+.bag-symbol{width:34%;height:48%;border:2px solid #ecd5d5;border-radius:5px;background:linear-gradient(#e9d5d5 12%,#a62d40 12%);color:#fff;display:grid;place-items:center;font-size:1.6rem;position:relative}
+.bag-symbol::after{content:"";position:absolute;top:100%;width:4px;height:15%;background:#d4d9df}
+.mechanism{margin:12px 0 4px;min-height:88px;border-radius:10px;background:#0b1d2d;border:1px solid #536c7b;position:relative;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden;padding:8px}
+.mechanism .node{display:grid;place-items:center;width:29px;height:29px;border:2px solid #b3d6e2;border-radius:7px;background:#1e4557;flex-shrink:0;color:#ffe5ae;font-size:.82rem;box-shadow:0 0 10px #8cbdd633}
+.mechanism .node.round{border-radius:50%;background:#983542;border-color:#f3aaa6;box-shadow:inset 0 0 0 5px #ba5360}
+.mechanism .node.marrow{height:40px;width:19px;border-radius:12px;background:repeating-linear-gradient(45deg,#e1bc9c 0 5px,#ba7071 5px 9px)}
+.mechanism .path{position:relative;flex:1;height:2px;max-width:42px;background:#7fa1ac;min-width:7px}
+.mechanism .path::after{content:"";position:absolute;width:7px;height:7px;top:-2.5px;left:0;border-radius:50%;background:#ffe4a1;box-shadow:0 0 8px #ffedba;animation:signal 2.2s linear infinite}
+.mechanism .path:nth-of-type(4)::after{animation-delay:.9s}
+.mechanism .cluster{display:grid;gap:3px;grid-template-columns:repeat(2,8px);align-items:center;justify-content:center}
+.mechanism .cluster i{height:8px;width:8px;border-radius:50%;background:#e1b384;animation:molecule 2s ease-in-out infinite}
+.mechanism .iron-particles i{background:#d69454;border-radius:2px;transform:rotate(45deg)}
+.mechanism .cluster i:nth-child(2n){animation-delay:.6s}
+.mechanism .cell{width:22px;height:17px;background:#ba4354;border:3px solid #eb8184;border-radius:50%;animation:cellAppear 3.8s ease-in-out infinite}
+.mechanism .stop{width:7px;height:34px;border-radius:4px;background:#f0dfaa;animation:molecule 2.5s ease-in-out infinite}
+@keyframes signal{0%{left:0;opacity:.4}80%{opacity:1}100%{left:100%;opacity:.4}}
+@keyframes molecule{50%{transform:translateY(-4px);opacity:.55}}
+@keyframes cellAppear{0%,15%{opacity:.35;transform:scale(.75)}65%,100%{opacity:1;transform:scale(1)}}
+.history-panel{border:1px solid #607685;background:#102538;border-radius:14px;padding:14px;margin-top:14px}
+.history-panel h3{font-size:1.1rem}
+.milestone-strip{display:flex;overflow-x:auto;gap:0;padding:9px 2px 8px;align-items:stretch;scrollbar-width:thin}
+.milestone-strip button{flex:1 0 auto;min-width:84px;background:transparent;color:#f3e6ce;border:0;border-radius:0;border-top:2px solid #b2a17e;position:relative;margin-top:12px;padding:13px 8px 7px;font-size:.82rem}
+.milestone-strip button::before{content:"";position:absolute;top:-7px;left:calc(50% - 6px);width:12px;height:12px;border:2px solid #b2a17e;border-radius:50%;background:#172e41}
+.milestone-strip button[aria-pressed=true]{color:#ffde9b;background:#263c4c;box-shadow:none}
+.milestone-strip button[aria-pressed=true]::before{background:#ffcd75;border-color:#ffcd75;box-shadow:0 0 8px #ffcd75}
+.milestone-detail{background:#0b1d2d;border-radius:9px;padding:10px 12px;font-size:.9rem}
+@media(max-width:1120px){.health-atlas{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"center center center center" "parts medical old new"}.atlas-center{grid-area:center;max-width:430px;width:100%;justify-self:center}.atlas-parts{grid-area:parts}.atlas-medical{grid-area:medical}.atlas-old{grid-area:old}.atlas-new{grid-area:new}}
+@media(max-width:840px){.health-atlas{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"center center" "parts medical" "old new"}.atlas-parts .tube-visual{flex-direction:row}.atlas-parts .component-menu{width:auto}}
+@media(max-width:480px){.health-atlas{gap:7px}.atlas-card{padding:9px}.atlas-parts .tube-visual{flex-direction:column}.atlas-parts .component-menu{width:100%}.atlas-center .film-stage{max-width:230px}.atlas-card h3{font-size:.95rem}.atlas-card .timeline-item p{font-size:.79rem}.mechanism{gap:4px;padding:5px}.mechanism .node{width:23px;height:23px}.mechanism .node.marrow{height:34px}}
+@media(max-width:340px){.health-atlas{grid-template-columns:1fr;grid-template-areas:"center" "parts" "medical" "old" "new"}}
+
 </style>
 </head>
 <body>
@@ -116,21 +179,9 @@ details p{padding:4px 12px 12px;margin:0}
     <div class="intro"><h2 data-t="studioTitle"></h2><p data-t="studioIntro"></p></div>
     <button type="button" class="motion-button" id="motion" aria-pressed="false" data-t="pause"></button>
   </header>
-  <section class="panel" aria-labelledby="route-title">
-    <h3 id="route-title" data-t="routeTitle"></h3><p data-t="routeIntro"></p>
-    <button type="button" id="route-toggle" class="scene-button" aria-label="Change illustration">
-      <div id="object-stage" class="film-stage" data-scene="blood" aria-hidden="true">
-        <img class="film-frame blood-frame" src="art/hospital-blood.webp" alt="" width="1280" height="720">
-        <img class="film-frame alcohol-frame" src="art/hospital-alcohol.webp" alt="" width="1280" height="720">
-        <span class="symbolic-banner" data-t="symbolicOnly"></span>
-      </div>
-      <div class="film-caption"><span id="route-caption"></span><span data-t="routeToggle"></span></div>
-    </button>
-    <p data-t="routeCaption"></p><p class="study-note warn" data-t="routeCaution"></p>
-  </section>
-  <section class="panel" aria-labelledby="parts-title">
-    <h3 id="parts-title" data-t="partsTitle"></h3><p data-t="partsIntro"></p>
-    <div class="whole-choice"><span class="status objection" data-t="wholeStatus"></span><span class="status choice" data-t="choiceStatus"></span></div>
+  <div class="health-atlas">
+  <section class="atlas-card atlas-parts" aria-labelledby="parts-title">
+    <h3 id="parts-title"></h3>
     <div class="fraction-layout">
       <div class="tube-visual">
         <div class="tube-group"><div class="tube-top" aria-hidden="true"></div>
@@ -147,8 +198,33 @@ details p{padding:4px 12px 12px;margin:0}
         <h4 data-t="fractionsHeading"></h4><div id="fractions"></div>
       </div>
     </div>
-    <p class="study-note" data-t="fractionsNote"></p>
+
   </section>
+  <section class="atlas-card atlas-medical" aria-labelledby="medical-title">
+    <h3 id="medical-title"></h3>
+    <div id="medical-tabs" class="medical-tabs" role="group"></div>
+    <div id="mechanism" class="mechanism" aria-hidden="true"></div>
+    <p id="medical-detail" class="caption" aria-live="polite"></p><div id="medical-source"></div>
+  </section>  <section class="atlas-card atlas-center" aria-labelledby="route-title">
+    <h3 id="route-title" data-t="bagLabel"></h3>
+    <button type="button" id="route-toggle" class="scene-button" aria-label="Change illustration">
+      <div id="object-stage" class="film-stage" data-scene="symbol" aria-hidden="true">
+        <div class="film-frame symbol-frame"><div class="no-blood"><div class="bag-symbol">+</div></div></div>
+        <img class="film-frame blood-frame" src="art/hospital-blood.webp" alt="" width="1280" height="720">
+        <img class="film-frame alcohol-frame" src="art/hospital-alcohol.webp" alt="" width="1280" height="720">
+        <span class="symbolic-banner" data-t="symbolicOnly"></span>
+      </div>
+      <div class="film-caption"><span id="route-caption"></span><span data-t="routeToggle"></span></div>
+    </button>
+    <p data-t="routeCaption" class="caption"></p>
+  </section>
+  <section class="atlas-card atlas-old" aria-labelledby="atlas-old-title"><h3 id="atlas-old-title"></h3><div id="atlas-old-list"></div></section>
+  <section class="atlas-card atlas-new" aria-labelledby="atlas-new-title"><h3 id="atlas-new-title"></h3><div id="atlas-new-list"></div></section>
+  </div>
+  <div class="whole-choice"><span class="status objection" data-t="wholeStatus"></span><span class="status choice" data-t="choiceStatus"></span></div>
+  <p class="study-note" data-t="fractionsNote"></p><p class="study-note warn" data-t="routeCaution"></p><p class="study-note warn" data-t="careCaution"></p>
+  <section class="history-panel" aria-labelledby="atlas-dpa-title"><h3 id="atlas-dpa-title"></h3><div class="milestone-strip" id="dpa-strip"></div><div class="milestone-detail" id="dpa-detail" aria-live="polite"></div></section>
+  <section class="history-panel" aria-labelledby="atlas-hlc-title"><h3 id="atlas-hlc-title"></h3><div class="milestone-strip" id="hlc-strip"></div><div class="milestone-detail" id="hlc-detail" aria-live="polite"></div></section>
   <section class="panel" aria-labelledby="care-title">
     <h3 id="care-title" data-t="careTitle"></h3>
     <div class="care-grid">
@@ -203,7 +279,7 @@ details p{padding:4px 12px 12px;margin:0}
   const $=id=>document.getElementById(id);
   const send=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type,...extra},'*');
   const studio=$('studio'), media=matchMedia('(prefers-reduced-motion: reduce)');
-  let data=null, labels={}, part='plasma', scene='blood', vision='sheet', playing=!media.matches, interval=null, lastHeight=0;
+  let data=null, labels={}, part='plasma', scene='symbol', vision='sheet', playing=!media.matches, interval=null, lastHeight=0;
   let lastManualRoute=0,lastManualVision=0,lastData='';
   function resizeFrame(){
     const height=Math.ceil(document.body.getBoundingClientRect().height)+5;
@@ -217,15 +293,16 @@ details p{padding:4px 12px 12px;margin:0}
     $('motion').setAttribute('aria-label',on?labels.pause:labels.resume);
     if(interval)clearInterval(interval);
     if(on)interval=setInterval(()=>{
-      if(Date.now()-lastManualRoute>5500)setRoute(scene==='blood'?'alcohol':'blood');
+      if(Date.now()-lastManualRoute>5500)setRoute(nextRoute());
       if(Date.now()-lastManualVision>5500)setVision(vision==='sheet'?'people':'sheet');
     },4400);
     resizeFrame();
   }
+  function nextRoute(){return ({symbol:'blood',blood:'alcohol',alcohol:'symbol'})[scene]||'symbol'}
   function setRoute(next){
     scene=next;
     $('object-stage').dataset.scene=next;
-    $('route-caption').textContent=scene==='blood'?labels.bagLabel:labels.bottleLabel;
+    $('route-caption').textContent=scene==='alcohol'?labels.bottleLabel:labels.bagLabel;
     $('route-toggle').setAttribute('aria-label',labels.routeToggle+' — '+$('route-caption').textContent);
   }
   function setVision(next){
@@ -260,8 +337,52 @@ details p{padding:4px 12px 12px;margin:0}
     for(const item of items){
       const article=document.createElement('article');article.className='timeline-item';
       addAnchor(article,item.url,item.ref);
-      const h=document.createElement('strong'),p=document.createElement('p');h.textContent=item.title;p.textContent=item.text;article.append(h,p);target.append(article);
+      const h=document.createElement('strong'),p=document.createElement('p');h.textContent=item.title||'';p.textContent=item.text;article.append(h,p);target.append(article);
     }
+  }
+
+  let activeMedical='salvage';
+  // These small, non-procedural diagrams illustrate principles, never a medical device setup.
+  const sketches={
+    pbm:'<span class="node">+</span><span class="path"></span><span class="node round"></span><span class="path"></span><span class="node">✓</span>',
+    iron:'<span class="cluster iron-particles"><i></i><i></i><i></i><i></i></span><span class="path"></span><span class="node marrow"></span><span class="path"></span><span class="cell"></span>',
+    epo:'<span class="cluster"><i></i><i></i><i></i><i></i></span><span class="path"></span><span class="node marrow"></span><span class="path"></span><span class="cell"></span>',
+    salvage:'<span class="node round"></span><span class="path"></span><span class="node">⟳</span><span class="path"></span><span class="node round"></span>',
+    loss:'<span class="node round"></span><span class="path"></span><span class="stop"></span><span class="node">✓</span>'
+  };
+  function medicalSelect(id){
+    const item=data.atlas.options.find(x=>x.id===id);if(!item)return;activeMedical=id;
+    for(const btn of $('medical-tabs').children)btn.setAttribute('aria-pressed',String(btn.dataset.id===id));
+    $('mechanism').innerHTML=sketches[id]||'';
+    $('mechanism').dataset.kind=id;
+    $('medical-detail').textContent=item.text;
+    $('medical-source').replaceChildren();addAnchor($('medical-source'),item.url,data.atlas.reference);
+    resizeFrame();
+  }
+  function historyStrip(key,history){
+    $('atlas-'+key+'-title').textContent=history.title;
+    const strip=$(key+'-strip'),detail=$(key+'-detail');strip.replaceChildren();
+    strip.setAttribute('role','group');strip.setAttribute('aria-label',history.title);
+    const show=i=>{
+      for(const [j,button] of Array.from(strip.children).entries())button.setAttribute('aria-pressed',String(i===j));
+      detail.replaceChildren();const strong=document.createElement('strong'),p=document.createElement('p');
+      strong.textContent=history.items[i].date;p.textContent=history.items[i].text;
+      detail.append(strong,p);addAnchor(detail,history.items[i].url,data.atlas.source);resizeFrame();
+    };
+    history.items.forEach((item,i)=>{
+      const button=document.createElement('button');button.type='button';button.textContent=item.date;
+      button.setAttribute('aria-controls',key+'-detail');button.addEventListener('click',()=>show(i));strip.append(button);
+    });
+    show(0);
+  }
+  function renderAtlas(atlas){
+    $('parts-title').textContent=atlas.partsTitle;$('medical-title').textContent=atlas.medicalTitle;
+    $('atlas-old-title').textContent=atlas.oldTitle;$('atlas-new-title').textContent=atlas.newTitle;
+    timeline(atlas.old,$('atlas-old-list'));timeline(atlas.new,$('atlas-new-list'));
+    const tabs=$('medical-tabs');tabs.replaceChildren();tabs.setAttribute('aria-label',atlas.medicalTitle);
+    for(const item of atlas.options){const b=document.createElement('button');b.type='button';b.textContent=item.title;b.dataset.id=item.id;
+      b.setAttribute('aria-controls','medical-detail');b.addEventListener('click',()=>medicalSelect(item.id));tabs.append(b)}
+    medicalSelect(activeMedical);historyStrip('dpa',atlas.dpa);historyStrip('hlc',atlas.hlc);
   }
   function render(payload){
     if(!payload||!Array.isArray(payload.components)||!payload.labels)return;
@@ -287,12 +408,13 @@ details p{padding:4px 12px 12px;margin:0}
     timeline(data.old,$('old-timeline'));timeline(data.new,$('new-timeline'));
     $('source-list').replaceChildren();for(const source of data.sources){const li=document.createElement('li');addAnchor(li,source.url,source.title);$('source-list').append(li)}
     studio.hidden=false;
+    renderAtlas(data.atlas);
     selectPart(data.components.some(c=>c.id===part)?part:data.components[0].id);
     setRoute(scene);setVision(vision);setMotion(playing);
     resizeFrame();
   }
   for(const b of document.querySelectorAll('.tube [data-part]'))b.addEventListener('click',()=>selectPart(b.dataset.part));
-  $('route-toggle').addEventListener('click',()=>{lastManualRoute=Date.now();setRoute(scene==='blood'?'alcohol':'blood')});
+  $('route-toggle').addEventListener('click',()=>{lastManualRoute=Date.now();setRoute(nextRoute())});
   $('vision-toggle').addEventListener('click',()=>{lastManualVision=Date.now();setVision(vision==='sheet'?'people':'sheet')});
   $('motion').addEventListener('click',()=>setMotion(!playing));
   $('sources').addEventListener('toggle',resizeFrame);

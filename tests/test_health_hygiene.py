@@ -45,7 +45,7 @@ class HealthHygieneTests(unittest.TestCase):
 
     def test_placement_and_localized_evidence_links(self):
         page=(ROOT/"health_study.py").read_text().split("def health_panel():",1)[1]
-        self.assertLess(page.index("render_hygiene_studio(locale)"),page.index("The sacredness of life and blood"))
+        self.assertLess(page.index("render_visual_studio(locale)"),page.index("render_hygiene_studio(locale)"))
         self.assertLess(page.index("The sacredness of life and blood"),page.index("render_visual_studio(locale)"))
         self.assertNotIn("health-category health-declined",study_html(include_categories=False))
         self.assertNotIn('aria-label="Scriptures on blood"',study_html(include_scriptures=False))
