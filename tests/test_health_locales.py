@@ -44,6 +44,7 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertIn("fr", HEALTH_LOCALES)
         self.assertIn("de", HEALTH_LOCALES)
         self.assertIn("it", HEALTH_LOCALES)
+        self.assertIn("ru", HEALTH_LOCALES)
         for locale, catalog in HEALTH_LOCALES.items():
             self.assertFalse(required - catalog.keys(), (locale, required - catalog.keys()))
             for key in required:
@@ -159,6 +160,31 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertEqual(ancient["locale"], "it")
         self.assertIn("Levitico", ancient["cards"][0]["ref"])
         self.assertIn("non costituisce una diagnosi attendibile", ancient["cards"][0]["boundary"])
+        self.assertEqual([x["image"] for x in ancient["cards"]],
+                         [x["image"] for x in hygiene_studio_content()["cards"]])
+
+    def test_russian_page_and_component_text(self):
+        html = study_html("ru")
+        for value in ("Ветхий Завет", "Новый Завет", "Бытие 9:4",
+                      "Деяния 15:20, 28–29", "Цельная донорская кровь",
+                      "Индивидуальное решение по совести", "не медицинское указание"):
+            self.assertIn(value, html)
+        self.assertNotIn("Whole donor blood", html)
+        self.assertEqual(navigation_label("ru"), "Здоровье человека")
+        self.assertEqual(html.count("Индивидуальное решение по совести"), 3)
+        en, ru = visual_studio_content(), visual_studio_content("ru")
+        self.assertEqual(ru["locale"], "ru")
+        self.assertEqual(ru["components"][0]["fractions"][0]["title"], "Альбумин")
+        self.assertIn("Никогда не вводите алкогольные напитки", ru["labels"]["routeCaution"])
+        self.assertIn("Не откладывайте неотложную помощь", ru["labels"]["careCaution"])
+        self.assertIn("Петру, а не Павлу", ru["labels"]["visionText"])
+        for key in ("old", "new", "sources"):
+            self.assertEqual([x["url"] for x in en[key]], [x["url"] for x in ru[key]])
+        self.assertEqual([x["id"] for x in en["components"]], [x["id"] for x in ru["components"]])
+        ancient = hygiene_studio_content("ru")
+        self.assertEqual(ancient["locale"], "ru")
+        self.assertIn("Левит", ancient["cards"][0]["ref"])
+        self.assertIn("не является надёжной диагностикой", ancient["cards"][0]["boundary"])
         self.assertEqual([x["image"] for x in ancient["cards"]],
                          [x["image"] for x in hygiene_studio_content()["cards"]])
 

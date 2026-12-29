@@ -190,7 +190,7 @@ def committee_growth_html(locale="en"):
     items = []
     for year, count, approx in (("1992", 811, False), ("1993", 854, False), ("Today", 2000, True)):
         label = t(year)
-        separator = {"es": ".", "pt": ".", "de": ".", "it": ".", "fr": " "}.get(locale, ",")
+        separator = {"es": ".", "pt": ".", "de": ".", "it": ".", "fr": " ", "ru": " "}.get(locale, ",")
         number = escape(local_digits(f"{count:,}".replace(",", separator), locale)) + ("+" if approx else "")
         items.append(f'<div style="display:grid;grid-template-columns:5.3rem 1fr 4.4rem;gap:9px;align-items:center;margin:9px 0"><strong>{label}</strong><div style="background:#64748b35;border-radius:7px;height:17px"><div style="width:{count/2000*100:.1f}%;height:17px;border-radius:7px;background:linear-gradient(90deg,#357a99,#d8ac58)"></div></div><strong>{number}</strong></div>')
     return f'<div dir="{"rtl" if locale in RTL else "ltr"}" role="group" aria-label="{t("Reported Hospital Liaison Committee counts")}"><strong>{t("Reported Hospital Liaison Committee counts")}</strong>{"".join(items)}<small>{t("Selected reporting years; the current figure is a lower bound, not an exact total.")}</small></div>'
@@ -207,6 +207,8 @@ def dpa_artwork(locale="en"):
         return HISTORY_ART / "dpa-history-fr.webp", t("Original study illustration — French")
     if locale == "it":
         return HISTORY_ART / "dpa-history-it.webp", t("Original study illustration — Italian")
+    if locale == "ru":
+        return HISTORY_ART / "dpa-history-ru.webp", t("Original study illustration — Russian")
     return HISTORY_ART / "dpa-history-en.webp", t("Original study illustration — English")
 
 
