@@ -54,6 +54,7 @@ a {color: #91d5ef !important;}
 @media (max-width:700px) {
 [data-testid="stHorizontalBlock"] {flex-wrap:wrap!important;}
 [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {flex:1 1 100%!important;width:100%!important;min-width:0!important;}
+.st-key-atlas_top_nav [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {flex:1 1 calc(50% - .5rem)!important;width:calc(50% - .5rem)!important;min-width:0!important;}
 .st-key-timeline_desktop {display:none!important;}
 .st-key-timeline_mobile {display:block!important;}
 }
@@ -88,8 +89,11 @@ if not st.session_state.atlas_open:
     st.stop()
 
 if st.button(t("← Home"), key="atlas_home"):
-    st.session_state.atlas_open = False
-    st.session_state.entrance_generation = st.session_state.get("entrance_generation",0)+1
+    # The entrance globe is for first arrival, not the in-app Home destination.
+    st.session_state.atlas_open = True
+    st.session_state.atlas_page = "Atlas"
+    if "archaeology" in st.query_params:
+        del st.query_params["archaeology"]
     st.rerun()
 
 @st.cache_data
@@ -244,20 +248,13 @@ if page != "Atlas":
         from people_research import people_panel
         people_panel()
     st.stop()
-with st.expander(t("More research workspaces")):
-    for area in areas:
-        if st.button(health_navigation_label(health_locale) if area == "Human Health" else timeline_translate(health_locale, t)(area),key="nav_"+area):
-            st.session_state.atlas_page=area
-            st.rerun()
-
-timeline_panel()
-
-a,b,c,d = st.columns(4)
-a.metric(t("Bible books"), len(books))
-b.metric(t("Mapped places"), len(places))
-c.metric(t("Event records"), len(events))
-d.metric(t("Research mode"), t("Atlas"))
-filters, map_panel, insights = st.columns([1.15, 3.2, 1.15], gap="medium")
+# Reserve a single responsive group for the two Testaments and central globe.
+with st.container(key="atlas_testament_globe"):
+    filters, map_panel, insights = st.columns([1.15, 3.2, 1.15], gap="medium")
+# Reserve this position before declaring the advanced map controls: the narrative
+# timeline is visually immediately below the atlas even though the globe needs
+# those controls to calculate its markers.
+message_timeline_slot = st.container(key="atlas_message_timeline")
 divisions = books["testament"].dropna().unique().tolist()
 book_choices, chosen_writers = [], []
 for col, division, label in [(filters,"Hebrew Scriptures","Old Testament"),(insights,"Greek Scriptures","New Testament")]:
@@ -354,6 +351,20 @@ with map_panel:
     if view == "Globe":
         st.caption(t("Drag with a mouse or finger to turn the globe. It stays where you leave it. Select Rotate globe to resume spinning. Scroll or use + and − to zoom."))
     st.caption(t("Gold star = selected focus. Hover over markers for details. Coordinates are approximate."))
+with message_timeline_slot:
+    timeline_panel()
+
+with st.expander(t("More research workspaces")):
+    for area in areas:
+        if st.button(health_navigation_label(health_locale) if area == "Human Health" else timeline_translate(health_locale, t)(area),key="nav_"+area):
+            st.session_state.atlas_page=area
+            st.rerun()
+
+a,b,c,d = st.columns(4)
+a.metric(t("Bible books"), len(books))
+b.metric(t("Mapped places"), len(places))
+c.metric(t("Event records"), len(events))
+d.metric(t("Research mode"), t("Atlas"))
 st.subheader(t("Entire Bible — horizontal chronology"))
 from chronology import completion_range
 timeline = go.Figure()
