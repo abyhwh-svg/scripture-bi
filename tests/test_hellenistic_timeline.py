@@ -64,8 +64,8 @@ class HellenisticTests(unittest.TestCase):
         for code in ("es","pt","ja","zh","zh-Hant","he","ar","ru","el","fr","de"):
             self.assertNotEqual(data[code][key],key)
             self.assertTrue(all(r["name"] in data[code] for r in writings()))
-        self.assertEqual(sum(translation_complete(code) for code in expected),21)
-        for code in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he","hi","hy","uz","ko","it","ro","uk","pl","sv"):
+        self.assertEqual(sum(translation_complete(code) for code in expected),24)
+        for code in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he","hi","hy","uz","ko","it","ro","uk","pl","sv","tr","az","ka"):
             self.assertEqual(set(data[code]),required_translation_keys())
             self.assertTrue(translation_complete(code))
             self.assertTrue(all(data[code][key].strip() for key in required_translation_keys()))
@@ -73,7 +73,7 @@ class HellenisticTests(unittest.TestCase):
             for r in writings():
                 self.assertNotEqual(tr(r["context"]),r["context"])
             self.assertNotEqual(tr("Maccabean revolt"),"Maccabean revolt")
-        self.assertFalse(translation_complete("tr"))
+        self.assertFalse(translation_complete("vi"))
         component=(ROOT/"hellenistic_timeline_component"/"index.html").read_text()
         self.assertIn('scroller.addEventListener("scroll"',component)
         self.assertIn("streamlit:setComponentValue",component)
@@ -91,6 +91,9 @@ class HellenisticTests(unittest.TestCase):
         self.assertEqual(year_label(-323,translator("uk"),"uk"),"323 до н. е.")
         self.assertEqual(year_label(-323,translator("pl"),"pl"),"323 p.n.e.")
         self.assertEqual(year_label(-323,translator("sv"),"sv"),"323 f.v.t.")
+        self.assertEqual(year_label(-323,translator("tr"),"tr"),"323 MÖ")
+        self.assertEqual(year_label(-323,translator("az"),"az"),"323 e.ə.")
+        self.assertEqual(year_label(-323,translator("ka"),"ka"),"323 ძვ. წ.")
 
     def test_rtl_text_and_chronological_controls(self):
         self.assertEqual(year_label(-323,translator("ar"),"ar"),"٣٢٣ ق.م.")
@@ -114,7 +117,7 @@ class HellenisticTests(unittest.TestCase):
         fig2,_=figure_for_year(-323,lambda t:t,view="world")
         self.assertFalse(any(t.name=="Composition locations" for t in fig2.data))
         self.assertEqual(fig2.layout.geo.projection.type,"natural earth")
-        for locale in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he","hi","hy","uz","ko","it","ro","uk","pl","sv"):
+        for locale in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he","hi","hy","uz","ko","it","ro","uk","pl","sv","tr","az","ka"):
             tr=translator(locale)
             localized,_=figure_for_year(-301,tr,locale)
             self.assertIn(tr("Seleucus"),{trace.name for trace in localized.data})
