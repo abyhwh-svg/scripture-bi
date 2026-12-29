@@ -187,7 +187,7 @@ if page != "Atlas":
         photo_archive()
         research_panel(evidence)
     elif workspace == "Human Health":
-        _refresh_atlas_study("health_study", ("health_nav.json",))
+        _refresh_atlas_study("health_study", ("health_nav.json", "health_visuals_component/content.json", "health_visuals_component/index.html"))
         from health_study import health_panel
         health_panel()
     elif workspace == "Human Start":

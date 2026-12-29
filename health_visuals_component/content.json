@@ -1,0 +1,208 @@
+{
+  "labels": {
+    "studioTitle": "Interactive blood and dietary study",
+    "studioIntro": "Explore the difference between a religious analogy, diagnostic blood sampling, blood components, and medical treatment. All diagrams are original educational schematics, not instructions for performing procedures.",
+    "pause": "Pause animation",
+    "resume": "Play animation",
+    "motionOff": "Animations paused",
+    "motionOn": "Animations playing",
+    "routeTitle": "01 · The meaning of abstaining",
+    "routeIntro": "Touch the illustration to alternate between a symbolic blood bag and an inverted beverage-alcohol bottle. The animation compares the religious idea of abstaining, not the medical actions or effects.",
+    "routeToggle": "Change illustration",
+    "bagLabel": "Whole donor blood",
+    "bottleLabel": "Beverage alcohol (symbol only)",
+    "personLabel": "Person",
+    "routeCaption": "Route-of-administration analogy: changing the route does not change a commitment to abstain. Jehovah’s Witnesses apply that reasoning to whole donor blood.",
+    "routeCaution": "This is a religious analogy, not a claim that a transfusion is physiologically the same as drinking blood or drinking alcohol. Never inject beverage alcohol. The symbolic tubing shows no actual procedure or injection technique.",
+    "partsTitle": "02 · What is inside blood?",
+    "partsIntro": "Choose a labeled layer or component, then open its fraction explanations. The tube represents separated blood; the layer sizes are illustrative and not to scale.",
+    "wholeStatus": "Whole donor blood: Witness religious objection",
+    "choiceStatus": "Primary components and fractions: individual conscience decisions",
+    "buffyLabel": "White cells + platelets",
+    "tubeLabel": "Separated blood test tube",
+    "fractionsHeading": "Examples of related substances or fractions",
+    "fractionsNote": "Not every preparation is derived from blood; some are made by other methods. A clinician can identify the product, source, indication, risks and alternatives. The current Witness guidance leaves acceptance of primary components and fractions to the individual.",
+    "careTitle": "03 · Own-blood procedures and clinical care",
+    "careCaution": "Educational diagrams, not treatment recommendations. Treatments differ by patient and may not substitute for a medically necessary transfusion. Do not delay emergency care.",
+    "sampleTitle": "Blood work · diagnostic sample",
+    "sampleCaption": "A clinician takes a sample of the patient’s own blood for a laboratory test. No donor blood is transfused. Many Witnesses accept routine blood tests.",
+    "sampleCheck": "May be accepted · routine diagnostic care",
+    "samplePerson": "Patient’s own blood",
+    "sampleTube": "Laboratory sample",
+    "salvageTitle": "Cell salvage · return to the same patient",
+    "salvageCaption": "During suitable surgery, a cell-salvage device may collect blood lost at the surgical site, process and wash it, and return processed red cells to the same patient. It is not a vein-to-vein collection circuit.",
+    "salvageCheck": "May be accepted · individual conscience decision",
+    "salvageSource": "Surgical-site blood loss",
+    "salvageMachine": "Cell-salvage processing",
+    "salvageReturn": "Return to same patient",
+    "salvageLoop": "Same patient throughout · conceptual flow, not a clinical setup",
+    "dietTitle": "04 · Dietary application",
+    "dietIntro": "Compare the ancient Mosaic dietary law with the New Testament account of Peter and Cornelius. Then follow the later decree recorded in Acts.",
+    "oldLabel": "Old Testament · Mosaic Law",
+    "newLabel": "New Testament · Acts and the apostles",
+    "locustTitle": "Locusts and wild honey",
+    "locustText": "John the Baptizer ate locusts and wild honey (Matthew 3:4); certain locusts were explicitly permitted under the Mosaic Law (Leviticus 11:21–22). The account is not a general rule permitting all insects.",
+    "visionTitle": "Peter’s vision and its meaning",
+    "visionScene": "A sheet containing animals descends",
+    "visionPeople": "People of different nations welcomed",
+    "visionToggle": "Change vision scene",
+    "visionText": "The vision was given to Peter, not Paul. Peter explained that he should not treat any person as unclean; Cornelius and his household received the good news. The immediate application is acceptance of people from the nations, not a command to consume blood.",
+    "foodTitle": "Present-day dietary application",
+    "foodText": "Jehovah’s Witnesses avoid eating blood and meat from animals that have not been properly bled. Red color or meat juices alone do not establish the presence of blood; myoglobin accounts for much of meat’s color. Use safe food handling and a food thermometer rather than color alone to judge doneness.",
+    "insectTitle": "Insects and informed personal decisions",
+    "insectText": "Insects have an open circulatory system with hemolymph, which differs from vertebrate circulation. This biological difference is not itself a religious ruling. Consider your conscience, appropriate information and food safety; do not infer that all insects are edible, or that blood must be avoided based on color alone.",
+    "corneliusNote": "Historical boundary: Acts records the conversion of Cornelius, not his views about modern blood transfusion. A modern treatment decision cannot be attributed to him as a documented event.",
+    "sourcesTitle": "Read the sources",
+    "externalNote": "Source pages may open in English; Bible editions may offer other languages.",
+    "bottleMark": "ALCOHOL",
+    "buffyMark": "WBC + PLT"
+  },
+  "components": [
+    {
+      "id": "plasma",
+      "title": "Plasma",
+      "description": "The liquid part of blood carries water, dissolved substances and proteins. It contains several distinct proteins used in some medical preparations.",
+      "fractions": [
+        {
+          "title": "Albumin",
+          "description": "A protein produced by the liver that helps maintain fluid within blood vessels and transports other substances."
+        },
+        {
+          "title": "Immunoglobulins (antibodies)",
+          "description": "Immune proteins that recognize particular targets. Some medical immunoglobulin preparations are derived from donated plasma."
+        },
+        {
+          "title": "Clotting factors",
+          "description": "Proteins that participate in forming clots. Some concentrates are plasma-derived; others are produced through different methods."
+        }
+      ]
+    },
+    {
+      "id": "white",
+      "title": "White blood cells",
+      "description": "Immune cells involved in defending the body against infections and other threats.",
+      "fractions": [
+        {
+          "title": "Interferons and interleukins",
+          "description": "Signaling proteins produced by immune and other cells. A medical preparation may be produced by methods that do not use donated blood; confirm its source with the clinician."
+        }
+      ]
+    },
+    {
+      "id": "platelets",
+      "title": "Platelets",
+      "description": "Small cell fragments that help stop bleeding by contributing to clot formation.",
+      "fractions": [
+        {
+          "title": "Platelet-derived proteins",
+          "description": "Platelets contain and release proteins involved in clotting and tissue repair. Preparations vary in composition and source; a platelet product is not automatically a purified fraction."
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "title": "Red blood cells",
+      "description": "Cells that carry oxygen to tissues through the protein hemoglobin.",
+      "fractions": [
+        {
+          "title": "Hemoglobin",
+          "description": "The oxygen-carrying protein inside red cells. Isolated hemoglobin is distinct from intact red cells; medical preparations and availability differ."
+        }
+      ]
+    }
+  ],
+  "old": [
+    {
+      "ref": "Leviticus 11:21–22",
+      "title": "Certain locusts permitted",
+      "text": "The Law identified particular winged insects that could be eaten.",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books/leviticus/11/"
+    },
+    {
+      "ref": "Leviticus 17:10–14",
+      "title": "The sacredness of blood",
+      "text": "The Law prohibited eating blood and associated blood with life.",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books/leviticus/17/"
+    },
+    {
+      "ref": "Deuteronomy 12:23–24",
+      "title": "Do not eat blood",
+      "text": "Israelites were instructed to pour out the blood rather than eat it.",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books/deuteronomy/12/"
+    }
+  ],
+  "new": [
+    {
+      "ref": "Matthew 3:4",
+      "title": "John the Baptizer",
+      "text": "His food included locusts and wild honey.",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books/matthew/3/"
+    },
+    {
+      "ref": "Acts 10:9–16, 28, 34–35",
+      "title": "Peter and Cornelius",
+      "text": "Peter understood the vision to show that God does not regard people of other nations as unclean. Cornelius and his household heard the message.",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books/acts/10/"
+    },
+    {
+      "ref": "Acts 15:20, 28–29",
+      "title": "The apostles reaffirm abstaining from blood",
+      "text": "The apostles and elders did not require Gentile believers to observe the full Mosaic Law, but they did instruct Christians to abstain from blood.",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books/acts/15/"
+    },
+    {
+      "ref": "Acts 16:4; 21:25",
+      "title": "Paul helps convey the decision",
+      "text": "Paul and his companions delivered the Jerusalem decrees for observance; Acts 21 repeats the direction to believers from the nations.",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books/acts/16/"
+    },
+    {
+      "ref": "Colossians 4:14",
+      "title": "Luke, the physician",
+      "text": "Paul identifies Luke as a physician. Luke is traditionally identified as the writer of Acts; the decree recorded there came from the apostles and elders, not from Luke alone.",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books/colossians/4/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Official Witness announcement, September 18, 2026: primary components are personal decisions",
+      "url": "https://www.jw.org/en/global-communications/country/global-news/Jehovahs-Witnesses-Each-Witness-Now-Decides-Whether-to-Accept-or-Donate-Main-Blood-Components/"
+    },
+    {
+      "title": "Witness study: respect for life and blood",
+      "url": "https://www.jw.org/en/library/series/more-topics/jehovahs-witnesses-view-blood/"
+    },
+    {
+      "title": "Current Witness guidance on use of one's own blood",
+      "url": "https://www.jw.org/en/library/series/more-topics/jehovahs-witnesses-view-use-of-own-blood/"
+    },
+    {
+      "title": "MedlinePlus: blood and its components",
+      "url": "https://medlineplus.gov/blood.html"
+    },
+    {
+      "title": "MedlinePlus: blood testing",
+      "url": "https://medlineplus.gov/lab-tests/what-you-need-to-know-about-blood-testing/"
+    },
+    {
+      "title": "NHS patient information: intraoperative cell salvage",
+      "url": "https://www.nlg.nhs.uk/resources/intra-operative-cell-salvage/"
+    },
+    {
+      "title": "Acts 21:25 — direction repeated",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books/acts/21/"
+    },
+    {
+      "title": "USDA: what determines meat color?",
+      "url": "https://ask.fsis.usda.gov/article/What-determines-the-color-of-meat"
+    },
+    {
+      "title": "FoodSafety.gov: safe cooking temperatures",
+      "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+    },
+    {
+      "title": "NC State University: insect circulatory system",
+      "url": "https://genent.cals.ncsu.edu/bug-bytes/circulatory-system/"
+    }
+  ]
+}

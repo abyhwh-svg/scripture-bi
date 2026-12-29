@@ -96,6 +96,17 @@ def study_html(locale="en", old_heading="Old Testament", new_heading="New Testam
 </div>
 """
 
+def visual_studio_content():
+    """Load the English visual study independently of its drawing/animation code."""
+    return json.loads((ROOT / "health_visuals_component" / "content.json").read_text(encoding="utf-8"))
+
+
+def render_visual_studio():
+    import streamlit.components.v1 as components
+    studio = components.declare_component("health_visual_studio", path=str(ROOT / "health_visuals_component"))
+    studio(content=visual_studio_content(), key="human_health_visual_studio", default=None)
+
+
 def health_panel():
     import streamlit as st
     from testament_study import translate as testament_translate
@@ -108,6 +119,8 @@ def health_panel():
     st.markdown(f"**Hospital Liaison Committee (HLC): [worldwide contact directory]({HLC})**")
     st.markdown("### Hematology / Blood")
     st.write("Hematology is the study of blood, blood-forming tissues and blood disorders. Routine diagnostic blood work is different from receiving a transfusion.")
+    render_visual_studio()
+    st.markdown("### Clinical and biblical reference notes")
     sample, salvage = st.columns(2)
     with sample:
         with st.container(border=True):
