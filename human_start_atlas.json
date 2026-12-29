@@ -1,0 +1,278 @@
+{
+  "labels": {
+    "invisible": "The invisible spirit realm",
+    "roles": "Heavenly responsibilities",
+    "human": "Humanity and the covenants",
+    "restoration": "Miracles and earth restoration",
+    "garden": "The Garden of Eden",
+    "leaves": "The Garden of Eden",
+    "earth": "Earth",
+    "turkey": "Türkiye (Turkey)",
+    "cosmos": "Galaxies and the universe",
+    "pause": "Pause animation",
+    "play": "Play animation",
+    "next": "Next scene",
+    "satan": "Satan — the original serpent",
+    "christ": "The Word / Michael",
+    "symbolic": "Original symbolic illustration",
+    "gardenNote": "Genesis describes four rivers; the garden is imagined, not a geographic reconstruction. Pishon and Gihon remain unidentified.",
+    "mapNote": "Modern Türkiye and the northern river region are a geographic comparison and one proposed area; Eden’s exact location is unknown.",
+    "spaceNote": "Modern astronomical imagery illustrates the physical universe; the invisible spirit realm is not a place identified by astronomy.",
+    "roleNote": "The 144,000 are shown separately as resurrected human co-rulers in Witness understanding, not an angelic class or a rank above Jehovah.",
+    "covenantNote": "The Bible describes distinct covenants with different parties and purposes; they are not all obligations binding on every human.",
+    "read": "Read Scripture",
+    "sources": "Official study sources",
+    "location": "Location of Eden is unknown",
+    "mapSource": "Made with Natural Earth — simplified modern borders",
+    "translationNote": "Translation of the new Human Start study is incomplete in this language."
+  },
+  "rivers": [
+    {
+      "id": "pishon",
+      "name": "Pishon",
+      "note": "Unidentified"
+    },
+    {
+      "id": "gihon",
+      "name": "Gihon",
+      "note": "Unidentified"
+    },
+    {
+      "id": "tigris",
+      "name": "Tigris (Hiddekel)",
+      "note": "Known modern river"
+    },
+    {
+      "id": "euphrates",
+      "name": "Euphrates (Perath)",
+      "note": "Known modern river"
+    }
+  ],
+  "heavenly": {
+    "id": "co-rulers",
+    "title": "144,000 — heavenly co-rulers",
+    "description": "In Jehovah’s Witness understanding, 144,000 humans are resurrected to heavenly life to serve with Christ as kings and priests for a thousand years. They are not a kind of angel.",
+    "refs": [
+      [
+        "Revelation",
+        7,
+        "4"
+      ],
+      [
+        "Revelation",
+        14,
+        "1–3"
+      ],
+      [
+        "Revelation",
+        20,
+        "6"
+      ],
+      [
+        "Revelation",
+        5,
+        "9–10"
+      ]
+    ]
+  },
+  "human": [
+    {
+      "id": "adam",
+      "title": "Adam and Eve",
+      "description": "Genesis records the instruction and the choice to disobey. In the biblical account, sin and death spread to their descendants.",
+      "refs": [
+        [
+          "Genesis",
+          2,
+          "16–17"
+        ],
+        [
+          "Genesis",
+          3,
+          "1–19"
+        ],
+        [
+          "Romans",
+          5,
+          "12"
+        ]
+      ]
+    },
+    {
+      "id": "noah",
+      "title": "The covenant with Noah",
+      "description": "God promised Noah and his descendants that a flood would not again destroy all flesh; the rainbow was a sign of that covenant.",
+      "refs": [
+        [
+          "Genesis",
+          9,
+          "8–17"
+        ]
+      ]
+    },
+    {
+      "id": "abraham",
+      "title": "The Abrahamic covenant",
+      "description": "God promised Abraham that nations would be blessed through his offspring. The promise is connected to the coming Messiah.",
+      "refs": [
+        [
+          "Genesis",
+          12,
+          "1–3"
+        ],
+        [
+          "Genesis",
+          22,
+          "17–18"
+        ],
+        [
+          "Galatians",
+          3,
+          "16"
+        ]
+      ]
+    },
+    {
+      "id": "law",
+      "title": "The Law covenant",
+      "description": "The covenant made with ancient Israel included obligations for that people. The Christian Scriptures distinguish it from the later new covenant.",
+      "refs": [
+        [
+          "Exodus",
+          19,
+          "5–6"
+        ],
+        [
+          "Hebrews",
+          8,
+          "6–13"
+        ]
+      ]
+    },
+    {
+      "id": "new",
+      "title": "The new covenant",
+      "description": "Jesus identified his blood with the new covenant. The Witness understanding links it to the Christian congregation of anointed ones; people on earth can benefit through Christ.",
+      "refs": [
+        [
+          "Luke",
+          22,
+          "20"
+        ],
+        [
+          "Hebrews",
+          8,
+          "6–13"
+        ]
+      ]
+    }
+  ],
+  "restoration": [
+    {
+      "id": "heal",
+      "title": "Healing the sick",
+      "description": "The Gospel accounts describe Jesus restoring sight and healing the sick. These acts illustrate compassion and, in Witness understanding, point toward the Kingdom’s future benefits.",
+      "refs": [
+        [
+          "John",
+          9,
+          "1–7"
+        ],
+        [
+          "Matthew",
+          14,
+          "14"
+        ]
+      ]
+    },
+    {
+      "id": "feed",
+      "title": "Feeding the hungry",
+      "description": "Jesus fed crowds who had followed him. The account highlights concern for people’s practical needs.",
+      "refs": [
+        [
+          "Matthew",
+          14,
+          "15–21"
+        ]
+      ]
+    },
+    {
+      "id": "life",
+      "title": "Restoring life",
+      "description": "John records Jesus raising Lazarus from the dead. Witnesses understand resurrection as central to the hope for humanity.",
+      "refs": [
+        [
+          "John",
+          11,
+          "38–44"
+        ],
+        [
+          "John",
+          5,
+          "28–29"
+        ]
+      ]
+    },
+    {
+      "id": "ransom",
+      "title": "The corresponding ransom",
+      "description": "Jesus’ obedient human life is presented as a corresponding ransom for what Adam lost. The promise of reconciliation is through Christ.",
+      "refs": [
+        [
+          "Romans",
+          5,
+          "18–19"
+        ],
+        [
+          "1 Timothy",
+          2,
+          "5–6"
+        ]
+      ]
+    },
+    {
+      "id": "earth",
+      "title": "The earth restored",
+      "description": "Isaiah pictures purposeful work and peaceful life; Revelation promises an end to death and pain. Witnesses understand these as promises for the restored earth, not present-day historical events.",
+      "refs": [
+        [
+          "Isaiah",
+          65,
+          "21–23"
+        ],
+        [
+          "Revelation",
+          21,
+          "3–4"
+        ],
+        [
+          "Psalms",
+          37,
+          "29"
+        ]
+      ]
+    }
+  ],
+  "gardenRefs": [
+    [
+      "Genesis",
+      2,
+      "8–14"
+    ]
+  ],
+  "sources": [
+    [
+      "Location of Eden",
+      "https://www.jw.org/en/library/books/Insight-on-the-Scriptures/Eden/"
+    ],
+    [
+      "Who Goes to Heaven?",
+      "https://www.jw.org/en/bible-teachings/questions/go-to-heaven/"
+    ],
+    [
+      "Natural Earth",
+      "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/"
+    ]
+  ]
+}
