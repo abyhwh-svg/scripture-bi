@@ -19,6 +19,10 @@ class HumanStartAtlasTests(unittest.TestCase):
         self.assertIn("curtain right", HTML)
         self.assertIn("ctx.setLineDash([5,8])", HTML)
         self.assertIn("prefers-reduced-motion", HTML)
+        # The user specified the spirit realm on the left and humanity on the
+        # right. RTL keeps the physical composition while text reads RTL.
+        self.assertIn('html[dir="rtl"] .visual-grid{direction:ltr}', HTML)
+        self.assertIn('html[dir="rtl"] .visual-grid>.area{direction:rtl}', HTML)
         self.assertIn("requestAnimationFrame(mapLoop)", HTML)
         self.assertIn('grid-template-areas:"center center" "spirit rank" "human restoration"', HTML)
         class IDs(HTMLParser):
@@ -60,7 +64,7 @@ class HumanStartAtlasTests(unittest.TestCase):
 
     def test_new_atlas_locales_are_complete(self):
         translated = atlas_locale_catalog()
-        expected = {"es", "pt", "fr", "de", "ar", "ja", "zh", "zh-Hant", "hi", "ru"}
+        expected = {"es", "pt", "fr", "de", "ar", "ja", "zh", "zh-Hant", "hi", "ru", "el", "he", "hy", "uz"}
         self.assertTrue(expected.issubset(translated))
         self.assertTrue(all(set(catalog) == set(translated["es"]) for catalog in translated.values()))
         for code in expected:
