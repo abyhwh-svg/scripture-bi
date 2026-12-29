@@ -47,6 +47,7 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertIn("ru", HEALTH_LOCALES)
         self.assertIn("ja", HEALTH_LOCALES)
         self.assertIn("ko", HEALTH_LOCALES)
+        self.assertIn("zh", HEALTH_LOCALES)
         for locale, catalog in HEALTH_LOCALES.items():
             self.assertFalse(required - catalog.keys(), (locale, required - catalog.keys()))
             for key in required:
@@ -240,6 +241,31 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertEqual([x["image"] for x in ancient["cards"]],
                          [x["image"] for x in hygiene_studio_content()["cards"]])
 
+    def test_simplified_chinese_page_and_component_text(self):
+        html = study_html("zh")
+        for value in ("旧约圣经", "新约圣经", "创世记 9:4",
+                      "使徒行传 15:20, 28–29", "他人捐献的全血",
+                      "个人依据良心作出的决定", "并非医疗指示"):
+            self.assertIn(value, html)
+        self.assertNotIn("Whole donor blood", html)
+        self.assertEqual(navigation_label("zh"), "人类健康")
+        self.assertEqual(html.count("个人依据良心作出的决定"), 3)
+        en, zh = visual_studio_content(), visual_studio_content("zh")
+        self.assertEqual(zh["locale"], "zh")
+        self.assertEqual(zh["components"][0]["fractions"][0]["title"], "白蛋白")
+        self.assertIn("绝不要注射酒精饮料", zh["labels"]["routeCaution"])
+        self.assertIn("不要延误急救", zh["labels"]["careCaution"])
+        self.assertIn("彼得的，而不是保罗", zh["labels"]["visionText"])
+        for key in ("old", "new", "sources"):
+            self.assertEqual([x["url"] for x in en[key]], [x["url"] for x in zh[key]])
+        self.assertEqual([x["id"] for x in en["components"]], [x["id"] for x in zh["components"]])
+        ancient = hygiene_studio_content("zh")
+        self.assertEqual(ancient["locale"], "zh")
+        self.assertIn("利未记", ancient["cards"][0]["ref"])
+        self.assertIn("可靠诊断", ancient["cards"][0]["boundary"])
+        self.assertEqual([x["image"] for x in ancient["cards"]],
+                         [x["image"] for x in hygiene_studio_content()["cards"]])
+
     def test_visuals_localized_and_sources_unchanged(self):
         en, es = visual_studio_content(), visual_studio_content("es")
         self.assertEqual(es["locale"], "es")
@@ -252,8 +278,8 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertIn("decisiones de conciencia individual", es["labels"]["choiceStatus"])
         self.assertIn("Pedro, no a Pablo", es["labels"]["visionText"])
         self.assertEqual(es["components"][0]["fractions"][0]["title"], "Albúmina")
-        self.assertEqual(visual_studio_content("zh"), en)
-        self.assertIn("whole donor blood", health_translate("Whole donor blood", "zh").lower())
+        self.assertEqual(visual_studio_content("zh-Hant"), en)
+        self.assertIn("whole donor blood", health_translate("Whole donor blood", "zh-Hant").lower())
 
 if __name__ == "__main__":
     unittest.main()

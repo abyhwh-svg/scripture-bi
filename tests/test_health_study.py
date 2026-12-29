@@ -164,5 +164,19 @@ class HealthStudyTests(unittest.TestCase):
         self.assertIn("DPA의 역사적 이정표 선택", [w.label for w in app.selectbox])
         self.assertIn("HLC의 역사적 이정표 선택", [w.label for w in app.selectbox])
 
+    @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit not installed")
+    def test_simplified_chinese_panel_renders(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_string(
+            'import streamlit as st\nst.session_state["ns_network_language"]="zh"\nfrom health_study import health_panel\nhealth_panel()',
+            default_timeout=90,
+        ).run()
+        self.assertFalse(list(app.exception), str(app.exception))
+        self.assertIn("人类健康", [h.value for h in app.header])
+        self.assertIn("DPA与预先医疗指示时间线",
+                      [h.value for h in app.subheader])
+        self.assertIn("选择DPA历史里程碑", [w.label for w in app.selectbox])
+        self.assertIn("选择HLC历史里程碑", [w.label for w in app.selectbox])
+
 if __name__ == "__main__":
     unittest.main()

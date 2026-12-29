@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 from health_study import (
     DPA_HISTORY, HLC_HISTORY, HISTORY_ART, HEALTH_LOCALES,
-    committee_growth_html, personal_choice_html, dpa_artwork,
+    committee_growth_html, personal_choice_html, dpa_artwork, hlc_artwork,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +42,8 @@ class MedicalHistoryTests(unittest.TestCase):
         self.assertIn("2 000+", committee_growth_html("ru"))
         self.assertIn("2,000+", committee_growth_html("ja"))
         self.assertIn("2,000+", committee_growth_html("ko"))
+        self.assertIn("2,000+", committee_growth_html("zh"))
+        self.assertIn("自愿的个人决定", personal_choice_html("zh"))
         self.assertIn("자발적인 개인의 결정", personal_choice_html("ko"))
         self.assertIn("自発的な個人の決定", personal_choice_html("ja"))
         self.assertIn("добровольное личное решение", personal_choice_html("ru"))
@@ -62,15 +64,28 @@ class MedicalHistoryTests(unittest.TestCase):
             ("de", "dpa-history-en.webp", "Englisch"),
             ("ja", "dpa-history-en.webp", "英語"),
             ("ko", "dpa-history-ko.webp", "한국어"),
-            ("zh", "dpa-history-en.webp", "English"),
+            ("zh", "dpa-history-en.webp", "英语"),
+            ("zh-Hant", "dpa-history-en.webp", "English"),
         ):
             path, caption = dpa_artwork(locale)
             self.assertEqual(path.name, name)
             self.assertIn(title, caption)
             self.assertTrue(path.is_file())
 
+    def test_global_art_language(self):
+        for locale, name, title in (
+            ("en", "hlc-global-history-en.webp", "English"),
+            ("ko", "hlc-global-history-en.webp", "영어"),
+            ("zh", "hlc-global-history-zh.webp", "简体中文"),
+            ("zh-Hant", "hlc-global-history-en.webp", "English"),
+        ):
+            path, caption = hlc_artwork(locale)
+            self.assertEqual(path.name, name)
+            self.assertIn(title, caption)
+            self.assertTrue(path.is_file())
+
     def test_original_art(self):
-        for name in ["dpa-history-en.webp", "dpa-history-es.webp", "dpa-history-pt.webp", "dpa-history-fr.webp", "dpa-history-it.webp", "dpa-history-ru.webp", "dpa-history-ko.webp", "hlc-global-history-en.webp"]:
+        for name in ["dpa-history-en.webp", "dpa-history-es.webp", "dpa-history-pt.webp", "dpa-history-fr.webp", "dpa-history-it.webp", "dpa-history-ru.webp", "dpa-history-ko.webp", "hlc-global-history-en.webp", "hlc-global-history-zh.webp"]:
             path = HISTORY_ART / name
             self.assertTrue(path.is_file(), name)
             self.assertEqual(path.read_bytes()[8:12], b"WEBP")
