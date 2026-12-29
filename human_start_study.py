@@ -27,10 +27,14 @@ def sprite_url():
         raise ValueError("Invalid comparison illustration")
     return "data:image/webp;base64," + encoded
 
+@lru_cache(maxsize=1)
+def atlas_locale_catalog():
+    return json.loads((ROOT / "human_start_atlas_translations.json").read_text(encoding="utf-8"))
+
 def translator(locale, fallback=lambda text: text):
     from bible_message_timeline import translator as timeline_translate
     timeline_tr = timeline_translate(locale, fallback)
-    labels = locale_catalog().get(locale, {})
+    labels = {**locale_catalog().get(locale, {}), **atlas_locale_catalog().get(locale, {})}
     return lambda text: labels.get(text) or timeline_tr(text)
 
 def translation_complete(locale):
@@ -149,11 +153,20 @@ def atlas_translation_complete(locale):
     if locale == "en":
         return True
     d = atlas_study()
-    catalog = locale_catalog().get(locale, {})
+    catalog = {**locale_catalog().get(locale, {}), **atlas_locale_catalog().get(locale, {})}
     required = list(d["labels"].values())
     required += [v for row in [d["heavenly"], *d["human"], *d["restoration"]] for v in (row["title"], row["description"])]
     required += [v for row in d["rivers"] for v in (row["name"], row["note"])]
-    return all(value in catalog for value in required)
+    required += [row[0] for row in d["sources"]]
+    old = study()
+    required += [old["rankNote"], old["comparisonNote"]]
+    required += [v for row in old["roles"] for v in (row["title"], row["description"])]
+    required += [s["description"] for path in old["paths"] for s in path["stages"]]
+    records = [d["heavenly"], *d["human"], *d["restoration"], *old["roles"],
+               *(s for path in old["paths"] for s in path["stages"])]
+    required += [ref[0] for ref in d["gardenRefs"]]
+    required += [ref[0] for row in records for ref in row["refs"]]
+    return all(catalog.get(value) for value in required)
 
 def human_start_panel(key="human_start"):
     import streamlit as st
