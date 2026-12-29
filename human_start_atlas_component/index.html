@@ -17,6 +17,9 @@ h3{font-size:1.03rem;color:var(--gold);line-height:1.25;text-align:center;paddin
 .atlas{padding:10px 4px 14px;background:radial-gradient(ellipse at 50% 30%,#21403380,transparent 48%),radial-gradient(ellipse at 5% 18%,#222f544b,transparent 45%);min-width:0}
 .visual-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.02fr) minmax(0,1.72fr) minmax(0,1fr) minmax(0,1.05fr);align-items:start;gap:clamp(8px,1.3vw,18px)}
 .area{min-width:0;isolation:isolate;position:relative;overflow-wrap:anywhere}
+/* Physical layout stays consistent with the study diagram in RTL locales; content itself reads RTL. */
+html[dir="rtl"] .visual-grid{direction:ltr}
+html[dir="rtl"] .visual-grid>.area{direction:rtl}
 .sprite{background-image:url("art/creation-cinema.webp");background-size:200% 300%;background-repeat:no-repeat}
 .art-garden{background-position:0 0}.art-leaves{background-position:100% 0}.art-space{background-position:0 50%}.art-dragon{background-position:100% 50%}.art-angels{background-position:0 100%}.art-restored{background-position:100% 100%}
 .side-art{position:absolute;top:0;left:0;width:100%;aspect-ratio:1;z-index:-2;border-radius:14px;opacity:.88;overflow:hidden}
