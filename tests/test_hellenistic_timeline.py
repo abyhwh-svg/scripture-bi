@@ -64,8 +64,8 @@ class HellenisticTests(unittest.TestCase):
         for code in ("es","pt","ja","zh","zh-Hant","he","ar","ru","el","fr","de"):
             self.assertNotEqual(data[code][key],key)
             self.assertTrue(all(r["name"] in data[code] for r in writings()))
-        self.assertEqual(sum(translation_complete(code) for code in expected),10)
-        for code in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant"):
+        self.assertEqual(sum(translation_complete(code) for code in expected),12)
+        for code in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he"):
             self.assertEqual(set(data[code]),required_translation_keys())
             self.assertTrue(translation_complete(code))
             self.assertTrue(all(data[code][key].strip() for key in required_translation_keys()))
@@ -73,13 +73,25 @@ class HellenisticTests(unittest.TestCase):
             for r in writings():
                 self.assertNotEqual(tr(r["context"]),r["context"])
             self.assertNotEqual(tr("Maccabean revolt"),"Maccabean revolt")
-        self.assertFalse(translation_complete("ar"))
+        self.assertFalse(translation_complete("hi"))
         component=(ROOT/"hellenistic_timeline_component"/"index.html").read_text()
         self.assertIn('scroller.addEventListener("scroll"',component)
         self.assertIn("streamlit:setComponentValue",component)
         self.assertIn("aria-valuetext",component)
         self.assertIn("hellenistic_panel", (ROOT/"historical_globes.py").read_text())
         self.assertIn("hellenistic_panel", (ROOT/"additional_writings.py").read_text())
+
+    def test_rtl_text_and_chronological_controls(self):
+        self.assertEqual(year_label(-323,translator("ar"),"ar"),"٣٢٣ ق.م.")
+        self.assertEqual(year_label(-323,translator("he"),"he"),"323 לפנה״ס")
+        self.assertEqual(year_label(70,translator("ar"),"ar"),"٧٠ م.")
+        component=(ROOT/"hellenistic_timeline_component"/"index.html").read_text()
+        self.assertIn('["ar","he","fa","ur","ps"].includes(a.locale)?"rtl":"ltr"',component)
+        self.assertIn('.scroller{direction:ltr;',component)
+        self.assertIn('id="year" type="range" step="1" dir="ltr"',component)
+        self.assertIn('class="timeline-nav" dir="ltr"',component)
+        self.assertIn('b.dir=document.documentElement.dir',component)
+        self.assertIn('label.dir="auto"',component)
 
     @unittest.skipUnless(importlib.util.find_spec("plotly"),"Plotly not installed")
     def test_plotly_map_builds_and_has_relevant_markers(self):
@@ -91,7 +103,7 @@ class HellenisticTests(unittest.TestCase):
         fig2,_=figure_for_year(-323,lambda t:t,view="world")
         self.assertFalse(any(t.name=="Composition locations" for t in fig2.data))
         self.assertEqual(fig2.layout.geo.projection.type,"natural earth")
-        for locale in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant"):
+        for locale in ("ru","el","es","pt","fr","de","ja","zh","zh-Hant","ar","he"):
             tr=translator(locale)
             localized,_=figure_for_year(-301,tr,locale)
             self.assertIn(tr("Seleucus"),{trace.name for trace in localized.data})
