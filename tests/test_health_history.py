@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 from health_study import (
     DPA_HISTORY, HLC_HISTORY, HISTORY_ART, HEALTH_LOCALES,
-    committee_growth_html, personal_choice_html,
+    committee_growth_html, personal_choice_html, dpa_artwork,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,9 +36,23 @@ class MedicalHistoryTests(unittest.TestCase):
         for n in ("811", "854", "2,000+", "lower bound"):
             self.assertIn(n, growth)
         self.assertIn("2.000+", committee_growth_html("es"))
+        self.assertIn("2.000+", committee_growth_html("pt"))
+        self.assertIn("decisão pessoal voluntária", personal_choice_html("pt"))
+
+    def test_original_art_language(self):
+        for locale, name, title in (
+            ("en", "dpa-history-en.webp", "English"),
+            ("es", "dpa-history-es.webp", "español"),
+            ("pt", "dpa-history-pt.webp", "português"),
+            ("fr", "dpa-history-en.webp", "English"),
+        ):
+            path, caption = dpa_artwork(locale)
+            self.assertEqual(path.name, name)
+            self.assertIn(title, caption)
+            self.assertTrue(path.is_file())
 
     def test_original_art(self):
-        for name in ["dpa-history-en.webp", "dpa-history-es.webp", "hlc-global-history-en.webp"]:
+        for name in ["dpa-history-en.webp", "dpa-history-es.webp", "dpa-history-pt.webp", "hlc-global-history-en.webp"]:
             path = HISTORY_ART / name
             self.assertTrue(path.is_file(), name)
             self.assertEqual(path.read_bytes()[8:12], b"WEBP")
