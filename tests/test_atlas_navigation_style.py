@@ -9,7 +9,16 @@ class AtlasNavigationStyleTests(unittest.TestCase):
         for color in (NORMAL, HOVER, SELECTED, PRESSED):
             self.assertGreaterEqual(contrast_ratio(TEXT, color), 4.5)
         self.assertGreaterEqual(contrast_ratio(BORDER, NORMAL), 3)
-        self.assertGreaterEqual(contrast_ratio(FOCUS, NORMAL), 3)
+        # The focus outline is offset onto the dark atlas surface, not the cream fill.
+        for atlas_background in ("#0a1725", "#203c50"):
+            self.assertGreaterEqual(contrast_ratio(FOCUS, atlas_background), 3)
+
+    def test_cream_palette(self):
+        # The default is light warm cream, not gray, and interaction darkens progressively.
+        self.assertEqual(NORMAL, "#f2e6d0")
+        self.assertEqual(TEXT, "#3f3d39")
+        contrasts = [contrast_ratio(TEXT, c) for c in (NORMAL, HOVER, SELECTED, PRESSED)]
+        self.assertEqual(contrasts, sorted(contrasts, reverse=True))
 
     def test_scoped_state_and_keyboard_focus(self):
         self.assertIn('.st-key-atlas_top_nav', NAV_CSS)
