@@ -44,8 +44,8 @@ class VisualHealthStudyTests(unittest.TestCase):
         for fragment in ("streamlit:componentReady","streamlit:setFrameHeight","prefers-reduced-motion","route-toggle","vision-toggle","selectPart","addEventListener('toggle'","aria-pressed"):
             self.assertIn(fragment,HTML)
         source=(ROOT/"health_study.py").read_text()
-        self.assertIn("render_visual_studio()",source)
-        self.assertIn("studio(content=visual_studio_content()",source)
+        self.assertIn("render_visual_studio(locale)",source)
+        self.assertIn("studio(content=visual_studio_content(locale)",source)
         self.assertIn("health_visuals_component/content.json",(ROOT/"app.py").read_text())
 
 if __name__=="__main__":
