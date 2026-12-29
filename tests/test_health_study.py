@@ -118,6 +118,21 @@ class HealthStudyTests(unittest.TestCase):
         self.assertIn("Scegli una tappa della procura duratura (DPA)", [w.label for w in app.selectbox])
         self.assertIn("Scegli una tappa dei Comitati di assistenza sanitaria (HLC)", [w.label for w in app.selectbox])
 
+    @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit not installed")
+    def test_russian_panel_renders(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_string(
+            'import streamlit as st\nst.session_state["ns_network_language"]="ru"\nfrom health_study import health_panel\nhealth_panel()',
+            default_timeout=90,
+        ).run()
+        self.assertFalse(list(app.exception), str(app.exception))
+        self.assertIn("Здоровье человека", [h.value for h in app.header])
+        self.assertIn("Хронология долговременной доверенности (DPA) и заблаговременного медицинского распоряжения",
+                      [h.value for h in app.subheader])
+        self.assertIn("Выберите событие в истории долговременной доверенности (DPA)", [w.label for w in app.selectbox])
+        self.assertIn("Выберите событие в истории комитетов по связям с больницами (HLC)", [w.label for w in app.selectbox])
+
+
 
 
 

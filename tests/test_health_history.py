@@ -39,6 +39,8 @@ class MedicalHistoryTests(unittest.TestCase):
         self.assertIn("2.000+", committee_growth_html("pt"))
         self.assertIn("2.000+", committee_growth_html("de"))
         self.assertIn("2.000+", committee_growth_html("it"))
+        self.assertIn("2 000+", committee_growth_html("ru"))
+        self.assertIn("добровольное личное решение", personal_choice_html("ru"))
         self.assertIn("decisione personale volontaria", personal_choice_html("it"))
         self.assertIn("freiwillige persönliche Entscheidung", personal_choice_html("de"))
         self.assertIn("2 000+", committee_growth_html("fr"))
@@ -52,6 +54,7 @@ class MedicalHistoryTests(unittest.TestCase):
             ("pt", "dpa-history-pt.webp", "português"),
             ("fr", "dpa-history-fr.webp", "français"),
             ("it", "dpa-history-it.webp", "italiano"),
+            ("ru", "dpa-history-ru.webp", "русский"),
             ("de", "dpa-history-en.webp", "Englisch"),
             ("ja", "dpa-history-en.webp", "English"),
         ):
@@ -61,7 +64,7 @@ class MedicalHistoryTests(unittest.TestCase):
             self.assertTrue(path.is_file())
 
     def test_original_art(self):
-        for name in ["dpa-history-en.webp", "dpa-history-es.webp", "dpa-history-pt.webp", "dpa-history-fr.webp", "dpa-history-it.webp", "hlc-global-history-en.webp"]:
+        for name in ["dpa-history-en.webp", "dpa-history-es.webp", "dpa-history-pt.webp", "dpa-history-fr.webp", "dpa-history-it.webp", "dpa-history-ru.webp", "hlc-global-history-en.webp"]:
             path = HISTORY_ART / name
             self.assertTrue(path.is_file(), name)
             self.assertEqual(path.read_bytes()[8:12], b"WEBP")
