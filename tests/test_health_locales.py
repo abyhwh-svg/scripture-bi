@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from health_study import (
-    HEALTH_LOCALES, OLD, NEW, OPTIONS, FUTURE_ART, health_translate,
+    HEALTH_LOCALES, OLD, NEW, OPTIONS, FUTURE_ART, DPA_HISTORY, HLC_HISTORY, health_translate,
     study_html, visual_studio_content, navigation_label,
 )
 
@@ -34,7 +34,7 @@ class HealthLocaleTests(unittest.TestCase):
         }
         for label, _, detail in (*OLD, *NEW):
             required.update((label, detail))
-        for title, detail, _ in OPTIONS:
+        for title, detail, _ in (*OPTIONS, *DPA_HISTORY, *HLC_HISTORY):
             required.update((title, detail))
         required.update(title for title, _, _ in FUTURE_ART)
         for directory in ("health_visuals_component", "health_hygiene_component"):

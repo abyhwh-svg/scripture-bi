@@ -1,0 +1,47 @@
+"""Medical history is linked, translatable, sourced and preserves supplied artwork."""
+from pathlib import Path
+import unittest
+from health_study import (
+    DPA_HISTORY, HLC_HISTORY, HISTORY_ART, HEALTH_LOCALES,
+    committee_growth_html, personal_choice_html,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class MedicalHistoryTests(unittest.TestCase):
+    def test_choice_banner_and_page_order(self):
+        html = personal_choice_html()
+        self.assertIn("before or after baptism", html)
+        self.assertIn("voluntary personal decision", html)
+        self.assertIn("not a legal form", html)
+        self.assertNotIn("animation:", html)
+        for anchor in ["dpa-history", "hlc-history"]:
+            self.assertIn(f'href="#{anchor}"', html)
+            self.assertIn(f'anchor="{anchor}"', (ROOT / "health_study.py").read_text())
+        page = (ROOT / "health_study.py").read_text().split("def health_panel():", 1)[1]
+        self.assertLess(page.index("personal_choice_html(locale)"), page.index("render_hygiene_studio(locale)"))
+        self.assertLess(page.index("render_visual_studio(locale)"), page.index("render_medical_history(locale)"))
+        self.assertIn('dir="rtl"', personal_choice_html("ar"))
+        self.assertIn("decisión personal voluntaria", personal_choice_html("es"))
+
+    def test_sources_and_counts(self):
+        for seq in [DPA_HISTORY, HLC_HISTORY]:
+            for date, description, url in seq:
+                self.assertTrue(date and description and url.startswith("https://"))
+                self.assertIn(date, HEALTH_LOCALES["es"])
+                self.assertIn(description, HEALTH_LOCALES["es"])
+        self.assertEqual([x[0] for x in DPA_HISTORY], ["December 1994", "February 1997", "December 2004", "Today"])
+        self.assertEqual([x[0] for x in HLC_HISTORY], ["1988", "1990", "1992", "1993", "1996", "Today"])
+        growth = committee_growth_html()
+        for n in ("811", "854", "2,000+", "lower bound"):
+            self.assertIn(n, growth)
+        self.assertIn("2.000+", committee_growth_html("es"))
+
+    def test_original_art(self):
+        for name in ["dpa-history-en.webp", "dpa-history-es.webp", "hlc-global-history-en.webp"]:
+            path = HISTORY_ART / name
+            self.assertTrue(path.is_file(), name)
+            self.assertEqual(path.read_bytes()[8:12], b"WEBP")
+
+if __name__ == "__main__":
+    unittest.main()
