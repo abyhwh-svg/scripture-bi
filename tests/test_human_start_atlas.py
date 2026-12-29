@@ -2,7 +2,8 @@
 import unittest
 from pathlib import Path
 from html.parser import HTMLParser
-from human_start_study import human_atlas_payload, atlas_study, atlas_translation_complete, study
+from human_start_study import (human_atlas_payload, atlas_study, atlas_translation_complete,
+    atlas_locale_catalog, locale_catalog, study, translation_complete)
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = (ROOT / "human_start_atlas_component/index.html").read_text(encoding="utf-8")
@@ -55,6 +56,24 @@ class HumanStartAtlasTests(unittest.TestCase):
         self.assertIn("Tigris",data["modernRivers"])
         self.assertIn("Euphrates",data["modernRivers"])
         self.assertTrue(atlas_translation_complete("en"))
+        self.assertFalse(atlas_translation_complete("nv"))
+
+    def test_new_atlas_locales_are_complete(self):
+        translated = atlas_locale_catalog()
+        expected = {"es", "pt", "fr", "de", "ar"}
+        self.assertTrue(expected.issubset(translated))
+        self.assertTrue(all(set(catalog) == set(translated["es"]) for catalog in translated.values()))
+        for code in expected:
+            self.assertTrue(translation_complete(code), code)
+            self.assertTrue(atlas_translation_complete(code), code)
+            combined = {**locale_catalog()[code], **translated[code]}
+            data = human_atlas_payload(lambda text: combined.get(text,text), code)
+            self.assertNotEqual(data["labels"]["garden"], "The Garden of Eden")
+            self.assertNotEqual(data["labels"]["mapNote"], atlas_study()["labels"]["mapNote"])
+            for row in [data["heavenly"], *data["human"], *data["restoration"]]:
+                self.assertTrue(row["description"] and row["refs"])
+                self.assertFalse(any(ref["label"].startswith(("Exodus ", "Galatians ")) for ref in row["refs"]))
+            self.assertNotEqual(data["heavenly"]["description"], atlas_study()["heavenly"]["description"])
         self.assertFalse(atlas_translation_complete("nv"))
 
     def test_assets_and_page_placement(self):
