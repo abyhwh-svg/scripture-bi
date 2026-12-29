@@ -51,6 +51,9 @@ def book_study(books, *, key, default=None):
         genesis_author(row)
         from jacob_study import jacob_study
         jacob_study(key)
+    if book in {"Genesis", "Acts"}:
+        from babel_language_study import language_study_panel
+        language_study_panel(f"{key}_{book}_language_unity", initial="babel" if book == "Genesis" else "pentecost")
     if book == "Judges":
         from judges_study import judges_study
         judges_study(key)
@@ -143,3 +146,4 @@ def exile_study():
         st.write(tr("The Cylinder describes Cyrus’s conquest of Babylon in 539 BCE and restoration policies. The inscription does not name Jerusalem or the Jewish return described in Ezra 1."))
         st.link_button(tr("Read The Met’s Cyrus Cylinder overview"), "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder")
         featured_evidence(load_evidence(ROOT).query("id == 'a01'"), translator=tr)
+
