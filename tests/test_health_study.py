@@ -104,6 +104,21 @@ class HealthStudyTests(unittest.TestCase):
         self.assertIn("Einen Meilenstein der dauerhaften Vollmacht (DPA) auswählen", [w.label for w in app.selectbox])
         self.assertIn("Einen Meilenstein der Krankenhaus-Verbindungskomitees (HLC) auswählen", [w.label for w in app.selectbox])
 
+    @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit not installed")
+    def test_italian_panel_renders(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_string(
+            'import streamlit as st\nst.session_state["ns_network_language"]="it"\nfrom health_study import health_panel\nhealth_panel()',
+            default_timeout=90,
+        ).run()
+        self.assertFalse(list(app.exception), str(app.exception))
+        self.assertIn("Salute umana", [h.value for h in app.header])
+        self.assertIn("Cronologia della procura duratura (DPA) e delle disposizioni mediche anticipate",
+                      [h.value for h in app.subheader])
+        self.assertIn("Scegli una tappa della procura duratura (DPA)", [w.label for w in app.selectbox])
+        self.assertIn("Scegli una tappa dei Comitati di assistenza sanitaria (HLC)", [w.label for w in app.selectbox])
+
+
 
 
 if __name__ == "__main__":

@@ -43,6 +43,7 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertIn("pt", HEALTH_LOCALES)
         self.assertIn("fr", HEALTH_LOCALES)
         self.assertIn("de", HEALTH_LOCALES)
+        self.assertIn("it", HEALTH_LOCALES)
         for locale, catalog in HEALTH_LOCALES.items():
             self.assertFalse(required - catalog.keys(), (locale, required - catalog.keys()))
             for key in required:
@@ -133,6 +134,31 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertEqual(ancient["locale"], "de")
         self.assertIn("3. Mose", ancient["cards"][0]["ref"])
         self.assertIn("keine zuverlässige Diagnose", ancient["cards"][0]["boundary"])
+        self.assertEqual([x["image"] for x in ancient["cards"]],
+                         [x["image"] for x in hygiene_studio_content()["cards"]])
+
+    def test_italian_page_and_component_text(self):
+        html = study_html("it")
+        for value in ("Antico Testamento", "Nuovo Testamento", "Genesi 9:4",
+                      "Atti 15:20, 28–29", "Sangue intero di donatore",
+                      "Decisione di coscienza individuale", "non un’istruzione medica"):
+            self.assertIn(value, html)
+        self.assertNotIn("Whole donor blood", html)
+        self.assertEqual(navigation_label("it"), "Salute umana")
+        self.assertEqual(html.count("Decisione di coscienza individuale"), 3)
+        en, it = visual_studio_content(), visual_studio_content("it")
+        self.assertEqual(it["locale"], "it")
+        self.assertEqual(it["components"][0]["fractions"][0]["title"], "Albumina")
+        self.assertIn("Non iniettate mai bevande alcoliche", it["labels"]["routeCaution"])
+        self.assertIn("Non ritardate l’assistenza d’emergenza", it["labels"]["careCaution"])
+        self.assertIn("Pietro, non a Paolo", it["labels"]["visionText"])
+        for key in ("old", "new", "sources"):
+            self.assertEqual([x["url"] for x in en[key]], [x["url"] for x in it[key]])
+        self.assertEqual([x["id"] for x in en["components"]], [x["id"] for x in it["components"]])
+        ancient = hygiene_studio_content("it")
+        self.assertEqual(ancient["locale"], "it")
+        self.assertIn("Levitico", ancient["cards"][0]["ref"])
+        self.assertIn("non costituisce una diagnosi attendibile", ancient["cards"][0]["boundary"])
         self.assertEqual([x["image"] for x in ancient["cards"]],
                          [x["image"] for x in hygiene_studio_content()["cards"]])
 
