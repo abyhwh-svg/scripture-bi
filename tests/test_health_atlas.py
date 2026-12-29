@@ -8,7 +8,7 @@ HTML = (ROOT / "health_visuals_component/index.html").read_text(encoding="utf-8"
 
 class HealthAtlasTests(unittest.TestCase):
     def test_atlas_order_and_responsive_layout(self):
-        positions = [HTML.index('class="atlas-card '+name+'"') for name in
+        positions = [HTML.index('class="atlas-card '+name) for name in
                      ("atlas-parts", "atlas-medical", "atlas-center", "atlas-old", "atlas-new")]
         self.assertEqual(positions, sorted(positions))
         self.assertIn('grid-template-areas:"center center" "parts medical" "old new"', HTML)
@@ -18,6 +18,39 @@ class HealthAtlasTests(unittest.TestCase):
         self.assertIn('id="dpa-strip"', HTML)
         self.assertIn('id="hlc-strip"', HTML)
         self.assertLess(HTML.index('id="hlc-strip"'), HTML.index('aria-labelledby="care-title"'))
+
+    def test_visual_first_markup(self):
+        from html.parser import HTMLParser
+        class Inventory(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.ids = []
+                self.parts = set()
+                self.hidden = set()
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if "id" in attrs:
+                    self.ids.append(attrs["id"])
+                    if "hidden" in attrs:
+                        self.hidden.add(attrs["id"])
+                if "data-part" in attrs:
+                    self.parts.add(attrs["data-part"])
+        parser = Inventory()
+        parser.feed(HTML)
+        self.assertEqual(len(parser.ids), len(set(parser.ids)))
+        self.assertEqual(parser.parts, {"plasma", "white", "platelets", "red"})
+        self.assertTrue({"part-detail", "medical-readout"} <= parser.hidden)
+        for name in ("ecg-trace", "heartHalo", "cinemaPan", "medical-tile", "medical-name",
+                     "cinematicScriptures", "art/ancient-food.webp", "art/ancient-wash.webp",
+                     "art/peter-vision.webp"):
+            self.assertIn(name, HTML)
+        self.assertIn("demo.innerHTML=sketches[item.id]", HTML)
+        self.assertIn("b.append(title,demo)", HTML)
+        # An image preview must exist in every medical title without a click.
+        for key in ("pbm", "iron", "epo", "salvage", "loss"):
+            self.assertIn(key+":'", HTML)
+        self.assertIn("prefers-reduced-motion", HTML)
+        self.assertIn("animation-play-state:paused", HTML)
 
     def test_source_and_locale_parity(self):
         en = visual_studio_content()["atlas"]
