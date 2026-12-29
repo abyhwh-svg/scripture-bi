@@ -149,6 +149,85 @@ def render_visual_studio(locale="en"):
     studio(content=visual_studio_content(locale), key="human_health_visual_studio", default=None)
 
 
+# Historical reports record milestones, not clinical outcomes or present-day legal rules.
+DPA_HISTORY = (
+    ("December 1994", "U.S. congregations received health-care proxy forms. The 1995 explanation expressly described completion as a personal decision.", "https://wol.jw.org/en/wol/d/r1/lp-e/201995446"),
+    ("February 1997", "Revised U.S. health-care power of attorney forms were distributed. Local requirements remain important.", "https://wol.jw.org/en/wol/d/r1/lp-e/201998165"),
+    ("December 2004", "The U.S. provision combined the existing advance directive and durable power of attorney into one card, with state-specific forms.", "https://wol.jw.org/en/wol/d/r1/lp-e/202004450"),
+    ("Today", "Review your wishes with your clinician and agent; use an appropriate current local form and update it when your preferences or circumstances change.", NIA),
+)
+HLC_HISTORY = (
+    ("1988", "Hospital Information Services (HIS) was organized to provide education and facilitate communication with medical professionals.", "https://www.jw.org/en/library/books/1996-Yearbook-of-Jehovahs-Witnesses/Jehovahs-Witnesses-1996-Yearbook-Report/"),
+    ("1990", "Training extended beyond the United States with visits to eight branch offices in the Pacific region.", "https://wol.jw.org/en/wol/pc/r1/lp-e/1200270780/59/14"),
+    ("1992", "The Yearbook reported 811 committees in 62 branches across the Americas, Caribbean, Europe and Pacific region; 3,846 trained elders served in the network.", "https://wol.jw.org/en/wol/d/r1/lp-e/301992001"),
+    ("1993", "The Yearbook reported 854 committees in the territories of 64 branches, with a list of 27,420 cooperating physicians.", "https://wol.jw.org/en/wol/d/r1/lp-e/301993001"),
+    ("1996", "The Yearbook reported 6,465 trained elders serving on HLCs around the world.", "https://www.jw.org/en/library/books/1996-Yearbook-of-Jehovahs-Witnesses/Jehovahs-Witnesses-1996-Yearbook-Report/"),
+    ("Today", "The current medical library reports more than 2,000 HLCs worldwide; use its country directory for current contacts.", "https://www.jw.org/en/medical-library/medical-information/evidence-based-medical-info-avoid-blood/ebm/"),
+)
+HISTORY_ART = ROOT / "assets/study/medical-history"
+
+
+def personal_choice_html(locale="en"):
+    t = lambda value: escape(health_translate(value, locale))
+    return f"""<section dir="{'rtl' if locale in RTL else 'ltr'}" style="border:1px solid #aa853c;border-radius:16px;padding:19px 20px;margin:8px 0 18px;background:linear-gradient(120deg,#24202a,#142637);color:#fff;display:flex;align-items:center;gap:22px;flex-wrap:wrap;box-shadow:0 4px 18px #0003">
+      <div aria-hidden="true" style="background:linear-gradient(145deg,#ffe6a5,#aa7632);border-radius:8px;box-shadow:0 6px 15px #0007;color:#36220b;min-width:95px;padding:15px;text-align:center;border:2px solid #ffe4a0">
+        <div style="font-size:34px;line-height:1">▤</div><strong style="font-size:27px">DPA</strong>
+      </div>
+      <div style="flex:1;min-width:240px">
+        <div style="font-size:1.28rem;color:#ffe3a1;font-weight:800">{t("Durable power of attorney — a personal health-care choice")}</div>
+        <p style="margin:8px 0;color:#f2f3f5">{t("Jehovah’s Christian Witnesses may document their medical wishes and appoint a health-care agent. An eligible person can make an advance directive before or after baptism; completing a document is a voluntary personal decision. Age, capacity and legal requirements vary.")}</p>
+        <p style="margin:6px 0 10px;color:#f2f3f5">{t("Discuss your individual choices with your clinician and chosen agent, and share current copies. This illustration is not a legal form.")}</p>
+        <a style="color:#ffe3a1;font-weight:700" href="#dpa-history">{t("Explore the DPA chronology")}</a>
+        <span aria-hidden="true"> · </span>
+        <a style="color:#ffe3a1;font-weight:700" href="#hlc-history">{t("Explore the HLC global chronology")}</a>
+      </div>
+    </section>"""
+
+
+def committee_growth_html(locale="en"):
+    """Discrete, dated report counts; the latest total is a lower bound."""
+    t = lambda value: escape(health_translate(value, locale))
+    items = []
+    for year, count, approx in (("1992", 811, False), ("1993", 854, False), ("Today", 2000, True)):
+        label = t(year)
+        number = escape(local_digits(f"{count:,}".replace(",", ".") if locale == "es" else f"{count:,}", locale)) + ("+" if approx else "")
+        items.append(f'<div style="display:grid;grid-template-columns:5.3rem 1fr 4.4rem;gap:9px;align-items:center;margin:9px 0"><strong>{label}</strong><div style="background:#64748b35;border-radius:7px;height:17px"><div style="width:{count/2000*100:.1f}%;height:17px;border-radius:7px;background:linear-gradient(90deg,#357a99,#d8ac58)"></div></div><strong>{number}</strong></div>')
+    return f'<div dir="{"rtl" if locale in RTL else "ltr"}" role="group" aria-label="{t("Reported Hospital Liaison Committee counts")}"><strong>{t("Reported Hospital Liaison Committee counts")}</strong>{"".join(items)}<small>{t("Selected reporting years; the current figure is a lower bound, not an exact total.")}</small></div>'
+
+
+def render_medical_history(locale="en"):
+    import streamlit as st
+    t = lambda value: health_translate(value, locale)
+    st.subheader(t("DPA and advance medical directive chronology"), anchor="dpa-history")
+    st.write(t("An advance directive can record treatment preferences, and a health-care power of attorney can identify a person authorized to speak for you when applicable. Neither makes the HLC your decision-maker. The patient’s informed, voluntary choices and local law govern care."))
+    milestone = st.selectbox(t("Choose a DPA milestone"), range(len(DPA_HISTORY)), format_func=lambda i: t(DPA_HISTORY[i][0]), key="health_dpa_milestone")
+    date, detail, url = DPA_HISTORY[milestone]
+    with st.container(border=True):
+        st.markdown(f"**{t(date)}**")
+        st.write(t(detail))
+        st.markdown(t("[Read the supporting source]({url})").format(url=url))
+    st.caption(t("The original study artwork is preserved below. Some earlier dates and form details shown in it have not been independently verified; the dated entries above are the sourced reference. Do not use the artwork as a medical directive or legal form."))
+    dpa_image = HISTORY_ART / ("dpa-history-es.webp" if locale == "es" else "dpa-history-en.webp")
+    with st.expander(t("Open the original illustrated DPA timeline"), expanded=True):
+        st.image(str(dpa_image), use_container_width=True)
+        st.caption(t("Original study illustration — Spanish") if locale == "es" else t("Original study illustration — English"))
+    st.subheader(t("Hospital Liaison Committee — worldwide development"), anchor="hlc-history")
+    st.write(t("The HLC provides information and helps patients and clinicians communicate; it does not prescribe treatment, consent for a patient, or guarantee that an alternative to transfusion is medically appropriate."))
+    st.markdown(committee_growth_html(locale), unsafe_allow_html=True)
+    milestone = st.selectbox(t("Choose an HLC milestone"), range(len(HLC_HISTORY)), format_func=lambda i: t(HLC_HISTORY[i][0]), key="health_hlc_milestone")
+    date, detail, url = HLC_HISTORY[milestone]
+    with st.container(border=True):
+        st.markdown(f"**{t(date)}**")
+        st.write(t(detail))
+        st.markdown(t("[Read the supporting source]({url})").format(url=url))
+    st.caption(t("The original global-awareness chart includes the HLC network and medical-directive development. Its historical language counts describe publication activity, not verified numbers of languages in which legal forms were available. Refer to the sourced milestones and current local resources."))
+    with st.expander(t("Open the original global-awareness illustration"), expanded=True):
+        st.image(str(HISTORY_ART / "hlc-global-history-en.webp"), use_container_width=True)
+        st.caption(t("Original study illustration — English"))
+    st.markdown(t("[Find your country's HLC contact]({HLC}) · [International Hospital Information Services office]({HLC_INTERNATIONAL})").format(HLC=HLC, HLC_INTERNATIONAL=HLC_INTERNATIONAL))
+
+
+
 def health_panel():
     import streamlit as st
     from testament_study import translate as testament_translate
@@ -161,6 +240,7 @@ def health_panel():
     elif locale != "en":
         st.info(t('English medical and legal study text — translations require review before release. The linked Bible and JW resources offer language selection.'))
     st.caption(t('Educational study • Religious interpretation and clinical evidence are distinguished. Sources reviewed December 29, 2026.'))
+    st.markdown(personal_choice_html(locale), unsafe_allow_html=True)
     render_hygiene_studio(locale)
     st.markdown(t('### The sacredness of life and blood'))
     st.markdown(study_html(locale,
@@ -217,6 +297,7 @@ def health_panel():
     st.write(t('Discuss and document your own choices about whole blood, each primary component, fractions and own-blood procedures. Ask about the precise medical products, benefits, risks and available alternatives. An advance directive may combine treatment instructions and appointment of a health care agent; a backup agent can be named where local law permits. Laws and form requirements vary by jurisdiction and situation, including care of minors.'))
     st.markdown(t('- [Pennsylvania: official example combining a living will and durable health care power of attorney]({PA_FORM})\n- [United States: National Institute on Aging advance care planning and locating state forms]({NIA})\n- [Witness medical library and HLC resources]({JW_MEDICAL})').format(PA_FORM=PA_FORM, NIA=NIA, JW_MEDICAL=JW_MEDICAL))
     st.caption(t('Consult a qualified local healthcare professional or legal adviser for your particular situation. Share current copies with your clinician and chosen agent as appropriate. No personal health information is collected by this study.'))
+    render_medical_history(locale)
     st.divider()
     st.markdown(t('### Looking ahead — professions of purpose in the new world'))
     st.write(t("The following supplied study illustrations imagine skills being redirected from today's needs toward constructive service in a peaceful future: administration, resolving disagreements, scientific research and caring for creation. This is an expression of hope, not a prediction of specific future jobs or a proposal to dismantle current institutions. See Isaiah 65:21–23, Micah 4:3–4 and Revelation 21:3–4."))
