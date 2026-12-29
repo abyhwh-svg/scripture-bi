@@ -60,7 +60,7 @@ class HumanStartAtlasTests(unittest.TestCase):
 
     def test_new_atlas_locales_are_complete(self):
         translated = atlas_locale_catalog()
-        expected = {"es", "pt", "fr", "de", "ar"}
+        expected = {"es", "pt", "fr", "de", "ar", "ja", "zh", "zh-Hant", "hi", "ru"}
         self.assertTrue(expected.issubset(translated))
         self.assertTrue(all(set(catalog) == set(translated["es"]) for catalog in translated.values()))
         for code in expected:
@@ -74,6 +74,15 @@ class HumanStartAtlasTests(unittest.TestCase):
                 self.assertTrue(row["description"] and row["refs"])
                 self.assertFalse(any(ref["label"].startswith(("Exodus ", "Galatians ")) for ref in row["refs"]))
             self.assertNotEqual(data["heavenly"]["description"], atlas_study()["heavenly"]["description"])
+            # Check the visible content for accidental English fallback, except
+            # intentional proper names shared with the source (e.g. Natural Earth).
+            for key, label in data["labels"].items():
+                self.assertNotEqual(label, atlas_study()["labels"][key], (code, key))
+            for key in ("human", "restoration"):
+                for row, english in zip(data[key], atlas_study()[key]):
+                    self.assertNotEqual(row["title"], english["title"], (code, row["id"]))
+                    self.assertNotEqual(row["description"], english["description"], (code, row["id"]))
+        self.assertNotEqual(translated["zh"]["The Garden of Eden"], translated["zh-Hant"]["The Garden of Eden"])
         self.assertFalse(atlas_translation_complete("nv"))
 
     def test_assets_and_page_placement(self):
