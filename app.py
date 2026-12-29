@@ -248,6 +248,11 @@ if page != "Atlas":
         from people_research import people_panel
         people_panel()
     st.stop()
+# Text-only introduction; deeper artwork and records stay in the research workspaces.
+_refresh_atlas_study("atlas_evidence", ("atlas_evidence_locales.json",))
+from atlas_evidence import evidence_panel
+evidence_panel()
+
 # Reserve a single responsive group for the two Testaments and central globe.
 with st.container(key="atlas_testament_globe"):
     filters, map_panel, insights = st.columns([1.15, 3.2, 1.15], gap="medium")
