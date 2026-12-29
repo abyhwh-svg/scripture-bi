@@ -37,6 +37,8 @@ class MedicalHistoryTests(unittest.TestCase):
             self.assertIn(n, growth)
         self.assertIn("2.000+", committee_growth_html("es"))
         self.assertIn("2.000+", committee_growth_html("pt"))
+        self.assertIn("2.000+", committee_growth_html("de"))
+        self.assertIn("freiwillige persönliche Entscheidung", personal_choice_html("de"))
         self.assertIn("2 000+", committee_growth_html("fr"))
         self.assertIn("décision personnelle et volontaire", personal_choice_html("fr"))
         self.assertIn("decisão pessoal voluntária", personal_choice_html("pt"))
@@ -47,7 +49,8 @@ class MedicalHistoryTests(unittest.TestCase):
             ("es", "dpa-history-es.webp", "español"),
             ("pt", "dpa-history-pt.webp", "português"),
             ("fr", "dpa-history-fr.webp", "français"),
-            ("de", "dpa-history-en.webp", "English"),
+            ("de", "dpa-history-en.webp", "Englisch"),
+            ("ja", "dpa-history-en.webp", "English"),
         ):
             path, caption = dpa_artwork(locale)
             self.assertEqual(path.name, name)
