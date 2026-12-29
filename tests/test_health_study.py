@@ -76,5 +76,20 @@ class HealthStudyTests(unittest.TestCase):
         self.assertIn("Escolha um marco da procuração duradoura (DPA)", [w.label for w in app.selectbox])
         self.assertIn("Escolha um marco das Comissões de Ligação com Hospitais (HLC)", [w.label for w in app.selectbox])
 
+    @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit not installed")
+    def test_french_panel_renders(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_string(
+            'import streamlit as st\nst.session_state["ns_network_language"]="fr"\nfrom health_study import health_panel\nhealth_panel()',
+            default_timeout=90,
+        ).run()
+        self.assertFalse(list(app.exception), str(app.exception))
+        self.assertIn("Santé humaine", [h.value for h in app.header])
+        self.assertIn("Chronologie du mandat durable (DPA) et des directives médicales anticipées",
+                      [h.value for h in app.subheader])
+        self.assertIn("Choisir un jalon du mandat durable (DPA)", [w.label for w in app.selectbox])
+        self.assertIn("Choisir un jalon des comités de liaison hospitaliers (HLC)", [w.label for w in app.selectbox])
+
+
 if __name__ == "__main__":
     unittest.main()
