@@ -42,6 +42,7 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertIn("es", HEALTH_LOCALES)
         self.assertIn("pt", HEALTH_LOCALES)
         self.assertIn("fr", HEALTH_LOCALES)
+        self.assertIn("de", HEALTH_LOCALES)
         for locale, catalog in HEALTH_LOCALES.items():
             self.assertFalse(required - catalog.keys(), (locale, required - catalog.keys()))
             for key in required:
@@ -110,6 +111,31 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertEqual([x["image"] for x in ancient["cards"]],
                          [x["image"] for x in hygiene_studio_content()["cards"]])
 
+    def test_german_page_and_component_text(self):
+        html = study_html("de")
+        for value in ("Altes Testament", "Neues Testament", "1. Mose 9:4",
+                      "Apostelgeschichte 15:20, 28–29", "Spender-Vollblut",
+                      "Individuelle Gewissensentscheidung", "keine medizinische Anweisung"):
+            self.assertIn(value, html)
+        self.assertNotIn("Whole donor blood", html)
+        self.assertEqual(navigation_label("de"), "Menschliche Gesundheit")
+        self.assertEqual(html.count("Individuelle Gewissensentscheidung"), 3)
+        en, de = visual_studio_content(), visual_studio_content("de")
+        self.assertEqual(de["locale"], "de")
+        self.assertEqual(de["components"][0]["fractions"][0]["title"], "Albumin")
+        self.assertIn("Spritzen Sie niemals alkoholische Getränke", de["labels"]["routeCaution"])
+        self.assertIn("Verzögern Sie keine Notfallversorgung", de["labels"]["careCaution"])
+        self.assertIn("Petrus gegeben, nicht Paulus", de["labels"]["visionText"])
+        for key in ("old", "new", "sources"):
+            self.assertEqual([x["url"] for x in en[key]], [x["url"] for x in de[key]])
+        self.assertEqual([x["id"] for x in en["components"]], [x["id"] for x in de["components"]])
+        ancient = hygiene_studio_content("de")
+        self.assertEqual(ancient["locale"], "de")
+        self.assertIn("3. Mose", ancient["cards"][0]["ref"])
+        self.assertIn("keine zuverlässige Diagnose", ancient["cards"][0]["boundary"])
+        self.assertEqual([x["image"] for x in ancient["cards"]],
+                         [x["image"] for x in hygiene_studio_content()["cards"]])
+
     def test_visuals_localized_and_sources_unchanged(self):
         en, es = visual_studio_content(), visual_studio_content("es")
         self.assertEqual(es["locale"], "es")
@@ -122,8 +148,8 @@ class HealthLocaleTests(unittest.TestCase):
         self.assertIn("decisiones de conciencia individual", es["labels"]["choiceStatus"])
         self.assertIn("Pedro, no a Pablo", es["labels"]["visionText"])
         self.assertEqual(es["components"][0]["fractions"][0]["title"], "Albúmina")
-        self.assertEqual(visual_studio_content("de"), en)
-        self.assertIn("whole donor blood", health_translate("Whole donor blood", "de").lower())
+        self.assertEqual(visual_studio_content("ja"), en)
+        self.assertIn("whole donor blood", health_translate("Whole donor blood", "ja").lower())
 
 if __name__ == "__main__":
     unittest.main()
