@@ -155,10 +155,14 @@ navigation = [
     ("ADDITIONAL WRITINGS", "Comparative canon"),
     ("HUMAN START", "Human Start"),
 ]
-for col, (label, target) in zip(st.columns(len(navigation)), navigation):
-    if col.button(health_navigation_label(health_locale) if target == "Human Health" else t(label), width="stretch", type="primary", key="network-nav-"+target):
-        st.session_state.atlas_page = target
-        st.rerun()
+# Scoped to the five top-level research buttons; keep the site's gold accents elsewhere.
+from atlas_navigation_style import NAV_CSS
+st.markdown(NAV_CSS, unsafe_allow_html=True)
+with st.container(key="atlas_top_nav"):
+    for col, (label, target) in zip(st.columns(len(navigation)), navigation):
+        if col.button(health_navigation_label(health_locale) if target == "Human Health" else t(label), width="stretch", type="secondary" if page == target else "primary", key="network-nav-"+target):
+            st.session_state.atlas_page = target
+            st.rerun()
 if page != "Atlas":
     if st.button(t("← Return to Bible atlas")):
         st.session_state.atlas_page="Atlas"
