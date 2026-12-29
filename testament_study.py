@@ -18,7 +18,16 @@ BOOK_PATHS = {
     "Daniel": "daniel", "1 Chronicles": "1-chronicles", "Ezekiel": "ezekiel",
     "Luke": "luke", "Revelation": "revelation", "2 Thessalonians": "2-thessalonians",
     "2 Peter": "2-peter", "2 Timothy": "2-timothy", "Jude": "jude", "John": "john",
+    "Genesis": "genesis", "1 Thessalonians": "1-thessalonians",
 }
+IDENTITY_TOPIC = "The original serpent and Michael"
+IDENTITY_OLD = "In Eden, the serpent opposes the promised offspring. Daniel identifies Michael as a heavenly prince who stands for God’s people."
+IDENTITY_NEW = "Revelation 12:7–9 brings the two together: Michael and his angels fight the dragon, explicitly identified as the original serpent, the Devil and Satan. Jehovah’s Witnesses identify Michael with Jesus Christ, comparing Jude 9 and 1 Thessalonians 4:16."
+IDENTITY_ROW = (
+    IDENTITY_TOPIC,
+    (("Genesis", 3, "1–15"), ("Daniel", 12, "1")),
+    (("Revelation", 12, "7–9"), ("Jude", 1, "9"), ("1 Thessalonians", 4, "16")),
+)
 ROWS = (
     ("God’s Kingdom",
      (("Daniel", 9, "1–2"), ("Daniel", 4, "25–26"), ("1 Chronicles", 29, "23"), ("Ezekiel", 4, "6")),
@@ -29,6 +38,7 @@ ROWS = (
     ("Trust in Scripture",
      (("Daniel", 2, "44"),),
      (("2 Timothy", 3, "16"), ("Jude", 1, "23–24"), ("John", 17, "3"))),
+    IDENTITY_ROW,
 )
 
 @lru_cache(maxsize=1)
@@ -48,28 +58,35 @@ def reference_html(reference, locale, tr):
     href = f"{BASE}{BOOK_PATHS[book]}/{chapter}/"
     return f'<a href="{href}" target="_blank" rel="noopener noreferrer"><bdi>{escape(name)} {escape(local_digits(suffix, locale))}</bdi></a>'
 
-def chart_html(locale, fallback=lambda text: text, interpretation_label=""):
+def chart_html(locale, fallback=lambda text: text, interpretation_label="", *, rows=ROWS):
+    from bible_message_timeline import locale_catalog
+    timeline_labels = locale_catalog().get(locale, {})
     def tr(phrase):
-        return translate(phrase, locale, fallback)
+        return translate(phrase, locale, lambda text: timeline_labels.get(text) or fallback(text))
     def safe(phrase):
-        return escape(tr(phrase))
+        return escape(local_digits(tr(phrase), locale))
     direction = "rtl" if locale in RTL else "ltr"
     parts = [f'<table class="testament-study" dir="{direction}"><thead><tr>',
              f'<th scope="col" class="testament-old">{safe("Old Testament")}<small>{safe("Hebrew Scriptures")} · {local_digits(39, locale)}</small></th>',
              f'<th scope="col" class="testament-new">{safe("New Testament")}<small>{safe("Christian Greek Scriptures")} · {local_digits(27, locale)}</small></th>',
              '</tr></thead><tbody>']
-    for index, (topic, old, new) in enumerate(ROWS):
+    for topic, old, new in rows:
         heading = safe(topic)
-        if index == 0:
+        if topic == "God’s Kingdom":
             heading = local_digits(1914, locale) + " — " + heading
             if interpretation_label:
                 heading += "<small>" + escape(interpretation_label) + "</small>"
         parts += [f'<tr><th colspan="2" class="testament-topic">{heading}</th></tr><tr>']
         for side, refs in (("old", old), ("new", new)):
-            parts.append(f'<td class="testament-{side}">' + "<div>" + "</div><div>".join(
+            summary = ""
+            if topic == IDENTITY_TOPIC:
+                summary = f'<p>{safe(IDENTITY_OLD if side == "old" else IDENTITY_NEW)}</p>'
+            parts.append(f'<td class="testament-{side}">' + summary + "<div>" + "</div><div>".join(
                 reference_html(ref, locale, tr) for ref in refs) + "</div></td>")
         parts.append("</tr>")
     parts.append("</tbody></table>")
+    if any(row[0] == IDENTITY_TOPIC for row in rows) and locale != "en" and IDENTITY_NEW not in timeline_labels:
+        parts.append(f'<p dir="{direction}">{safe("Translation of new timeline text is incomplete in this language.")}</p>')
     return "".join(parts)
 
 STYLE = """

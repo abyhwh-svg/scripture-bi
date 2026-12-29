@@ -23,7 +23,7 @@ class TestamentStudyTests(unittest.TestCase):
                 self.assertTrue(all(v.strip() for v in labels.values()),code)
 
     def test_scriptures_are_separated(self):
-        old_books={"Daniel","1 Chronicles","Ezekiel"}
+        old_books={"Daniel","1 Chronicles","Ezekiel","Genesis"}
         new_books=set(BOOK_PATHS)-old_books
         for _, old, new in ROWS:
             self.assertTrue(all(book in old_books for book,_,_ in old))
@@ -33,9 +33,22 @@ class TestamentStudyTests(unittest.TestCase):
         self.assertIn("New Testament",html)
         self.assertIn("Hebrew Scriptures · 39",html)
         self.assertIn("Christian Greek Scriptures · 27",html)
-        self.assertEqual(html.count("<a href="),13)
+        self.assertEqual(html.count("<a href="),18)
         self.assertIn("Jude 23–24",html)
         self.assertIn("/jude/1/",html)
+
+    def test_serpent_and_michael_are_cross_referenced(self):
+        from testament_study import IDENTITY_ROW, IDENTITY_NEW, IDENTITY_OLD
+        html=chart_html("en", rows=(IDENTITY_ROW,))
+        self.assertIn(IDENTITY_OLD,html)
+        self.assertIn(IDENTITY_NEW,html)
+        for link in ("/genesis/3/", "/daniel/12/", "/revelation/12/", "/jude/1/", "/1-thessalonians/4/"):
+            self.assertIn(link,html)
+        self.assertLess(html.index("testament-old"),html.index("testament-new"))
+        self.assertIn("Michael with Jesus Christ",html)
+        self.assertIn("the Devil and Satan",html)
+        self.assertIn("Miguel",chart_html("es",rows=(IDENTITY_ROW,)))
+        self.assertIn("Translation of new timeline text is incomplete",chart_html("nv",rows=(IDENTITY_ROW,)))
 
     def test_rtl_and_localized_reference_labels(self):
         for code in ("he","ar","fa","ur","ps"):

@@ -47,6 +47,21 @@ class BibleMessageTests(unittest.TestCase):
         self.assertEqual(reference_url(["1 Corinthians",15,"24–28"]),
             "https://www.jw.org/en/library/bible/study-bible/books/1-corinthians/15/")
 
+    def test_promise_uses_jacob_nucleus_and_preserves_judah(self):
+        import json
+        promise=next(m for m in milestones() if m["id"]=="promise")
+        self.assertTrue(promise["asset"].endswith("36-jacob-s-final-words-to-his-sons.webp"))
+        self.assertTrue(promise["supporting_asset"].endswith("50-judah-family-and-leadership.webp"))
+        self.assertTrue((ROOT/promise["asset"]).is_file())
+        self.assertTrue((ROOT/promise["supporting_asset"]).is_file())
+        source=next(e for e in json.loads((ROOT/"source_visuals.json").read_text()) if e["id"]==36)
+        self.assertEqual(promise["asset_note"],source["correction"])
+        self.assertIn(["Genesis",49,"1–28"],promise["refs"])
+        for code, labels in locale_catalog().items():
+            if labels:
+                for key in ("asset_title","supporting_title","asset_note"):
+                    self.assertTrue(labels[promise[key]],code)
+
     def test_locale_inventory_and_draft_coverage(self):
         tree=ast.parse((ROOT/"network_language.py").read_text())
         expected=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
