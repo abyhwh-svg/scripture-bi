@@ -187,7 +187,7 @@ if page != "Atlas":
         photo_archive()
         research_panel(evidence)
     elif workspace == "Human Health":
-        _refresh_atlas_study("health_study", ("health_nav.json", "health_visuals_component/content.json", "health_visuals_component/index.html", *(str(p.relative_to(ROOT)) for p in sorted((ROOT / "health_locales").glob("*.json")))))
+        _refresh_atlas_study("health_study", ("health_nav.json", "health_visuals_component/content.json", "health_visuals_component/index.html", "health_hygiene_component/content.json", "health_hygiene_component/index.html", *(str(p.relative_to(ROOT)) for p in sorted((ROOT / "health_locales").glob("*.json")))))
         from health_study import health_panel
         health_panel()
     elif workspace == "Human Start":

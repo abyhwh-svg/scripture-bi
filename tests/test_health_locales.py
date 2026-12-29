@@ -20,7 +20,7 @@ def visible_strings(value, key=None):
     elif isinstance(value, list):
         for item in value:
             yield from visible_strings(item)
-    elif isinstance(value, str) and key not in {"id", "url"}:
+    elif isinstance(value, str) and key not in {"id", "url", "image"}:
         yield value
 
 class HealthLocaleTests(unittest.TestCase):
@@ -37,7 +37,8 @@ class HealthLocaleTests(unittest.TestCase):
         for title, detail, _ in OPTIONS:
             required.update((title, detail))
         required.update(title for title, _, _ in FUTURE_ART)
-        required.update(visible_strings(json.loads((ROOT / "health_visuals_component" / "content.json").read_text())))
+        for directory in ("health_visuals_component", "health_hygiene_component"):
+            required.update(visible_strings(json.loads((ROOT / directory / "content.json").read_text())))
         self.assertIn("es", HEALTH_LOCALES)
         for locale, catalog in HEALTH_LOCALES.items():
             self.assertFalse(required - catalog.keys(), (locale, required - catalog.keys()))
