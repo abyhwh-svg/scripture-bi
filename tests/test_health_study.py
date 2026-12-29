@@ -1,5 +1,6 @@
 """Health study source links, religious/medical distinctions and navigation."""
 import ast
+from html import unescape
 import importlib.util
 import unittest
 from pathlib import Path
@@ -28,7 +29,7 @@ class HealthStudyTests(unittest.TestCase):
             self.assertIn(path, html)
         self.assertIn("1 Samuel 14:32–34", html)
         for label in ("Whole donor blood", "Primary blood components", "Smaller blood fractions", "One's own blood"):
-            self.assertIn(label, html)
+            self.assertIn(label, unescape(html))
         self.assertEqual(html.count("Individual conscience decision"), 3)
         self.assertIn("not a medical instruction", html)
         self.assertIn('dir="rtl"', study_html("ar"))
