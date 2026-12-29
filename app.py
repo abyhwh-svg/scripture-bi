@@ -144,16 +144,19 @@ _refresh_atlas_study("hellenistic_timeline",
 _refresh_atlas_study("bible_message_timeline",
                      ("bible_message_milestones.json", "bible_message_translations.json"))
 from bible_message_timeline import timeline_panel, translator as timeline_translate
-areas = ["Book study", "Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Human Start"]
+from health_study import navigation_label as health_navigation_label
+health_locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
+areas = ["Human Health", "Book study", "Context and authorship", "Religious traditions", "Kingdoms and royal history", "Messianic lineage and people", "Comparative canon", "Prophecy", "Bible writers", "Historical sources", "Archaeology", "Human Start"]
 page = st.session_state.get("atlas_page","Atlas")
 navigation = [
+    ("Human Health", "Human Health"),
     ("BIBLE PROPHECY", "Prophecy"),
     ("ARCHAEOLOGY", "Archaeology"),
     ("ADDITIONAL WRITINGS", "Comparative canon"),
     ("HUMAN START", "Human Start"),
 ]
 for col, (label, target) in zip(st.columns(len(navigation)), navigation):
-    if col.button(t(label), width="stretch", type="primary", key="network-nav-"+target):
+    if col.button(health_navigation_label(health_locale) if target == "Human Health" else t(label), width="stretch", type="primary", key="network-nav-"+target):
         st.session_state.atlas_page = target
         st.rerun()
 if page != "Atlas":
@@ -161,7 +164,8 @@ if page != "Atlas":
         st.session_state.atlas_page="Atlas"
         st.rerun()
     current_locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
-    workspace_label = timeline_translate(current_locale, t)
+    base_workspace_label = timeline_translate(current_locale, t)
+    workspace_label = lambda value: health_navigation_label(current_locale) if value == "Human Health" else base_workspace_label(value)
     if st.session_state.get("atlas_workspace") != page:
         st.session_state["atlas_workspace"] = page
     def _remember_workspace():
@@ -178,6 +182,10 @@ if page != "Atlas":
         from archaeology_photos import photo_archive
         photo_archive()
         research_panel(evidence)
+    elif workspace == "Human Health":
+        _refresh_atlas_study("health_study", ("health_nav.json",))
+        from health_study import health_panel
+        health_panel()
     elif workspace == "Human Start":
         from book_study import book_study
         st.header(t("Human Start"))
@@ -234,7 +242,7 @@ if page != "Atlas":
     st.stop()
 with st.expander(t("More research workspaces")):
     for area in areas:
-        if st.button(timeline_translate(st.query_params.get("lang", st.session_state.get("ns_network_language", "en")), t)(area),key="nav_"+area):
+        if st.button(health_navigation_label(health_locale) if area == "Human Health" else timeline_translate(health_locale, t)(area),key="nav_"+area):
             st.session_state.atlas_page=area
             st.rerun()
 

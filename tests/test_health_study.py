@@ -1,0 +1,54 @@
+"""Health study source links, religious/medical distinctions and navigation."""
+import ast
+import importlib.util
+import unittest
+from pathlib import Path
+from health_study import LANGUAGE_LABELS, OLD, NEW, OPTIONS, FUTURE_ART, study_html, navigation_label, HLC, HLC_INTERNATIONAL, PA_FORM, WHO, JW_MEDICAL
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class HealthStudyTests(unittest.TestCase):
+    def test_navigation_and_language_inventory(self):
+        tree = ast.parse((ROOT / "network_language.py").read_text())
+        expected = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
+            and any(getattr(t, "id", None) == "LANGUAGES" for t in n.targets))
+        self.assertEqual(set(expected), set(LANGUAGE_LABELS))
+        self.assertEqual(navigation_label("es"), "Salud humana")
+        self.assertEqual(navigation_label("nv"), "Human Health")
+        app = (ROOT / "app.py").read_text()
+        self.assertIn('("Human Health", "Human Health")', app)
+        self.assertIn('elif workspace == "Human Health":', app)
+        self.assertIn("health_panel()", app)
+    def test_scriptures_and_category_distinctions(self):
+        html = study_html()
+        self.assertIn("Old Testament", html)
+        self.assertIn("New Testament", html)
+        for label, path, _ in (*OLD, *NEW):
+            self.assertIn(label, html)
+            self.assertIn(path, html)
+        self.assertIn("1 Samuel 14:32–34", html)
+        for label in ("Whole donor blood", "Primary blood components", "Smaller blood fractions", "One's own blood"):
+            self.assertIn(label, html)
+        self.assertEqual(html.count("Individual conscience decision"), 3)
+        self.assertIn("not a medical instruction", html)
+        self.assertIn('dir="rtl"', study_html("ar"))
+        self.assertIn("١٧:١١", study_html("ar"))
+    def test_resources_and_original_artwork(self):
+        for _, _, url in OPTIONS:
+            self.assertTrue(url.startswith("https://"))
+        self.assertIn("hospital-liaison-committee", HLC)
+        self.assertIn("international-general-questions", HLC_INTERNATIONAL)
+        self.assertIn("legis.state.pa.us", PA_FORM)
+        self.assertIn("who.int", WHO)
+        self.assertIn("jw.org", JW_MEDICAL)
+        for _, _, filename in FUTURE_ART:
+            self.assertTrue((ROOT/"assets/study/future-professions"/filename).is_file(), filename)
+    @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit not installed")
+    def test_panel_renders(self):
+        from streamlit.testing.v1 import AppTest
+        app=AppTest.from_string("from health_study import health_panel\nhealth_panel()",default_timeout=90).run()
+        self.assertFalse(list(app.exception),str(app.exception))
+        self.assertIn("Human Health", [h.value for h in app.header])
+
+if __name__ == "__main__":
+    unittest.main()
