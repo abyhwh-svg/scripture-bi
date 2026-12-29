@@ -180,5 +180,9 @@ def timeline_panel(key="bible_message"):
             from testament_study import STYLE, IDENTITY_ROW, chart_html
             st.markdown(STYLE + chart_html(locale, network_translate, rows=(IDENTITY_ROW,)),
                         unsafe_allow_html=True)
+    from babel_language_study import language_study_panel, stage_for_timeline
+    language_study_panel(f"{key}_language_unity_{selected}", initial=stage_for_timeline(selected),
+                         expanded=selected in {"flood", "congregation"})
     if not translation_complete(locale):
         st.caption(tr("Translation of new timeline text is incomplete in this language."))
+
