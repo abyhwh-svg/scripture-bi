@@ -69,10 +69,10 @@ def _refs(items, locale):
         f'<p>{escape(health_translate(detail, locale))}</p></li>' for label, slug, detail in items
     )
 
-def study_html(locale="en", old_heading="Old Testament", new_heading="New Testament"):
+def study_html(locale="en", old_heading="Old Testament", new_heading="New Testament", *, include_scriptures=True, include_categories=True):
     t = lambda value: health_translate(value, locale)
     direction = "rtl" if locale in RTL else "ltr"
-    return f"""
+    style = f"""
 <style>
 .health-scriptures{{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.55fr) minmax(0,1fr);gap:12px;align-items:stretch;margin:12px 0 20px}}
 .health-scriptures article,.health-center,.health-category{{padding:18px;border:1px solid #8c9aaa;border-radius:13px;overflow-wrap:anywhere}}
@@ -95,11 +95,15 @@ def study_html(locale="en", old_heading="Old Testament", new_heading="New Testam
 .health-choice{{border-color:#86a7bf}}
 @media(max-width:740px){{.health-scriptures,.health-categories{{grid-template-columns:1fr}}.health-center{{padding:12px}}}}
 </style>
+"""
+    scriptures = f"""
 <section class="health-scriptures" dir="{direction}" aria-label="{escape(t("Scriptures on blood"))}">
 <article class="health-old"><h3>{escape(t(old_heading))}</h3><ul dir="ltr">{_refs(OLD, locale)}</ul></article>
 <article class="health-center" dir="ltr"><div class="health-blood-symbol" role="img" aria-label="{escape(t("Symbol of religious objection to whole donor blood"))}"><div class="health-bag">+</div></div><strong>{escape(t("Whole donor blood"))}</strong><small>{escape(t("Jehovah’s Witness religious position, not a medical instruction"))}</small></article>
 <article class="health-new"><h3>{escape(t(new_heading))}</h3><ul dir="ltr">{_refs(NEW, locale)}</ul></article>
 </section>
+"""
+    categories = f"""
 <div class="health-categories" dir="ltr" aria-label="{escape(t("Whole blood, components, fractions, and own blood"))}">
 <article class="health-category health-declined"><strong>{escape(t("Whole donor blood"))}</strong><span class="health-status">{escape(t("Declined on religious grounds"))}</span><p>{escape(t("Blood from another person containing its cellular and liquid portions together. Jehovah’s Witnesses understand the biblical instruction to abstain from blood as applying to transfusing whole donor blood."))}</p></article>
 <article class="health-category health-choice"><strong>{escape(t("Primary blood components"))}</strong><span class="health-status">{escape(t("Individual conscience decision"))}</span><p>{escape(t("Red blood cells, white blood cells, platelets and plasma. According to the current official Witness medical guidance, an individual patient decides whether to accept these components."))}</p></article>
@@ -107,21 +111,36 @@ def study_html(locale="en", old_heading="Old Testament", new_heading="New Testam
 <article class="health-category health-choice"><strong>{escape(t("One's own blood"))}</strong><span class="health-status">{escape(t("Individual conscience decision"))}</span><p>{escape(t("Procedures involving one's own blood, such as cell salvage, differ from receiving donor blood. Scripture does not explicitly discuss modern autologous procedures, component therapy or fractions; each patient makes an informed choice."))}</p></article>
 </div>
 """
+    return style + (scriptures if include_scriptures else "") + (categories if include_categories else "")
 
-def visual_studio_content(locale="en"):
-    """Localize user-visible content while preserving source URLs and component IDs."""
-    source = json.loads((ROOT / "health_visuals_component" / "content.json").read_text(encoding="utf-8"))
+def localized_component_content(directory, locale="en"):
+    """Localize visible content, keeping URLs, local images and IDs unchanged."""
+    source = json.loads((ROOT / directory / "content.json").read_text(encoding="utf-8"))
     def translate_values(value, key=None):
         if isinstance(value, dict):
             return {k: translate_values(v, k) for k, v in value.items()}
         if isinstance(value, list):
             return [translate_values(item) for item in value]
-        if isinstance(value, str) and key not in {"id", "url"}:
+        if isinstance(value, str) and key not in {"id", "url", "image"}:
             return health_translate(value, locale)
         return value
     result = translate_values(source)
     result["locale"] = locale if locale in HEALTH_LOCALES else "en"
     return result
+
+
+def visual_studio_content(locale="en"):
+    return localized_component_content("health_visuals_component", locale)
+
+
+def hygiene_studio_content(locale="en"):
+    return localized_component_content("health_hygiene_component", locale)
+
+
+def render_hygiene_studio(locale="en"):
+    import streamlit.components.v1 as components
+    studio = components.declare_component("ancient_hygiene_studio", path=str(ROOT / "health_hygiene_component"))
+    studio(content=hygiene_studio_content(locale), key="human_health_ancient_hygiene", default=None)
 
 
 def render_visual_studio(locale="en"):
@@ -142,6 +161,11 @@ def health_panel():
     elif locale != "en":
         st.info(t('English medical and legal study text — translations require review before release. The linked Bible and JW resources offer language selection.'))
     st.caption(t('Educational study • Religious interpretation and clinical evidence are distinguished. Sources reviewed December 29, 2026.'))
+    render_hygiene_studio(locale)
+    st.markdown(t('### The sacredness of life and blood'))
+    st.markdown(study_html(locale,
+        t("Old Testament") if locale in HEALTH_LOCALES else testament_translate("Old Testament", locale, network_translate),
+        t("New Testament") if locale in HEALTH_LOCALES else testament_translate("New Testament", locale, network_translate), include_categories=False), unsafe_allow_html=True)
     st.markdown(t('**Hospital Liaison Committee (HLC): [worldwide contact directory]({HLC})**').format(HLC=HLC))
     st.markdown(t('### Hematology / Blood'))
     st.write(t('Hematology is the study of blood, blood-forming tissues and blood disorders. Routine diagnostic blood work is different from receiving a transfusion.'))
@@ -159,10 +183,7 @@ def health_panel():
             st.markdown(t("**Cell salvage — the patient's own blood**"))
             st.write(t('During suitable operations, medical equipment may collect the patient’s own lost blood, process it and return it to that same patient. This is not a transfusion of another person’s blood. It is an individual conscience decision; discuss the exact procedure and suitability with the clinical team.'))
             st.markdown(t("[Current Witness guidance on one's own blood]({JW_OWN}) · [Clinical blood-management guideline]({NICE})").format(JW_OWN=JW_OWN, NICE=NICE))
-    st.markdown(t('### The sacredness of life and blood'))
-    st.markdown(study_html(locale,
-        t("Old Testament") if locale in HEALTH_LOCALES else testament_translate("Old Testament", locale, network_translate),
-        t("New Testament") if locale in HEALTH_LOCALES else testament_translate("New Testament", locale, network_translate)), unsafe_allow_html=True)
+    st.markdown(study_html(locale, include_scriptures=False), unsafe_allow_html=True)
     st.markdown(t('[Official Witness FAQ]({JW_FAITH}) · [Current medical guidance for clinicians]({JW_MEDICAL}) · [Use of one’s own blood]({JW_OWN})').format(JW_FAITH=JW_FAITH, JW_MEDICAL=JW_MEDICAL, JW_OWN=JW_OWN))
     st.markdown(t('### Fractions in everyday human biology'))
     st.write(t('Albumin is made in the liver and helps maintain fluid in the bloodstream. Immunoglobulins are antibodies made by the immune system. Secretory IgA occurs naturally in human breast milk. These examples show that proteins found in blood can also have distinct roles in the body; they do not establish that any particular medical product is appropriate or acceptable.'))

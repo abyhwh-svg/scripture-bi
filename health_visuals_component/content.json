@@ -1,13 +1,13 @@
 {
   "labels": {
     "studioTitle": "Interactive blood and dietary study",
-    "studioIntro": "Explore the difference between a religious analogy, diagnostic blood sampling, blood components, and medical treatment. All diagrams are original educational schematics, not instructions for performing procedures.",
+    "studioIntro": "Explore the difference between religious analogy, diagnostic blood sampling, blood components, and medical treatment. Original imagined scenes and educational schematics do not show instructions for procedures.",
     "pause": "Pause animation",
     "resume": "Play animation",
     "motionOff": "Animations paused",
     "motionOn": "Animations playing",
     "routeTitle": "01 · The meaning of abstaining",
-    "routeIntro": "Touch the illustration to alternate between a symbolic blood bag and an inverted beverage-alcohol bottle. The animation compares the religious idea of abstaining, not the medical actions or effects.",
+    "routeIntro": "Touch the realistic hospital scene to crossfade between a hanging blood bag and a symbolic inverted beverage-alcohol bottle. The comparison is about religious abstinence, not medical equivalence.",
     "routeToggle": "Change illustration",
     "bagLabel": "Whole donor blood",
     "bottleLabel": "Beverage alcohol (symbol only)",
@@ -36,16 +36,16 @@
     "salvageMachine": "Cell-salvage processing",
     "salvageReturn": "Return to same patient",
     "salvageLoop": "Same patient throughout · conceptual flow, not a clinical setup",
-    "dietTitle": "04 · Dietary application",
+    "dietTitle": "04 · Symbolic meaning and literal food",
     "dietIntro": "Compare the ancient Mosaic dietary law with the New Testament account of Peter and Cornelius. Then follow the later decree recorded in Acts.",
     "oldLabel": "Old Testament · Mosaic Law",
     "newLabel": "New Testament · Acts and the apostles",
-    "locustTitle": "Locusts and wild honey",
+    "locustTitle": "John the Baptizer — literal food",
     "locustText": "John the Baptizer ate locusts and wild honey (Matthew 3:4); certain locusts were explicitly permitted under the Mosaic Law (Leviticus 11:21–22). The account is not a general rule permitting all insects.",
-    "visionTitle": "Peter’s vision and its meaning",
+    "visionTitle": "Peter’s vision — not a dietary instruction",
     "visionScene": "A sheet containing animals descends",
     "visionPeople": "People of different nations welcomed",
-    "visionToggle": "Change vision scene",
+    "visionToggle": "Highlight the symbolic meaning",
     "visionText": "The vision was given to Peter, not Paul. Peter explained that he should not treat any person as unclean; Cornelius and his household received the good news. The immediate application is acceptance of people from the nations, not a command to consume blood.",
     "foodTitle": "Present-day dietary application",
     "foodText": "Jehovah’s Witnesses avoid eating blood and meat from animals that have not been properly bled. Red color or meat juices alone do not establish the presence of blood; myoglobin accounts for much of meat’s color. Use safe food handling and a food thermometer rather than color alone to judge doneness.",
@@ -55,7 +55,9 @@
     "sourcesTitle": "Read the sources",
     "externalNote": "Source pages may open in English; Bible editions may offer other languages.",
     "bottleMark": "ALCOHOL",
-    "buffyMark": "WBC + PLT"
+    "buffyMark": "WBC + PLT",
+    "symbolicOnly": "Fictional religious analogy — never inject beverage alcohol",
+    "artNote": "Original imagined scenes for study, not historical portraits or demonstrations of clinical procedures."
   },
   "components": [
     {

@@ -1,0 +1,175 @@
+{
+  "labels": {
+    "title": "Ancient health, hygiene and community care",
+    "intro": "Select a realistic illustrated scene to explore the original Hebrew Scripture, its recorded precautions, possible health relevance, and what the text does not establish.",
+    "chronology": "Historical setting and dating: the Bible places these laws in Israel’s wilderness and early settlement context. Jehovah’s Witnesses date the completion of Leviticus to 1512 BCE and Deuteronomy to 1473 BCE, according to their biblical chronology. Academic scholars dispute the authorship and composition dates. These are not independently established archaeological dates.",
+    "dateSource": "Witness Bible chronology",
+    "scholarSource": "Academic perspective on Leviticus",
+    "record": "What the passage records",
+    "relevance": "Modern health or historical relevance",
+    "boundary": "Important distinction",
+    "materialHeading": "Related detail · textiles and material mixtures",
+    "note": "Imagined historical illustrations, not photographs of the original events or treatment instructions. Ritual cleanness and clinical diagnosis are not the same. Use current medical and public-health guidance today.",
+    "open": "Explore this topic"
+  },
+  "cards": [
+    {
+      "id": "skin",
+      "image": "art/skin.webp",
+      "title": "Skin conditions and temporary separation",
+      "ref": "Leviticus 13:1–46; 14:1–32",
+      "date": "1512 BCE · Leviticus (Witness chronology)",
+      "record": "A priest examined visible swelling, scabs or patches. Uncertain cases were re-examined after seven days, sometimes another seven days. People declared unclean were instructed to live apart and call out a warning. Leviticus 14 describes examination and ritual restoration after recovery.",
+      "relevance": "Observation, reassessment and appropriate infection precautions can protect a community while supporting recovery. Modern Hansen’s disease is a treatable bacterial illness that does not spread through ordinary casual contact.",
+      "boundary": "The ancient Hebrew term tsara’at covers conditions of people, fabrics and houses; it is not a reliable diagnosis of modern leprosy or mold infection. Ritual status does not measure a person’s dignity. Do not use these ancient isolation rules as modern medical advice.",
+      "links": [
+        {
+          "title": "Read the passage",
+          "url": "https://www.jw.org/en/library/bible/study-bible/books/leviticus/13/"
+        },
+        {
+          "title": "Restoration after recovery",
+          "url": "https://www.jw.org/en/library/bible/study-bible/books/leviticus/14/"
+        },
+        {
+          "title": "CDC: Hansen’s disease",
+          "url": "https://www.cdc.gov/leprosy/about/index.html"
+        }
+      ]
+    },
+    {
+      "id": "cloth",
+      "image": "art/cloth.webp",
+      "title": "Fabric and leather contamination",
+      "ref": "Leviticus 13:47–59",
+      "date": "1512 BCE · Leviticus (Witness chronology)",
+      "record": "The text describes greenish or reddish discoloration on wool, linen and leather. Depending on whether it spread, an item was set aside, washed and inspected again, or destroyed.",
+      "relevance": "Moisture can support fungal growth on porous materials. Inspection, addressing moisture and using suitable cleaning or disposal practices are relevant to present-day environmental health.",
+      "boundary": "The ancient description cannot determine a particular microorganism. The color of a stain alone does not identify the hazard. Follow modern guidance for contaminated materials.",
+      "links": [
+        {
+          "title": "Read the passage",
+          "url": "https://www.jw.org/en/library/bible/study-bible/books/leviticus/13/"
+        },
+        {
+          "title": "CDC: mold and moisture",
+          "url": "https://www.cdc.gov/mold-health/about/index.html"
+        }
+      ]
+    },
+    {
+      "id": "house",
+      "image": "art/house.webp",
+      "title": "House inspection and remediation",
+      "ref": "Leviticus 14:33–53",
+      "date": "1512 BCE · Leviticus (Witness chronology)",
+      "record": "A homeowner reported marks on a house wall. The priest ordered the house emptied and inspected; the text provides for seven days of closure, removal of affected stones and plaster, repairs and further assessment. Persistent spread could require demolition.",
+      "relevance": "Today, damp indoor surfaces can support mold, which may aggravate allergies and respiratory symptoms. Repairing moisture problems and safely removing contamination are important modern principles.",
+      "boundary": "The passage describes ritual impurity and practical building actions, not a laboratory diagnosis or modern remediation protocol. It does not establish that all ancient Israel was humid.",
+      "links": [
+        {
+          "title": "Read the passage",
+          "url": "https://www.jw.org/en/library/bible/study-bible/books/leviticus/14/"
+        },
+        {
+          "title": "CDC: mold remediation",
+          "url": "https://www.cdc.gov/niosh/mold/testing-remediation/index.html"
+        }
+      ]
+    },
+    {
+      "id": "wash",
+      "image": "art/wash.webp",
+      "title": "Washing, bedding and bodily discharges",
+      "ref": "Leviticus 15:1–33",
+      "date": "1512 BCE · Leviticus (Witness chronology)",
+      "record": "The chapter distinguishes various discharges and specifies washing clothing, bathing, handling affected objects and periods of ritual purification. A prolonged discharge has further provisions after it stops.",
+      "relevance": "Clean hands and appropriate hygiene help reduce transmission of many infectious organisms. Some abnormal discharges require medical assessment rather than assumptions about their cause.",
+      "boundary": "Normal biological processes, including menstruation and ordinary bodily emissions, are not inherently diseases. Ritual impurity in the Mosaic Law is not a clinical finding or a moral judgment.",
+      "links": [
+        {
+          "title": "Read the passage",
+          "url": "https://www.jw.org/en/library/bible/study-bible/books/leviticus/15/"
+        },
+        {
+          "title": "CDC: hand hygiene",
+          "url": "https://www.cdc.gov/clean-hands/about/index.html"
+        }
+      ]
+    },
+    {
+      "id": "sanitation",
+      "image": "art/sanitation.webp",
+      "title": "Human waste and camp sanitation",
+      "ref": "Deuteronomy 23:12–14",
+      "date": "1473 BCE · Deuteronomy (Witness chronology)",
+      "record": "The law designates a place outside the camp for bodily waste and directs that excrement be covered. The text connects the camp’s cleanliness to its sacred character.",
+      "relevance": "Safe sanitation separates human waste from people and water, helping prevent diarrheal infections and diseases such as cholera, typhoid and intestinal worm infections.",
+      "boundary": "These modern disease examples are not retrospective diagnoses of Israelites. Modern sanitation requires safe systems suited to local conditions, not simply following an ancient camp rule.",
+      "links": [
+        {
+          "title": "Read the passage",
+          "url": "https://wol.jw.org/en/wol/l/r1/lp-e?q=Deuteronomy+23%3A12%2C+13"
+        },
+        {
+          "title": "WHO: sanitation",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/sanitation"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "image": "art/food.webp",
+      "title": "Food, water vessels and carcass contact",
+      "ref": "Leviticus 11:24–40",
+      "date": "1512 BCE · Leviticus (Witness chronology)",
+      "record": "The chapter sets conditions for contact with certain animal carcasses and affected vessels, clothing or food. It distinguishes objects that could be washed from earthenware that had to be broken in specified cases.",
+      "relevance": "Today, contaminated food, utensils and surfaces can spread pathogens. Cleaning, separating risky foods and cooking and storing food safely help prevent foodborne illness.",
+      "boundary": "The biblical dietary and ceremonial distinctions are not a comprehensive modern food-safety code. Do not infer that the ancient rules guarantee safety or identify specific pathogens.",
+      "links": [
+        {
+          "title": "Read the passage",
+          "url": "https://www.jw.org/en/library/bible/study-bible/books/leviticus/11/"
+        },
+        {
+          "title": "CDC: food safety",
+          "url": "https://www.cdc.gov/food-safety/prevention/index.html"
+        }
+      ]
+    }
+  ],
+  "material": {
+    "id": "fibers",
+    "image": "art/fibers.webp",
+    "title": "Wool and linen kept separate",
+    "ref": "Leviticus 19:19; Deuteronomy 22:11",
+    "date": "1512 and 1473 BCE · Witness chronology",
+    "record": "Leviticus limits mixing kinds of thread in garments; Deuteronomy specifically names wool and linen. The Leviticus passage also addresses mixing kinds of seed and domestic animals.",
+    "relevance": "The fibers have different care properties. A 1976 Awake! discussion suggests that single-fiber clothing could be easier to wash and identify. This is a proposed practical consideration alongside Israel’s religious distinctiveness.",
+    "boundary": "Neither passage states that mixing wool and linen causes disease or a harmful chemical reaction. Treat the rule as a distinct legal and historical topic, not a proven medical precaution.",
+    "links": [
+      {
+        "title": "Leviticus 19:19",
+        "url": "https://wol.jw.org/en/wol/dx/r1/lp-e/1001100503/3300"
+      },
+      {
+        "title": "Deuteronomy 22:11",
+        "url": "https://www.jw.org/en/library/bible/study-bible/books/deuteronomy/22/"
+      },
+      {
+        "title": "Awake! 1976: wool and linen",
+        "url": "https://wol.jw.org/en/wol/d/r1/lp-e/101976804"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "Witness Bible chronology",
+      "url": "https://www.jw.org/en/library/bible/study-bible/books-of-the-bible-list/"
+    },
+    {
+      "title": "Academic perspective on Leviticus",
+      "url": "https://academic.oup.com/reference/62341/reference-article-abstract/554109696"
+    }
+  ]
+}

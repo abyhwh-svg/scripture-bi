@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ancient health, hygiene and community care</title>
+<style>
+:root{color-scheme:dark;--ink:#f7ead4;--muted:#d2dce1;--gold:#edcc91;--border:#8a795b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;background:transparent;color:var(--ink);min-width:0}
+[hidden]{display:none!important}
+main{border:1px solid #80765f;border-radius:20px;background:linear-gradient(155deg,#27343b,#142a38 55%,#0b1c2a);padding:clamp(12px,3vw,26px)}
+h2,h3,h4,p{margin:0}h2{font-size:clamp(1.45rem,3.3vw,2.1rem);color:#fbe7bd;line-height:1.2}h3{margin-top:22px;color:#ffe3ac;font-size:1.2rem}
+p{color:var(--muted);margin:9px 0;overflow-wrap:anywhere}a{color:#aee1f8;text-underline-offset:3px;overflow-wrap:anywhere}
+a:focus-visible,summary:focus-visible{outline:3px solid #fce4aa;outline-offset:3px}
+.history{border:1px solid #9b8b6b;background:#192e3b;border-radius:13px;padding:12px 15px;margin:16px 0}
+.history p{font-size:.91rem}.history-links,.source-links{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:.88rem}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+details{border:1px solid #667c88;background:#142b3a;border-radius:14px;overflow:hidden;min-width:0}
+summary{list-style:none;cursor:pointer;display:block}
+summary::-webkit-details-marker{display:none}
+summary:hover .imagery img{filter:brightness(1.11)}
+summary:focus-visible{outline-offset:-4px}
+.imagery{position:relative;aspect-ratio:1;overflow:hidden;background:#283541}
+.imagery img{width:100%;height:100%;display:block;object-fit:cover;transition:filter .4s ease}
+.image-title{position:absolute;inset:auto 0 0;padding:32px 11px 12px;background:linear-gradient(transparent,#0a1625ed 37%);color:#fff2d6;font-weight:750;line-height:1.25;font-size:clamp(1rem,2.1vw,1.18rem)}
+.image-ref{display:block;font-size:.83rem;color:#f1d4a5;font-weight:550;margin-top:5px}
+.summary-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;font-size:.78rem;color:#d7e5ed;line-height:1.3}
+.summary-row .chevron{color:#ffe1a0;font-size:1.25rem;flex-shrink:0;transition:transform .25s}
+details[open] .chevron{transform:rotate(180deg)}details[open]{border-color:#e3c98f;box-shadow:0 0 0 1px #d7c18d55}
+.details-body{padding:13px 12px;display:grid;gap:10px;border-top:1px solid #667c88}
+.details-body h4{color:var(--gold);font-size:.88rem}.details-body p{font-size:.88rem;line-height:1.48;margin:4px 0}
+.details-body .boundary{background:#0d2030;padding:9px;border-left:3px solid #ddb77c;border-radius:7px}
+.details-body .source-links{display:grid;gap:5px}
+.related{margin-top:10px;max-width:850px}
+.related summary{display:grid;grid-template-columns:minmax(120px,.65fr) minmax(0,1.35fr);align-items:stretch}
+.related .imagery{aspect-ratio:1.55}
+.related .image-title{position:static;background:none;padding:12px 15px 5px}.related .imagery+.related-copy{display:flex;flex-direction:column;justify-content:center}
+.note{font-size:.83rem;border-top:1px solid #687a80;padding-top:12px;margin-top:17px}
+@media(max-width:850px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.topic-grid{grid-template-columns:1fr}.imagery{aspect-ratio:1.25}.related summary{display:block}.related .imagery{aspect-ratio:1.5}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main id="studio" hidden>
+<h2 id="title"></h2><p id="intro"></p>
+<div class="history"><p id="chronology"></p><div class="history-links" id="history-links"></div></div>
+<div class="topic-grid" id="topics"></div>
+<h3 id="material-heading"></h3><div id="material" class="related"></div>
+<p class="note" id="note"></p></main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const send=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type,...extra},'*');
+let lastSignature='',lastHeight=0;
+function fit(){const height=Math.ceil(document.body.getBoundingClientRect().height)+4;if(height!==lastHeight){lastHeight=height;send('streamlit:setFrameHeight',{height})}}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function anchor(item){if(!item.url.startsWith('https://'))return null;const a=el('a',null,item.title);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function imageNode(item){const im=el('img');im.src=item.image;im.alt='';im.loading='lazy';im.width=512;im.height=512;return im}
+function card(item,labels,opened,related=false){
+ const d=el('details');d.dataset.topic=item.id;d.open=opened;
+ const summary=el('summary'), image=el('div','imagery'), title=el('div','image-title',item.title);
+ title.append(el('span','image-ref',item.ref));image.append(imageNode(item));
+ const row=el('div','summary-row');row.append(el('span',null,item.date),el('span','chevron','⌄'));
+ if(related){const copy=el('div','related-copy');copy.append(title,row);summary.append(image,copy)}
+ else{image.append(title);summary.append(image,row)}
+ summary.setAttribute('aria-label',labels.open+' — '+item.title+' — '+item.ref);
+ const body=el('div','details-body');
+ for(const [key,heading] of [['record',labels.record],['relevance',labels.relevance],['boundary',labels.boundary]]){
+  const block=el('section',key==='boundary'?'boundary':null);block.append(el('h4',null,heading),el('p',null,item[key]));body.append(block)
+ }
+ const links=el('div','source-links');for(const link of item.links){const a=anchor(link);if(a)links.append(a)}body.append(links);
+ d.append(summary,body);d.addEventListener('toggle',fit);return d
+}
+function render(payload){
+ if(!payload?.labels||!Array.isArray(payload.cards))return;
+ const signature=JSON.stringify(payload);if(signature===lastSignature){fit();return}lastSignature=signature;
+ const opened=new Set([...document.querySelectorAll('details[open]')].map(n=>n.dataset.topic));
+ const l=payload.labels;document.documentElement.lang=payload.locale||'en';document.title=l.title;
+ for(const name of ['title','intro','chronology','note'])$(name).textContent=l[name];
+ $('material-heading').textContent=l.materialHeading;
+ $('history-links').replaceChildren();for(const item of payload.sources){const a=anchor(item);if(a)$('history-links').append(a)}
+ $('topics').replaceChildren(...payload.cards.map(c=>card(c,l,opened.has(c.id))));
+ $('material').replaceChildren(card(payload.material,l,opened.has(payload.material.id),true));
+ $('studio').hidden=false;fit();
+}
+window.addEventListener('message',event=>{if(event.source===parent&&event.data?.type==='streamlit:render')render(event.data.args?.content)});
+new ResizeObserver(fit).observe(document.body);
+send('streamlit:componentReady',{apiVersion:1});fit();
+})();
+</script></body></html>

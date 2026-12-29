@@ -31,28 +31,6 @@ p{margin:.4rem 0;color:var(--muted);overflow-wrap:anywhere}
 .scene-button{width:100%;display:block;text-align:left;color:var(--ink);background:radial-gradient(ellipse at 42% 28%,#334a5b,#0d1e2d 74%);border:1px solid #607585;border-radius:15px;position:relative;padding:12px;margin:12px 0;overflow:hidden}
 .scene-button:hover{background:radial-gradient(ellipse at 42% 28%,#3a5264,#0d1e2d 74%)}
 .scene-button:focus-visible{outline-offset:3px}
-.morph-scene{display:grid;grid-template-columns:1fr minmax(64px,.5fr) 1fr;align-items:center;min-height:230px;position:relative;direction:ltr}
-.object-stage,.person-stage{height:196px;display:grid;place-items:center;position:relative}
-.object-stage{justify-items:center}
-.object{width:100px;height:144px;position:absolute;display:flex;align-items:center;justify-content:center;transition:opacity 1.3s ease,transform 1.3s ease;filter:drop-shadow(0 10px 20px #0008)}
-.bag-object{opacity:1;transform:scale(1);background:linear-gradient(155deg,#fff3dc30,#a1313b 12%,#721d2c 88%);border:2px solid #df9b9b;border-radius:20px 20px 14px 14px}
-.bag-object::before{content:"";width:26px;height:11px;border:2px solid #dcd0c0;border-radius:8px;position:absolute;top:-13px;left:calc(50% - 13px)}
-.bag-object::after{content:"";width:15px;height:15px;background:#d5ccc0;border-radius:4px;bottom:-14px;position:absolute}
-.blood-mark{font-size:2.3rem;color:#fce9df;font-weight:700}
-.bottle-object{opacity:0;transform:scale(.82);width:76px;height:142px;background:linear-gradient(150deg,#fff2bb44,#b77a2b 24%,#7e511c 80%);border:2px solid #d7b06e;border-radius:13px 13px 24px 24px}
-.bottle-object::after{content:"";position:absolute;bottom:-24px;left:calc(50% - 14px);width:28px;height:24px;border:2px solid #c4ab77;border-radius:0 0 7px 7px;background:#a87736}
-.bottle-label{background:#ede2be;color:#4f3c20;font-weight:800;text-align:center;padding:8px 5px;width:100%;font-size:.7rem;line-height:1.2}
-.object-stage[data-scene="alcohol"] .bag-object{opacity:0;transform:scale(.82)}
-.object-stage[data-scene="alcohol"] .bottle-object{opacity:1;transform:scale(1)}
-.path-symbol{height:3px;background:repeating-linear-gradient(90deg,#c1c8cc 0 8px,transparent 8px 15px);width:100%;position:relative;border-radius:4px;margin:20px 0 0}
-.path-symbol::after{content:"›";position:absolute;right:0;top:-14px;color:#efddb4;font-size:26px}
-.patient-figure{width:94px;height:132px;position:relative;display:grid;place-items:center}
-.patient-figure .head{width:40px;height:40px;position:absolute;top:4px;background:linear-gradient(135deg,#cdbca6,#827a72);border:2px solid #efe0c8;border-radius:50%}
-.patient-figure .torso{width:66px;height:77px;position:absolute;bottom:4px;background:linear-gradient(115deg,#7a9ead,#45697c);border:2px solid #becfce;border-radius:32px 32px 16px 16px}
-.patient-figure .arm{width:63px;height:18px;background:#bfad99;position:absolute;top:62px;left:-19px;transform:rotate(12deg);border:1px solid #e1cfb5;border-radius:12px}
-.scene-caption{display:grid;grid-template-columns:1fr minmax(64px,.5fr) 1fr;direction:ltr;text-align:center;gap:3px;color:#fff2db;font-size:.9rem;min-height:2.8em}
-.scene-caption span{overflow-wrap:anywhere}
-.morph-object-label{font-weight:700}
 .whole-choice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .status{display:inline-flex;align-items:center;gap:6px;border-radius:20px;font-size:.84rem;padding:6px 10px;border:1px solid;max-width:100%;overflow-wrap:anywhere}
 .status.objection{color:#ffd4d5;background:#533140;border-color:#b2777d}
@@ -84,30 +62,6 @@ details p{padding:4px 12px 12px;margin:0}
 .care-card{background:#0e2232;border:1px solid #526d7b;border-radius:14px;padding:14px;display:flex;flex-direction:column;min-width:0}
 .care-card .status{align-self:flex-start;margin-top:8px}
 .care-card p{font-size:.93rem}
-.sample-flow{min-height:160px;display:grid;grid-template-columns:1fr .5fr 1fr;gap:4px;align-items:center;margin:10px 0;direction:ltr}
-.node{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;gap:7px;font-size:.75rem;line-height:1.3;color:#f5e9d7;min-width:0}
-.node .patient-figure{transform:scale(.69);height:105px}
-.sample-vial{width:45px;height:97px;border:2px solid #b4c7ce;border-radius:5px 5px 19px 19px;background:#24384a;position:relative;overflow:hidden;box-shadow:0 5px 10px #0005}
-.sample-vial::before{content:"";height:17px;position:absolute;inset:0 0 auto;background:#a9adb6;z-index:2}
-.sample-vial::after{content:"";position:absolute;bottom:0;left:0;right:0;height:22%;background:linear-gradient(90deg,#cb4c53,#852e3e);animation:fillVial 5s ease-in-out infinite}
-@keyframes fillVial{0%,12%{height:7%}75%,100%{height:73%}}
-.light-track{position:relative;height:4px;background:#586d7b;border-radius:8px;min-width:14px;overflow:hidden}
-.light-track::after{content:"";position:absolute;top:0;left:-35%;width:35%;height:100%;background:#ffe2a0;box-shadow:0 0 10px #fff3be;border-radius:5px;animation:flowGlow 2.6s linear infinite}
-@keyframes flowGlow{100%{left:110%}}
-.salvage-flow{display:grid;grid-template-columns:1fr .23fr 1fr .23fr 1fr;gap:4px;align-items:center;direction:ltr;margin:13px 0 3px}
-.salvage-flow .node{align-self:start}
-.salvage-machine{height:87px;width:71px;background:linear-gradient(135deg,#a8bdc5,#657e8c);border:2px solid #d4e1e3;border-radius:10px;position:relative;box-shadow:0 5px 12px #0007}
-.machine-screen{background:#183b43;border:2px solid #cde7d9;border-radius:5px;height:31px;width:49px;margin:8px auto 5px;display:grid;place-items:center;overflow:hidden}
-.machine-screen::after{content:"";height:3px;width:60%;background:#a7efc7;box-shadow:0 0 8px #a7efc7;animation:machineLight 2s ease-in-out infinite}
-@keyframes machineLight{50%{opacity:.35;transform:scaleX(.4)}}
-.machine-filter{height:27px;width:31px;background:repeating-linear-gradient(0deg,#f5d8af 0 2px,#c38679 2px 3px);margin:auto;border-radius:5px;border:2px solid #e1d5c2}
-.collector{height:87px;width:48px;background:linear-gradient(#354d5b 45%,#9b3743 45%);border:2px solid #c3d1d6;border-radius:8px 8px 18px 18px;position:relative;margin:auto}
-.collector::before{content:"";width:26px;height:12px;border-radius:4px 4px 0 0;background:#bccbd0;position:absolute;left:calc(50% - 13px);top:-10px}
-.return-symbol{height:87px;display:grid;place-items:center}
-.return-symbol .patient-figure{transform:scale(.61);transform-origin:center;position:relative;height:110px}
-.loop-track{border:2px dashed #9eacb2;border-top:0;border-radius:0 0 16px 16px;height:27px;width:82%;margin:0 auto 4px;position:relative}
-.loop-track::after{content:"";width:8px;height:8px;background:#f7df9a;border-radius:50%;position:absolute;bottom:-5px;right:0;box-shadow:0 0 7px #ffd584;animation:returnGlow 3.1s linear infinite}
-@keyframes returnGlow{100%{right:97%}}
 .loop-label{text-align:center;font-size:.75rem;color:#cbd8db}
 .diet-grid{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1.2fr);align-items:start;gap:8px;margin-top:14px}
 .scripture-column{border:1px solid #807457;background:#252f35;border-radius:14px;padding:13px}
@@ -120,30 +74,40 @@ details p{padding:4px 12px 12px;margin:0}
 .timeline-item a{font-size:.81rem;font-weight:650;display:block}
 .timeline-item strong{font-size:.9rem;color:#fce7bd}
 .diet-connector{text-align:center;color:#f4d58d;font-size:2rem;line-height:1.5;padding-top:38px}
-.vision-card{padding:14px;border:1px solid #637b89;background:#10283a;border-radius:14px;margin-top:14px}
-.vision-scene{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#b5a27860,#132d40 65%);margin:10px 0;border:1px solid #6f8390;border-radius:13px}
-.vision-sheet{width:min(70%,238px);height:100px;border:2px solid #f0e3bf;border-radius:10px 10px 34px 34px;background:linear-gradient(135deg,#f2dec4aa,#c7b69555);position:absolute;top:30px;display:flex;justify-content:center;align-items:center;gap:11px;animation:sheetFloat 4s ease-in-out infinite;transition:opacity 1s,transform 1s}
-.vision-sheet::before,.vision-sheet::after{content:"";height:52px;position:absolute;top:-45px;border-left:1px solid #e4cf9d;transform:rotate(-30deg);left:7px}
-.vision-sheet::after{left:auto;right:7px;transform:rotate(30deg)}
-.vision-sheet span{font-size:1.8rem;animation:animalFloat 3s ease-in-out infinite}
-.vision-sheet span:nth-child(2){animation-delay:.6s}.vision-sheet span:nth-child(3){animation-delay:1.3s}
-@keyframes sheetFloat{50%{translate:0 8px}}
-@keyframes animalFloat{50%{translate:0 -6px}}
-.vision-people{display:flex;gap:16px;position:absolute;opacity:0;transform:translateY(10px);transition:opacity 1s,transform 1s}
-.person-icon{width:44px;height:76px;position:relative}
-.person-icon:before{content:"";position:absolute;width:26px;height:26px;left:9px;background:var(--skin,#b6a28b);border:1px solid #ece0cb;border-radius:50%}
-.person-icon:after{content:"";position:absolute;bottom:0;width:44px;height:45px;border:1px solid #b3c5c7;border-radius:22px 22px 10px 10px;background:var(--cloth,#537d90)}
-.vision-scene[data-phase="people"] .vision-sheet{opacity:0;transform:translateY(-15px)}
-.vision-scene[data-phase="people"] .vision-people{opacity:1;transform:translateY(0)}
-.vision-scene-label{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:.91rem;color:#ffebc4;font-weight:650}
-.locust-card,.food-card{padding:13px;border:1px solid #657b83;border-radius:12px;background:#142b3a;margin:12px 0}
+.vision-card,.locust-card{padding:13px;border:1px solid #657b83;border-radius:12px;background:#142b3a;min-width:0}
+.food-card{padding:13px;border:1px solid #657b83;border-radius:12px;background:#142b3a;margin:12px 0}
 .food-card{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .locust-icon{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#203b42;border:1px solid #698b83;border-radius:10px;padding:8px 15px;margin:5px 0;font-size:2rem}
 .source-list{display:grid;gap:5px;list-style:none;padding:0;margin:8px 0}
 .paused *, .paused *::before,.paused *::after{animation-play-state:paused!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:720px){.studio-header{flex-direction:column;gap:8px}.fraction-layout,.care-grid,.food-card{grid-template-columns:minmax(0,1fr)}.tube-visual{gap:10px}.part-detail{min-height:0}.diet-grid{grid-template-columns:minmax(0,1fr)}.diet-connector{padding-top:0;transform:rotate(90deg);line-height:1.1}.morph-scene{min-height:205px;grid-template-columns:1fr .35fr 1fr}.scene-caption{grid-template-columns:1fr .35fr 1fr}.object-stage,.person-stage{height:170px}.object{scale:.85}.salvage-flow{gap:3px}}
-@media(max-width:350px){.tube-visual{padding:10px 6px}.component-button{font-size:.76rem}.tube-group,.tube{width:68px}.morph-scene{grid-template-columns:1fr .23fr 1fr}.scene-caption{grid-template-columns:1fr .23fr 1fr}.salvage-machine{width:58px}.machine-screen{width:42px}}
+@media(max-width:720px){.studio-header{flex-direction:column;gap:8px}.fraction-layout,.care-grid,.food-card{grid-template-columns:minmax(0,1fr)}.tube-visual{gap:10px}.part-detail{min-height:0}.diet-grid{grid-template-columns:minmax(0,1fr)}.diet-connector{padding-top:0;transform:rotate(90deg);line-height:1.1}}
+@media(max-width:350px){.tube-visual{padding:10px 6px}.component-button{font-size:.76rem}.tube-group,.tube{width:68px}}
+/* Cinematic photographs are responsive; the two route frames share the exact scene. */
+.film-stage{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:11px;background:#101f2c}
+.film-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1.65s ease-in-out}
+.blood-frame{opacity:1}.alcohol-frame{opacity:0}
+.film-stage[data-scene="alcohol"] .blood-frame{opacity:0}.film-stage[data-scene="alcohol"] .alcohol-frame{opacity:1}
+.symbolic-banner{position:absolute;top:9px;left:9px;max-width:88%;padding:6px 10px;background:#0a1625e8;color:#fff3d9;border:1px solid #c6ad81;border-radius:6px;font-size:clamp(.7rem,2vw,.88rem);font-weight:700}
+.film-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 3px 2px;color:#f7e9cf}
+.film-caption #route-caption{font-weight:700}
+.film-caption span:last-child{color:#b9d9eb;font-size:.82rem}
+.care-photo,.bible-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #607585;border-radius:10px;margin:10px 0}
+.clinical-flow{display:flex;align-items:center;justify-content:space-around;gap:6px;padding:8px 4px;flex-wrap:wrap;color:#f5e8cf;font-size:.82rem;text-align:center}
+.clinical-flow span{flex:1;min-width:0}.clinical-flow i{font-style:normal;color:#ffe0a1;animation:flowPulse 2.6s ease-in-out infinite}
+@keyframes flowPulse{50%{opacity:.4}}
+.biblical-film-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:stretch;margin:14px 0}
+.contrast-heading{color:#ffe0a5;font-size:1.1rem;min-height:2.5em}
+.vision-film{padding:7px;margin:10px 0}
+.vision-photo{position:relative;aspect-ratio:16/9}
+.vision-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:9px}
+.vision-equals{position:absolute;left:56%;top:48%;transform:translate(-50%,-50%);display:grid;place-items:center;background:#122534e8;border:2px solid #f0d6a2;border-radius:50%;color:#fff2ca;width:clamp(30px,4vw,48px);height:clamp(30px,4vw,48px);font-size:1.6rem;font-weight:750;box-shadow:0 3px 12px #0008}
+.vision-comparison{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;text-align:center;font-size:.8rem;padding:8px 2px;color:#c7dce7}
+.vision-comparison span{padding:5px 3px;border:1px solid transparent;border-radius:6px;transition:background .8s,border-color .8s}
+.vision-film[data-phase="sheet"] .vision-from,.vision-film[data-phase="people"] .vision-to{background:#3e5260;border-color:#d3bb87;color:#fff2d5}
+.vision-comparison b{color:#f6d498}
+@media(max-width:850px){.biblical-film-grid{grid-template-columns:1fr}.contrast-heading{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -155,15 +119,12 @@ details p{padding:4px 12px 12px;margin:0}
   <section class="panel" aria-labelledby="route-title">
     <h3 id="route-title" data-t="routeTitle"></h3><p data-t="routeIntro"></p>
     <button type="button" id="route-toggle" class="scene-button" aria-label="Change illustration">
-      <div class="morph-scene" aria-hidden="true">
-        <div id="object-stage" class="object-stage" data-scene="blood">
-          <div class="object bag-object"><span class="blood-mark">+</span></div>
-          <div class="object bottle-object"><span class="bottle-label" data-t="bottleMark"></span></div>
-        </div>
-        <div class="path-symbol"></div>
-        <div class="person-stage"><div class="patient-figure"><div class="head"></div><div class="torso"></div><div class="arm"></div></div></div>
+      <div id="object-stage" class="film-stage" data-scene="blood" aria-hidden="true">
+        <img class="film-frame blood-frame" src="art/hospital-blood.webp" alt="" width="1280" height="720">
+        <img class="film-frame alcohol-frame" src="art/hospital-alcohol.webp" alt="" width="1280" height="720">
+        <span class="symbolic-banner" data-t="symbolicOnly"></span>
       </div>
-      <div class="scene-caption"><span class="morph-object-label" id="route-caption"></span><span>→</span><span data-t="personLabel"></span></div>
+      <div class="film-caption"><span id="route-caption"></span><span data-t="routeToggle"></span></div>
     </button>
     <p data-t="routeCaption"></p><p class="study-note warn" data-t="routeCaution"></p>
   </section>
@@ -193,23 +154,15 @@ details p{padding:4px 12px 12px;margin:0}
     <div class="care-grid">
       <article class="care-card">
         <h4 data-t="sampleTitle"></h4>
-        <div class="sample-flow" aria-hidden="true">
-          <div class="node"><div class="patient-figure"><div class="head"></div><div class="torso"></div></div><span data-t="samplePerson"></span></div>
-          <div class="light-track"></div>
-          <div class="node"><div class="sample-vial"></div><span data-t="sampleTube"></span></div>
-        </div>
+        <img class="care-photo" src="art/diagnostic-sample.webp" alt="" loading="lazy" width="1280" height="720">
+        <div class="clinical-flow"><span data-t="samplePerson"></span><i aria-hidden="true">→</i><span data-t="sampleTube"></span></div>
         <span class="status good">✓ <span data-t="sampleCheck"></span></span><p data-t="sampleCaption"></p>
       </article>
       <article class="care-card">
         <h4 data-t="salvageTitle"></h4>
-        <div class="salvage-flow" aria-hidden="true">
-          <div class="node"><div class="collector"></div><span data-t="salvageSource"></span></div>
-          <div class="light-track"></div>
-          <div class="node"><div class="salvage-machine"><div class="machine-screen"></div><div class="machine-filter"></div></div><span data-t="salvageMachine"></span></div>
-          <div class="light-track"></div>
-          <div class="node"><div class="return-symbol"><div class="patient-figure"><div class="head"></div><div class="torso"></div></div></div><span data-t="salvageReturn"></span></div>
-        </div>
-        <div class="loop-track" aria-hidden="true"></div><div class="loop-label" data-t="salvageLoop"></div>
+        <img class="care-photo" src="art/cell-salvage.webp" alt="" loading="lazy" width="1280" height="720">
+        <div class="clinical-flow"><span data-t="salvageSource"></span><i aria-hidden="true">→</i><span data-t="salvageMachine"></span><i aria-hidden="true">→</i><span data-t="salvageReturn"></span></div>
+        <div class="loop-label" data-t="salvageLoop"></div>
         <span class="status good">✓ <span data-t="salvageCheck"></span></span><p data-t="salvageCaption"></p>
       </article>
     </div>
@@ -217,23 +170,29 @@ details p{padding:4px 12px 12px;margin:0}
   </section>
   <section class="panel" aria-labelledby="diet-title">
     <h3 id="diet-title" data-t="dietTitle"></h3><p data-t="dietIntro"></p>
+    <div class="biblical-film-grid">
+      <article class="vision-card">
+        <h4 class="contrast-heading" data-t="visionTitle"></h4>
+        <button type="button" class="scene-button vision-film" id="vision-toggle" aria-label="Change vision scene" data-phase="sheet">
+          <div id="vision-scene" class="vision-photo" aria-hidden="true">
+            <img src="art/peter-vision.webp" alt="" loading="lazy" width="1280" height="720">
+            <span class="vision-equals">=</span>
+          </div>
+          <div class="vision-comparison"><span class="vision-from" data-t="visionScene"></span><b aria-hidden="true">=</b><span class="vision-to" data-t="visionPeople"></span></div>
+        </button>
+        <p data-t="visionText"></p><p class="study-note" data-t="corneliusNote"></p>
+      </article>
+      <article class="locust-card"><h4 class="contrast-heading" data-t="locustTitle"></h4>
+        <img class="bible-photo" src="art/john-locusts.webp" alt="" loading="lazy" width="1280" height="720">
+        <p data-t="locustText"></p>
+      </article>
+    </div>
+    <p class="caption" data-t="artNote"></p>
     <div class="diet-grid">
       <div class="scripture-column"><h4 data-t="oldLabel"></h4><div id="old-timeline"></div></div>
       <div class="diet-connector" aria-hidden="true">→</div>
       <div class="scripture-column new"><h4 data-t="newLabel"></h4><div id="new-timeline"></div></div>
     </div>
-    <article class="locust-card"><div class="locust-icon" aria-hidden="true">🦗 🍯</div><h4 data-t="locustTitle"></h4><p data-t="locustText"></p></article>
-    <article class="vision-card">
-      <h4 data-t="visionTitle"></h4>
-      <button type="button" class="scene-button" id="vision-toggle" aria-label="Change vision scene">
-        <div id="vision-scene" class="vision-scene" data-phase="sheet" aria-hidden="true">
-          <div class="vision-sheet"><span>🐄</span><span>🐍</span><span>🕊️</span><span>🐖</span></div>
-          <div class="vision-people"><div class="person-icon" style="--skin:#a7785a;--cloth:#7b8882"></div><div class="person-icon" style="--skin:#d7b18e;--cloth:#617d91"></div><div class="person-icon" style="--skin:#80573d;--cloth:#997652"></div></div>
-          <div class="vision-scene-label" id="vision-label"></div>
-        </div>
-      </button>
-      <p data-t="visionText"></p><p class="study-note" data-t="corneliusNote"></p>
-    </article>
     <div class="food-card"><article><h4 data-t="foodTitle"></h4><p data-t="foodText"></p></article><article><h4 data-t="insectTitle"></h4><p data-t="insectText"></p></article></div>
     <details id="sources"><summary data-t="sourcesTitle"></summary><ul class="source-list" id="source-list"></ul><p class="caption" data-t="externalNote"></p></details>
   </section>
@@ -271,9 +230,8 @@ details p{padding:4px 12px 12px;margin:0}
   }
   function setVision(next){
     vision=next;
-    $('vision-scene').dataset.phase=next;
-    $('vision-label').textContent=next==='sheet'?labels.visionScene:labels.visionPeople;
-    $('vision-toggle').setAttribute('aria-label',labels.visionToggle+' — '+$('vision-label').textContent);
+    $('vision-toggle').dataset.phase=next;
+    $('vision-toggle').setAttribute('aria-label',labels.visionToggle+' — '+(next==='sheet'?labels.visionScene:labels.visionPeople));
   }
   const colors={plasma:'#d9b35f',white:'#eee0c9',platelets:'#d4afca',red:'#a33c46'};
   function selectPart(id){
