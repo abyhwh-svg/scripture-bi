@@ -24,6 +24,17 @@ EPO = "https://medlineplus.gov/druginfo/meds/a692034.html"
 TRANSFUSION = "https://medlineplus.gov/ency/patientinstructions/000431.htm"
 LANGUAGE_LABELS = json.loads((ROOT / "health_nav.json").read_text(encoding="utf-8"))
 
+# Each released locale has a complete catalog. Missing locales explicitly fall
+# back to English; no external translation service receives study text.
+HEALTH_LOCALES = {
+    path.stem: json.loads(path.read_text(encoding="utf-8"))
+    for path in sorted((ROOT / "health_locales").glob("*.json"))
+}
+
+def health_translate(value, locale):
+    return HEALTH_LOCALES.get(locale, {}).get(value, value)
+
+
 OLD = (
     ("Genesis 9:4", "genesis/9/", "After the Flood, the command distinguishes flesh from its life, represented by blood."),
     ("Leviticus 17:11, 14", "leviticus/17/", "Life is associated with blood; blood had a sacred role in Israel's sacrificial worship."),
@@ -54,11 +65,12 @@ def navigation_label(locale):
 
 def _refs(items, locale):
     return "".join(
-        f'<li><a href="{BIBLE}{slug}" target="_blank" rel="noopener noreferrer">{escape(local_digits(label, locale))}</a>'
-        f'<p>{escape(detail)}</p></li>' for label, slug, detail in items
+        f'<li><a href="{BIBLE}{slug}" target="_blank" rel="noopener noreferrer">{escape(local_digits(health_translate(label, locale), locale))}</a>'
+        f'<p>{escape(health_translate(detail, locale))}</p></li>' for label, slug, detail in items
     )
 
 def study_html(locale="en", old_heading="Old Testament", new_heading="New Testament"):
+    t = lambda value: health_translate(value, locale)
     direction = "rtl" if locale in RTL else "ltr"
     return f"""
 <style>
@@ -83,28 +95,39 @@ def study_html(locale="en", old_heading="Old Testament", new_heading="New Testam
 .health-choice{{border-color:#86a7bf}}
 @media(max-width:740px){{.health-scriptures,.health-categories{{grid-template-columns:1fr}}.health-center{{padding:12px}}}}
 </style>
-<section class="health-scriptures" dir="{direction}" aria-label="Scriptures on blood">
-<article class="health-old"><h3>{escape(old_heading)}</h3><ul dir="ltr">{_refs(OLD, locale)}</ul></article>
-<article class="health-center" dir="ltr"><div class="health-blood-symbol" role="img" aria-label="Symbol of religious objection to whole donor blood"><div class="health-bag">+</div></div><strong>Whole donor blood</strong><small>Jehovah’s Witness religious position, not a medical instruction</small></article>
-<article class="health-new"><h3>{escape(new_heading)}</h3><ul dir="ltr">{_refs(NEW, locale)}</ul></article>
+<section class="health-scriptures" dir="{direction}" aria-label="{escape(t("Scriptures on blood"))}">
+<article class="health-old"><h3>{escape(t(old_heading))}</h3><ul dir="ltr">{_refs(OLD, locale)}</ul></article>
+<article class="health-center" dir="ltr"><div class="health-blood-symbol" role="img" aria-label="{escape(t("Symbol of religious objection to whole donor blood"))}"><div class="health-bag">+</div></div><strong>{escape(t("Whole donor blood"))}</strong><small>{escape(t("Jehovah’s Witness religious position, not a medical instruction"))}</small></article>
+<article class="health-new"><h3>{escape(t(new_heading))}</h3><ul dir="ltr">{_refs(NEW, locale)}</ul></article>
 </section>
-<div class="health-categories" dir="ltr" aria-label="Whole blood, components, fractions, and own blood">
-<article class="health-category health-declined"><strong>Whole donor blood</strong><span class="health-status">Declined on religious grounds</span><p>Blood from another person containing its cellular and liquid portions together. Jehovah’s Witnesses understand the biblical instruction to abstain from blood as applying to transfusing whole donor blood.</p></article>
-<article class="health-category health-choice"><strong>Primary blood components</strong><span class="health-status">Individual conscience decision</span><p>Red blood cells, white blood cells, platelets and plasma. According to the current official Witness medical guidance, an individual patient decides whether to accept these components.</p></article>
-<article class="health-category health-choice"><strong>Smaller blood fractions</strong><span class="health-status">Individual conscience decision</span><p>Examples include albumin, immunoglobulins (antibodies) and some clotting factor preparations. Fractions are not whole blood. Some patients accept particular fractions; others decline them. Ask about the exact product and its source.</p></article>
-<article class="health-category health-choice"><strong>One's own blood</strong><span class="health-status">Individual conscience decision</span><p>Procedures involving one's own blood, such as cell salvage, differ from receiving donor blood. Scripture does not explicitly discuss modern autologous procedures, component therapy or fractions; each patient makes an informed choice.</p></article>
+<div class="health-categories" dir="ltr" aria-label="{escape(t("Whole blood, components, fractions, and own blood"))}">
+<article class="health-category health-declined"><strong>{escape(t("Whole donor blood"))}</strong><span class="health-status">{escape(t("Declined on religious grounds"))}</span><p>{escape(t("Blood from another person containing its cellular and liquid portions together. Jehovah’s Witnesses understand the biblical instruction to abstain from blood as applying to transfusing whole donor blood."))}</p></article>
+<article class="health-category health-choice"><strong>{escape(t("Primary blood components"))}</strong><span class="health-status">{escape(t("Individual conscience decision"))}</span><p>{escape(t("Red blood cells, white blood cells, platelets and plasma. According to the current official Witness medical guidance, an individual patient decides whether to accept these components."))}</p></article>
+<article class="health-category health-choice"><strong>{escape(t("Smaller blood fractions"))}</strong><span class="health-status">{escape(t("Individual conscience decision"))}</span><p>{escape(t("Examples include albumin, immunoglobulins (antibodies) and some clotting factor preparations. Fractions are not whole blood. Some patients accept particular fractions; others decline them. Ask about the exact product and its source."))}</p></article>
+<article class="health-category health-choice"><strong>{escape(t("One's own blood"))}</strong><span class="health-status">{escape(t("Individual conscience decision"))}</span><p>{escape(t("Procedures involving one's own blood, such as cell salvage, differ from receiving donor blood. Scripture does not explicitly discuss modern autologous procedures, component therapy or fractions; each patient makes an informed choice."))}</p></article>
 </div>
 """
 
-def visual_studio_content():
-    """Load the English visual study independently of its drawing/animation code."""
-    return json.loads((ROOT / "health_visuals_component" / "content.json").read_text(encoding="utf-8"))
+def visual_studio_content(locale="en"):
+    """Localize user-visible content while preserving source URLs and component IDs."""
+    source = json.loads((ROOT / "health_visuals_component" / "content.json").read_text(encoding="utf-8"))
+    def translate_values(value, key=None):
+        if isinstance(value, dict):
+            return {k: translate_values(v, k) for k, v in value.items()}
+        if isinstance(value, list):
+            return [translate_values(item) for item in value]
+        if isinstance(value, str) and key not in {"id", "url"}:
+            return health_translate(value, locale)
+        return value
+    result = translate_values(source)
+    result["locale"] = locale if locale in HEALTH_LOCALES else "en"
+    return result
 
 
-def render_visual_studio():
+def render_visual_studio(locale="en"):
     import streamlit.components.v1 as components
     studio = components.declare_component("health_visual_studio", path=str(ROOT / "health_visuals_component"))
-    studio(content=visual_studio_content(), key="human_health_visual_studio", default=None)
+    studio(content=visual_studio_content(locale), key="human_health_visual_studio", default=None)
 
 
 def health_panel():
@@ -113,72 +136,75 @@ def health_panel():
     from network_language import translate as network_translate
     locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
     st.header(navigation_label(locale))
-    if locale != "en":
-        st.info("English medical and legal study text — translations require review before release. The linked Bible and JW resources offer language selection.")
-    st.caption("Educational study • Religious interpretation and clinical evidence are distinguished. Sources reviewed December 29, 2026.")
-    st.markdown(f"**Hospital Liaison Committee (HLC): [worldwide contact directory]({HLC})**")
-    st.markdown("### Hematology / Blood")
-    st.write("Hematology is the study of blood, blood-forming tissues and blood disorders. Routine diagnostic blood work is different from receiving a transfusion.")
-    render_visual_studio()
-    st.markdown("### Clinical and biblical reference notes")
+    t = lambda value: health_translate(value, locale)
+    if locale in HEALTH_LOCALES:
+        st.info(t("Draft translation — clinical and legal terminology awaits qualified review. External sources and original illustrations may be in another language."))
+    elif locale != "en":
+        st.info(t('English medical and legal study text — translations require review before release. The linked Bible and JW resources offer language selection.'))
+    st.caption(t('Educational study • Religious interpretation and clinical evidence are distinguished. Sources reviewed December 29, 2026.'))
+    st.markdown(t('**Hospital Liaison Committee (HLC): [worldwide contact directory]({HLC})**').format(HLC=HLC))
+    st.markdown(t('### Hematology / Blood'))
+    st.write(t('Hematology is the study of blood, blood-forming tissues and blood disorders. Routine diagnostic blood work is different from receiving a transfusion.'))
+    render_visual_studio(locale)
+    st.markdown(t('### Clinical and biblical reference notes'))
     sample, salvage = st.columns(2)
     with sample:
         with st.container(border=True):
-            st.markdown("**Routine blood work — diagnostic testing**")
-            st.markdown("A clinician collects a sample of your own blood for a laboratory to analyze. No donor blood is transfused. Many Jehovah’s Witnesses accept routine blood tests as part of personal health care; this is distinct from donating blood for another person’s transfusion.")
-            st.write("Examples: a complete blood count (CBC) measures blood cells, hemoglobin and platelets; other tests can help evaluate organ function, iron deficiency or a medical condition.")
-            st.markdown(f"[Blood testing (MedlinePlus)]({BLOOD_TESTS}) · [Complete blood count (CBC)]({CBC})")
+            st.markdown(t('**Routine blood work — diagnostic testing**'))
+            st.markdown(t('A clinician collects a sample of your own blood for a laboratory to analyze. No donor blood is transfused. Many Jehovah’s Witnesses accept routine blood tests as part of personal health care; this is distinct from donating blood for another person’s transfusion.'))
+            st.write(t('Examples: a complete blood count (CBC) measures blood cells, hemoglobin and platelets; other tests can help evaluate organ function, iron deficiency or a medical condition.'))
+            st.markdown(t('[Blood testing (MedlinePlus)]({BLOOD_TESTS}) · [Complete blood count (CBC)]({CBC})').format(BLOOD_TESTS=BLOOD_TESTS, CBC=CBC))
     with salvage:
         with st.container(border=True):
-            st.markdown("**Cell salvage — the patient's own blood**")
-            st.write("During suitable operations, medical equipment may collect the patient’s own lost blood, process it and return it to that same patient. This is not a transfusion of another person’s blood. It is an individual conscience decision; discuss the exact procedure and suitability with the clinical team.")
-            st.markdown(f"[Current Witness guidance on one's own blood]({JW_OWN}) · [Clinical blood-management guideline]({NICE})")
-    st.markdown("### The sacredness of life and blood")
+            st.markdown(t("**Cell salvage — the patient's own blood**"))
+            st.write(t('During suitable operations, medical equipment may collect the patient’s own lost blood, process it and return it to that same patient. This is not a transfusion of another person’s blood. It is an individual conscience decision; discuss the exact procedure and suitability with the clinical team.'))
+            st.markdown(t("[Current Witness guidance on one's own blood]({JW_OWN}) · [Clinical blood-management guideline]({NICE})").format(JW_OWN=JW_OWN, NICE=NICE))
+    st.markdown(t('### The sacredness of life and blood'))
     st.markdown(study_html(locale,
-        testament_translate("Old Testament", locale, network_translate),
-        testament_translate("New Testament", locale, network_translate)), unsafe_allow_html=True)
-    st.markdown(f"[Official Witness FAQ]({JW_FAITH}) · [Current medical guidance for clinicians]({JW_MEDICAL}) · [Use of one’s own blood]({JW_OWN})")
-    st.markdown("### Fractions in everyday human biology")
-    st.write("Albumin is made in the liver and helps maintain fluid in the bloodstream. Immunoglobulins are antibodies made by the immune system. Secretory IgA occurs naturally in human breast milk. These examples show that proteins found in blood can also have distinct roles in the body; they do not establish that any particular medical product is appropriate or acceptable.")
-    st.markdown(f"[Albumin (MedlinePlus)]({ALBUMIN}) · [Human milk antibodies (published medical review)]({MILK})")
-    st.markdown("### Why the route of administration matters in the Witness interpretation")
-    st.markdown("**Biblical instruction → religious interpretation → personal treatment decision**")
+        t("Old Testament") if locale in HEALTH_LOCALES else testament_translate("Old Testament", locale, network_translate),
+        t("New Testament") if locale in HEALTH_LOCALES else testament_translate("New Testament", locale, network_translate)), unsafe_allow_html=True)
+    st.markdown(t('[Official Witness FAQ]({JW_FAITH}) · [Current medical guidance for clinicians]({JW_MEDICAL}) · [Use of one’s own blood]({JW_OWN})').format(JW_FAITH=JW_FAITH, JW_MEDICAL=JW_MEDICAL, JW_OWN=JW_OWN))
+    st.markdown(t('### Fractions in everyday human biology'))
+    st.write(t('Albumin is made in the liver and helps maintain fluid in the bloodstream. Immunoglobulins are antibodies made by the immune system. Secretory IgA occurs naturally in human breast milk. These examples show that proteins found in blood can also have distinct roles in the body; they do not establish that any particular medical product is appropriate or acceptable.'))
+    st.markdown(t('[Albumin (MedlinePlus)]({ALBUMIN}) · [Human milk antibodies (published medical review)]({MILK})').format(ALBUMIN=ALBUMIN, MILK=MILK))
+    st.markdown(t('### Why the route of administration matters in the Witness interpretation'))
+    st.markdown(t('**Biblical instruction → religious interpretation → personal treatment decision**'))
     analogy, application = st.columns(2)
     with analogy:
         with st.container(border=True):
-            st.markdown("**Analogy: a commitment to abstain from alcohol**")
-            st.write("Drinking alcohol  |  Introducing alcohol by a different route")
-            st.markdown("↓ **Changing the route does not change the commitment.**")
+            st.markdown(t('**Analogy: a commitment to abstain from alcohol**'))
+            st.write(t('Drinking alcohol  |  Introducing alcohol by a different route'))
+            st.markdown(t('↓ **Changing the route does not change the commitment.**'))
     with application:
         with st.container(border=True):
-            st.markdown("**Witness application: whole donor blood**")
-            st.write("Biblical accounts of eating blood  |  Modern whole-blood transfusion")
-            st.markdown("↓ **The religious objection concerns receiving whole donor blood, not only the route.**")
-    st.write("Witnesses reason that a religious instruction to abstain from a substance is not necessarily limited to consuming it by mouth. The comparison with abstaining from alcohol is an analogy about the meaning of abstinence, not an assertion that blood and alcohol have the same medical effects, or a recommendation to administer alcohol intravenously. The cited scriptures concern eating or abstaining from blood; they do not explicitly describe modern transfusion or a person's own-blood procedures.")
-    st.markdown("### Present-day medical care and patient blood management")
-    st.warning("These are topics to discuss with qualified clinicians, not instructions to choose or refuse treatment. Transfusions can be medically necessary and lifesaving, particularly in severe hemorrhage or anemia. Alternatives may not work quickly enough or be suitable. Do not delay emergency care; contact your local emergency service if needed.")
+            st.markdown(t('**Witness application: whole donor blood**'))
+            st.write(t('Biblical accounts of eating blood  |  Modern whole-blood transfusion'))
+            st.markdown(t('↓ **The religious objection concerns receiving whole donor blood, not only the route.**'))
+    st.write(t("Witnesses reason that a religious instruction to abstain from a substance is not necessarily limited to consuming it by mouth. The comparison with abstaining from alcohol is an analogy about the meaning of abstinence, not an assertion that blood and alcohol have the same medical effects, or a recommendation to administer alcohol intravenously. The cited scriptures concern eating or abstaining from blood; they do not explicitly describe modern transfusion or a person's own-blood procedures."))
+    st.markdown(t('### Present-day medical care and patient blood management'))
+    st.warning(t('These are topics to discuss with qualified clinicians, not instructions to choose or refuse treatment. Transfusions can be medically necessary and lifesaving, particularly in severe hemorrhage or anemia. Alternatives may not work quickly enough or be suitable. Do not delay emergency care; contact your local emergency service if needed.'))
     for heading, detail, url in OPTIONS:
         with st.container(border=True):
-            st.markdown(f"**{heading}**")
-            st.write(detail)
-            st.markdown(f"[Clinical reference]({url})")
-    st.markdown(f"[MedlinePlus: blood transfusions]({TRANSFUSION}) · [WHO patient blood management]({WHO}) · [NICE clinical guideline]({NICE})")
-    st.markdown("### Hospital Liaison Committee (HLC)")
-    st.write("The worldwide HLC network offers free, around-the-clock information and coordination support to healthcare professionals caring for Jehovah’s Witness patients. Patients may ask their care team or local congregation for help contacting an HLC. Its role is to facilitate communication and help clinicians locate relevant medical literature, not to replace clinicians or guarantee a particular treatment.")
-    st.markdown(f"[Find your country's HLC contact]({HLC}) · [International Hospital Information Services office]({HLC_INTERNATIONAL})")
-    st.markdown("### Advance health care directives and a durable power of attorney")
-    st.write("Discuss and document your own choices about whole blood, each primary component, fractions and own-blood procedures. Ask about the precise medical products, benefits, risks and available alternatives. An advance directive may combine treatment instructions and appointment of a health care agent; a backup agent can be named where local law permits. Laws and form requirements vary by jurisdiction and situation, including care of minors.")
-    st.markdown(f"- [Pennsylvania: official example combining a living will and durable health care power of attorney]({PA_FORM})\n- [United States: National Institute on Aging advance care planning and locating state forms]({NIA})\n- [Witness medical library and HLC resources]({JW_MEDICAL})")
-    st.caption("Consult a qualified local healthcare professional or legal adviser for your particular situation. Share current copies with your clinician and chosen agent as appropriate. No personal health information is collected by this study.")
+            st.markdown(f"**{t(heading)}**")
+            st.write(t(detail))
+            st.markdown(t('[Clinical reference]({url})').format(url=url))
+    st.markdown(t('[MedlinePlus: blood transfusions]({TRANSFUSION}) · [WHO patient blood management]({WHO}) · [NICE clinical guideline]({NICE})').format(TRANSFUSION=TRANSFUSION, WHO=WHO, NICE=NICE))
+    st.markdown(t('### Hospital Liaison Committee (HLC)'))
+    st.write(t('The worldwide HLC network offers free, around-the-clock information and coordination support to healthcare professionals caring for Jehovah’s Witness patients. Patients may ask their care team or local congregation for help contacting an HLC. Its role is to facilitate communication and help clinicians locate relevant medical literature, not to replace clinicians or guarantee a particular treatment.'))
+    st.markdown(t("[Find your country's HLC contact]({HLC}) · [International Hospital Information Services office]({HLC_INTERNATIONAL})").format(HLC=HLC, HLC_INTERNATIONAL=HLC_INTERNATIONAL))
+    st.markdown(t('### Advance health care directives and a durable power of attorney'))
+    st.write(t('Discuss and document your own choices about whole blood, each primary component, fractions and own-blood procedures. Ask about the precise medical products, benefits, risks and available alternatives. An advance directive may combine treatment instructions and appointment of a health care agent; a backup agent can be named where local law permits. Laws and form requirements vary by jurisdiction and situation, including care of minors.'))
+    st.markdown(t('- [Pennsylvania: official example combining a living will and durable health care power of attorney]({PA_FORM})\n- [United States: National Institute on Aging advance care planning and locating state forms]({NIA})\n- [Witness medical library and HLC resources]({JW_MEDICAL})').format(PA_FORM=PA_FORM, NIA=NIA, JW_MEDICAL=JW_MEDICAL))
+    st.caption(t('Consult a qualified local healthcare professional or legal adviser for your particular situation. Share current copies with your clinician and chosen agent as appropriate. No personal health information is collected by this study.'))
     st.divider()
-    st.markdown("### Looking ahead — professions of purpose in the new world")
-    st.write("The following supplied study illustrations imagine skills being redirected from today's needs toward constructive service in a peaceful future: administration, resolving disagreements, scientific research and caring for creation. This is an expression of hope, not a prediction of specific future jobs or a proposal to dismantle current institutions. See Isaiah 65:21–23, Micah 4:3–4 and Revelation 21:3–4.")
-    st.markdown(f"[Isaiah 65]({BIBLE}isaiah/65/) · [Micah 4]({BIBLE}micah/4/) · [Revelation 21]({BIBLE}revelation/21/)")
+    st.markdown(t('### Looking ahead — professions of purpose in the new world'))
+    st.write(t("The following supplied study illustrations imagine skills being redirected from today's needs toward constructive service in a peaceful future: administration, resolving disagreements, scientific research and caring for creation. This is an expression of hope, not a prediction of specific future jobs or a proposal to dismantle current institutions. See Isaiah 65:21–23, Micah 4:3–4 and Revelation 21:3–4."))
+    st.markdown(t('[Isaiah 65]({BIBLE}isaiah/65/) · [Micah 4]({BIBLE}micah/4/) · [Revelation 21]({BIBLE}revelation/21/)').format(BIBLE=BIBLE))
     # Prefer the original artwork in the selected language, then the English items.
     ordered = sorted(FUTURE_ART, key=lambda a: (a[1] != locale, a[1] != "en"))
     for title, lang, filename in ordered:
         path = ROOT / "assets/study/future-professions" / filename
         if path.is_file():
-            with st.expander(title + " — " + {"en":"English","ja":"日本語","ko":"한국어"}[lang], expanded=(title == "Professions of Purpose in Paradise")):
+            with st.expander(t(title) + " — " + {"en":t("English"),"ja":t("Japanese"),"ko":t("Korean")}[lang], expanded=(title == "Professions of Purpose in Paradise")):
                 st.image(str(path), use_container_width=True)
-                st.caption("Original supplied illustration; imaginative application, not a medical or doctrinal source.")
+                st.caption(t('Original supplied illustration; imaginative application, not a medical or doctrinal source.'))
