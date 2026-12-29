@@ -7,6 +7,7 @@
 * {box-sizing:border-box}
 body{margin:0;background:transparent;font-family:system-ui,-apple-system,sans-serif;color:#efece4;}
 .toolbar{display:flex;align-items:center;gap:.6rem;margin:0 0 .4rem;min-height:44px;}
+.timeline-nav{display:flex;align-items:center;gap:.6rem;direction:ltr;}
 .toolbar strong{flex:1;font-size:1.04rem;overflow-wrap:anywhere;}
 .current{font-variant-numeric:tabular-nums;font-weight:700;color:#f0ca7b;}
 button{cursor:pointer;color:#f1e6d0;background:#20364a;border:1px solid #586b79;border-radius:8px;padding:8px 11px;font:inherit;}
@@ -25,15 +26,15 @@ button:hover,button:focus-visible{border-color:#efcb78;outline:2px solid #efcb78
 .milestone[aria-current="true"]{border-color:#e7c36f;background:#685427;color:white;}
 .reticle{position:sticky;float:left;left:50%;width:2px;height:130px;background:#ffdf8c;box-shadow:0 0 7px #ffd276;pointer-events:none;z-index:3;}
 input[type=range]{width:100%;accent-color:#e8c16c;margin:.5rem 0 .35rem;min-height:24px;}
-@media(max-width:480px){.milestone{font-size:.66rem;width:86px;}.toolbar{gap:.3rem}.toolbar button{padding:8px}}
+@media(max-width:480px){.milestone{font-size:.66rem;width:86px;}.toolbar,.timeline-nav{gap:.3rem}.toolbar button{padding:8px}}
 </style>
 <div class="toolbar">
-  <strong id="title"></strong><button id="prev" type="button">‹</button><output class="current" id="current" aria-live="polite"></output><button id="next" type="button">›</button>
+  <strong id="title" dir="auto"></strong><div class="timeline-nav" dir="ltr"><button id="prev" type="button">‹</button><output class="current" id="current" dir="auto" aria-live="polite"></output><button id="next" type="button">›</button></div>
 </div>
 <div class="scroller" id="scroller" role="region" tabindex="0">
   <div class="track" id="track"><div class="line"></div><div class="reticle" aria-hidden="true"></div></div>
 </div>
-<input id="year" type="range" step="1">
+<input id="year" type="range" step="1" dir="ltr">
 <script>
 const send=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type,...extra},"*");
 const scroller=document.getElementById("scroller"), track=document.getElementById("track");
@@ -71,7 +72,7 @@ function rebuild(){
     if(y.year%10!==0&&i!==0&&i!==years.length-1)return;
     const div=document.createElement("div");div.className="tick"+(y.year%50===0?" major":"");
     div.style.left=place(i)+"px";
-    if(y.year%50===0||i===0||i===years.length-1){const label=document.createElement("span");label.textContent=y.label;div.append(label)}
+    if(y.year%50===0||i===0||i===years.length-1){const label=document.createElement("span");label.dir="auto";label.textContent=y.label;div.append(label)}
     track.append(div);
   });
   let lastTop=-1000,lastBottom=-1000;
@@ -86,6 +87,7 @@ function rebuild(){
       b.title=m.title;lastBottom=p;
     }else{lastTop=p;}
     if(!b.textContent)b.textContent=m.label+" · "+m.title;
+    b.dir=document.documentElement.dir;
     b.dataset.year=String(m.year);b.style.left=p+"px";
     b.setAttribute("aria-label",m.label+" — "+m.title);
     b.addEventListener("click",()=>choose(i));track.append(b);
