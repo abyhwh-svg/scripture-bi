@@ -8,7 +8,7 @@ from pathlib import Path
 
 from health_study import (
     HEALTH_LOCALES, OLD, NEW, OPTIONS, FUTURE_ART, DPA_HISTORY, HLC_HISTORY, health_translate,
-    study_html, visual_studio_content, navigation_label,
+    study_html, visual_studio_content, hygiene_studio_content, navigation_label,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +40,7 @@ class HealthLocaleTests(unittest.TestCase):
         for directory in ("health_visuals_component", "health_hygiene_component"):
             required.update(visible_strings(json.loads((ROOT / directory / "content.json").read_text())))
         self.assertIn("es", HEALTH_LOCALES)
+        self.assertIn("pt", HEALTH_LOCALES)
         for locale, catalog in HEALTH_LOCALES.items():
             self.assertFalse(required - catalog.keys(), (locale, required - catalog.keys()))
             for key in required:
@@ -57,6 +58,31 @@ class HealthLocaleTests(unittest.TestCase):
         for _, path, _ in (*OLD, *NEW):
             self.assertIn(path, html)
         self.assertEqual(navigation_label("es"), "Salud humana")
+
+    def test_portuguese_page_and_component_text(self):
+        html = study_html("pt")
+        for value in ("Antigo Testamento", "Novo Testamento", "Gênesis 9:4",
+                      "Atos 15:20, 28–29", "Sangue total de doador",
+                      "Decisão individual de consciência", "não uma instrução médica"):
+            self.assertIn(value, html)
+        self.assertNotIn("Whole donor blood", html)
+        self.assertEqual(navigation_label("pt"), "Saúde humana")
+        self.assertEqual(html.count("Decisão individual de consciência"), 3)
+        en, pt = visual_studio_content(), visual_studio_content("pt")
+        self.assertEqual(pt["locale"], "pt")
+        self.assertEqual(pt["components"][0]["fractions"][0]["title"], "Albumina")
+        self.assertIn("Nunca injete bebidas alcoólicas", pt["labels"]["routeCaution"])
+        self.assertIn("Não adie o atendimento de emergência", pt["labels"]["careCaution"])
+        self.assertIn("Pedro, não a Paulo", pt["labels"]["visionText"])
+        for key in ("old", "new", "sources"):
+            self.assertEqual([x["url"] for x in en[key]], [x["url"] for x in pt[key]])
+        self.assertEqual([x["id"] for x in en["components"]], [x["id"] for x in pt["components"]])
+        ancient = hygiene_studio_content("pt")
+        self.assertEqual(ancient["locale"], "pt")
+        self.assertIn("Levítico", ancient["cards"][0]["ref"])
+        self.assertIn("não é um diagnóstico confiável", ancient["cards"][0]["boundary"])
+        self.assertEqual([x["image"] for x in ancient["cards"]],
+                         [x["image"] for x in hygiene_studio_content()["cards"]])
 
     def test_visuals_localized_and_sources_unchanged(self):
         en, es = visual_studio_content(), visual_studio_content("es")

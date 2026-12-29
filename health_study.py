@@ -190,9 +190,19 @@ def committee_growth_html(locale="en"):
     items = []
     for year, count, approx in (("1992", 811, False), ("1993", 854, False), ("Today", 2000, True)):
         label = t(year)
-        number = escape(local_digits(f"{count:,}".replace(",", ".") if locale == "es" else f"{count:,}", locale)) + ("+" if approx else "")
+        number = escape(local_digits(f"{count:,}".replace(",", ".") if locale in {"es", "pt"} else f"{count:,}", locale)) + ("+" if approx else "")
         items.append(f'<div style="display:grid;grid-template-columns:5.3rem 1fr 4.4rem;gap:9px;align-items:center;margin:9px 0"><strong>{label}</strong><div style="background:#64748b35;border-radius:7px;height:17px"><div style="width:{count/2000*100:.1f}%;height:17px;border-radius:7px;background:linear-gradient(90deg,#357a99,#d8ac58)"></div></div><strong>{number}</strong></div>')
     return f'<div dir="{"rtl" if locale in RTL else "ltr"}" role="group" aria-label="{t("Reported Hospital Liaison Committee counts")}"><strong>{t("Reported Hospital Liaison Committee counts")}</strong>{"".join(items)}<small>{t("Selected reporting years; the current figure is a lower bound, not an exact total.")}</small></div>'
+
+
+def dpa_artwork(locale="en"):
+    """Select a verified original-language study image and label its language."""
+    t = lambda value: health_translate(value, locale)
+    if locale == "es":
+        return HISTORY_ART / "dpa-history-es.webp", t("Original study illustration — Spanish")
+    if locale == "pt":
+        return HISTORY_ART / "dpa-history-pt.webp", t("Original study illustration — Portuguese")
+    return HISTORY_ART / "dpa-history-en.webp", t("Original study illustration — English")
 
 
 def render_medical_history(locale="en"):
@@ -207,10 +217,10 @@ def render_medical_history(locale="en"):
         st.write(t(detail))
         st.markdown(t("[Read the supporting source]({url})").format(url=url))
     st.caption(t("The original study artwork is preserved below. Some earlier dates and form details shown in it have not been independently verified; the dated entries above are the sourced reference. Do not use the artwork as a medical directive or legal form."))
-    dpa_image = HISTORY_ART / ("dpa-history-es.webp" if locale == "es" else "dpa-history-en.webp")
+    dpa_image, dpa_caption = dpa_artwork(locale)
     with st.expander(t("Open the original illustrated DPA timeline"), expanded=True):
         st.image(str(dpa_image), use_container_width=True)
-        st.caption(t("Original study illustration — Spanish") if locale == "es" else t("Original study illustration — English"))
+        st.caption(dpa_caption)
     st.subheader(t("Hospital Liaison Committee — worldwide development"), anchor="hlc-history")
     st.write(t("The HLC provides information and helps patients and clinicians communicate; it does not prescribe treatment, consent for a patient, or guarantee that an alternative to transfusion is medically appropriate."))
     st.markdown(committee_growth_html(locale), unsafe_allow_html=True)
