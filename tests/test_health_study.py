@@ -3,7 +3,7 @@ import ast
 import importlib.util
 import unittest
 from pathlib import Path
-from health_study import LANGUAGE_LABELS, OLD, NEW, OPTIONS, FUTURE_ART, study_html, navigation_label, HLC, HLC_INTERNATIONAL, PA_FORM, WHO, JW_MEDICAL
+from health_study import LANGUAGE_LABELS, OLD, NEW, OPTIONS, FUTURE_ART, study_html, navigation_label, HLC, HLC_INTERNATIONAL, PA_FORM, WHO, JW_MEDICAL, JW_OWN, BLOOD_TESTS, CBC
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,6 +33,17 @@ class HealthStudyTests(unittest.TestCase):
         self.assertIn("not a medical instruction", html)
         self.assertIn('dir="rtl"', study_html("ar"))
         self.assertIn("١٧:١١", study_html("ar"))
+    def test_hematology_diagnostic_and_autologous_resources(self):
+        source = (ROOT / "health_study.py").read_text()
+        self.assertIn("Hematology / Blood", source)
+        self.assertIn("Routine blood work — diagnostic testing", source)
+        self.assertIn("No donor blood is transfused", source)
+        self.assertIn("Cell salvage — the patient's own blood", source)
+        self.assertIn("individual conscience decision", source)
+        self.assertIn("use-of-own-blood", JW_OWN)
+        self.assertIn("medlineplus.gov/lab-tests/", BLOOD_TESTS)
+        self.assertIn("complete-blood-count-cbc", CBC)
+
     def test_resources_and_original_artwork(self):
         for _, _, url in OPTIONS:
             self.assertTrue(url.startswith("https://"))

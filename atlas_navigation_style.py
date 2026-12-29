@@ -1,11 +1,11 @@
-"""High-contrast, warm bronze navigation; isolated from the global Streamlit theme."""
+"""High-contrast, muted stone-beige navigation; isolated from the global Streamlit theme."""
 TEXT = "#ffffff"
-NORMAL = "#72512d"
-HOVER = "#5e4022"
-SELECTED = "#50351a"
-PRESSED = "#3e2914"
-BORDER = "#c5a472"
-FOCUS = "#f6dfa8"
+NORMAL = "#7c746a"
+HOVER = "#6e6a64"
+SELECTED = "#66625c"
+PRESSED = "#57534e"
+BORDER = "#e7d9c3"
+FOCUS = "#fff1d8"
 
 NAV_CSS = f"""
 <style>
@@ -13,12 +13,12 @@ NAV_CSS = f"""
 .st-key-atlas_top_nav button[data-testid="stBaseButton-secondary"] {{
     background: {NORMAL} !important;
     color: {TEXT} !important;
-    border: 1px solid {BORDER} !important;
+    border: 1.5px solid {BORDER} !important;
     border-radius: 10px;
     min-height: 3rem;
     height: auto;
     padding: .65rem .5rem;
-    box-shadow: 0 2px 6px #09152170;
+    box-shadow: inset 0 1px 0 #fff4df40, 0 2px 6px #09152170;
     transition: background-color .15s ease, box-shadow .15s ease;
 }}
 .st-key-atlas_top_nav button[data-testid="stBaseButton-primary"] p,

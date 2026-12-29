@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parent
 BIBLE = "https://www.jw.org/en/library/bible/study-bible/books/"
 JW_FAITH = "https://www.jw.org/en/jehovahs-witnesses/faq/jehovahs-witnesses-blood-transfusions/"
 JW_MEDICAL = "https://www.jw.org/en/medical-library"
+JW_OWN = "https://www.jw.org/en/library/series/more-topics/jehovahs-witnesses-view-use-of-own-blood/"
+BLOOD_TESTS = "https://medlineplus.gov/lab-tests/what-you-need-to-know-about-blood-testing/"
+CBC = "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
 HLC = "https://www.jw.org/en/medical-library/hospital-liaison-committee-hlc-contacts"
 HLC_INTERNATIONAL = HLC + "/international-general-questions/"
 WHO = "https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/blood-and-products-of-human-origin/patient-blood-management-and-clinical-use-of-blood"
@@ -103,11 +106,25 @@ def health_panel():
         st.info("English medical and legal study text — translations require review before release. The linked Bible and JW resources offer language selection.")
     st.caption("Educational study • Religious interpretation and clinical evidence are distinguished. Sources reviewed December 29, 2026.")
     st.markdown(f"**Hospital Liaison Committee (HLC): [worldwide contact directory]({HLC})**")
+    st.markdown("### Hematology / Blood")
+    st.write("Hematology is the study of blood, blood-forming tissues and blood disorders. Routine diagnostic blood work is different from receiving a transfusion.")
+    sample, salvage = st.columns(2)
+    with sample:
+        with st.container(border=True):
+            st.markdown("**Routine blood work — diagnostic testing**")
+            st.markdown("A clinician collects a sample of your own blood for a laboratory to analyze. No donor blood is transfused. Many Jehovah’s Witnesses accept routine blood tests as part of personal health care; this is distinct from donating blood for another person’s transfusion.")
+            st.write("Examples: a complete blood count (CBC) measures blood cells, hemoglobin and platelets; other tests can help evaluate organ function, iron deficiency or a medical condition.")
+            st.markdown(f"[Blood testing (MedlinePlus)]({BLOOD_TESTS}) · [Complete blood count (CBC)]({CBC})")
+    with salvage:
+        with st.container(border=True):
+            st.markdown("**Cell salvage — the patient's own blood**")
+            st.write("During suitable operations, medical equipment may collect the patient’s own lost blood, process it and return it to that same patient. This is not a transfusion of another person’s blood. It is an individual conscience decision; discuss the exact procedure and suitability with the clinical team.")
+            st.markdown(f"[Current Witness guidance on one's own blood]({JW_OWN}) · [Clinical blood-management guideline]({NICE})")
     st.markdown("### The sacredness of life and blood")
     st.markdown(study_html(locale,
         testament_translate("Old Testament", locale, network_translate),
         testament_translate("New Testament", locale, network_translate)), unsafe_allow_html=True)
-    st.markdown(f"[Official Witness FAQ]({JW_FAITH}) · [Current medical guidance for clinicians]({JW_MEDICAL})")
+    st.markdown(f"[Official Witness FAQ]({JW_FAITH}) · [Current medical guidance for clinicians]({JW_MEDICAL}) · [Use of one’s own blood]({JW_OWN})")
     st.markdown("### Fractions in everyday human biology")
     st.write("Albumin is made in the liver and helps maintain fluid in the bloodstream. Immunoglobulins are antibodies made by the immune system. Secretory IgA occurs naturally in human breast milk. These examples show that proteins found in blood can also have distinct roles in the body; they do not establish that any particular medical product is appropriate or acceptable.")
     st.markdown(f"[Albumin (MedlinePlus)]({ALBUMIN}) · [Human milk antibodies (published medical review)]({MILK})")
