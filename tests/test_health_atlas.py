@@ -51,6 +51,11 @@ class HealthAtlasTests(unittest.TestCase):
             self.assertIn(key+":'", HTML)
         self.assertIn("prefers-reduced-motion", HTML)
         self.assertIn("animation-play-state:paused", HTML)
+        self.assertIn('class="ecg-trace" aria-hidden="true"', HTML)
+        self.assertIn('.film-stage[data-scene="blood"] .ecg-trace', HTML)
+        self.assertIn('.film-stage[data-scene="alcohol"] .ecg-trace', HTML)
+        self.assertIn("salvage-loop", HTML)
+        self.assertIn("returnSignal", HTML)
 
     def test_source_and_locale_parity(self):
         en = visual_studio_content()["atlas"]
