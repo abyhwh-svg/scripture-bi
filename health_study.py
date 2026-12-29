@@ -209,6 +209,8 @@ def dpa_artwork(locale="en"):
         return HISTORY_ART / "dpa-history-it.webp", t("Original study illustration — Italian")
     if locale == "ru":
         return HISTORY_ART / "dpa-history-ru.webp", t("Original study illustration — Russian")
+    if locale == "ko":
+        return HISTORY_ART / "dpa-history-ko.webp", t("Original study illustration — Korean")
     return HISTORY_ART / "dpa-history-en.webp", t("Original study illustration — English")
 
 
