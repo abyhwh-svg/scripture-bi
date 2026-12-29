@@ -214,6 +214,14 @@ def dpa_artwork(locale="en"):
     return HISTORY_ART / "dpa-history-en.webp", t("Original study illustration — English")
 
 
+def hlc_artwork(locale="en"):
+    """Select a verified original-language global-awareness image and label its language."""
+    t = lambda value: health_translate(value, locale)
+    if locale == "zh":
+        return HISTORY_ART / "hlc-global-history-zh.webp", t("Original study illustration — Simplified Chinese")
+    return HISTORY_ART / "hlc-global-history-en.webp", t("Original study illustration — English")
+
+
 def render_medical_history(locale="en"):
     import streamlit as st
     t = lambda value: health_translate(value, locale)
@@ -240,9 +248,10 @@ def render_medical_history(locale="en"):
         st.write(t(detail))
         st.markdown(t("[Read the supporting source]({url})").format(url=url))
     st.caption(t("The original global-awareness chart includes the HLC network and medical-directive development. Its historical language counts describe publication activity, not verified numbers of languages in which legal forms were available. Refer to the sourced milestones and current local resources."))
+    hlc_image, hlc_caption = hlc_artwork(locale)
     with st.expander(t("Open the original global-awareness illustration"), expanded=True):
-        st.image(str(HISTORY_ART / "hlc-global-history-en.webp"), use_container_width=True)
-        st.caption(t("Original study illustration — English"))
+        st.image(str(hlc_image), use_container_width=True)
+        st.caption(hlc_caption)
     st.markdown(t("[Find your country's HLC contact]({HLC}) · [International Hospital Information Services office]({HLC_INTERNATIONAL})").format(HLC=HLC, HLC_INTERNATIONAL=HLC_INTERNATIONAL))
 
 
