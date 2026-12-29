@@ -1,10 +1,10 @@
-"""High-contrast, muted stone-beige navigation; isolated from the global Streamlit theme."""
-TEXT = "#ffffff"
-NORMAL = "#7c746a"
-HOVER = "#6e6a64"
-SELECTED = "#66625c"
-PRESSED = "#57534e"
-BORDER = "#e7d9c3"
+"""High-contrast, warm cream-and-beige navigation; isolated from the global Streamlit theme."""
+TEXT = "#3f3d39"
+NORMAL = "#f2e6d0"
+HOVER = "#e8d6b9"
+SELECTED = "#ddc49e"
+PRESSED = "#cdb18a"
+BORDER = "#8e795a"
 FOCUS = "#fff1d8"
 
 NAV_CSS = f"""
@@ -18,7 +18,7 @@ NAV_CSS = f"""
     min-height: 3rem;
     height: auto;
     padding: .65rem .5rem;
-    box-shadow: inset 0 1px 0 #fff4df40, 0 2px 6px #09152170;
+    box-shadow: inset 0 1px 0 #fffaf0b0, 0 2px 6px #09152140;
     transition: background-color .15s ease, box-shadow .15s ease;
 }}
 .st-key-atlas_top_nav button[data-testid="stBaseButton-primary"] p,
@@ -31,7 +31,7 @@ NAV_CSS = f"""
 }}
 .st-key-atlas_top_nav button[data-testid="stBaseButton-secondary"] {{
     background: {SELECTED} !important;
-    box-shadow: inset 0 0 0 1px {BORDER};
+    box-shadow: inset 0 0 0 1.5px #715c3e;
 }}
 .st-key-atlas_top_nav button[data-testid="stBaseButton-primary"]:hover,
 .st-key-atlas_top_nav button[data-testid="stBaseButton-secondary"]:hover {{
@@ -43,11 +43,12 @@ NAV_CSS = f"""
 .st-key-atlas_top_nav button[data-testid="stBaseButton-primary"]:active,
 .st-key-atlas_top_nav button[data-testid="stBaseButton-secondary"]:active {{
     background: {PRESSED} !important;
-    box-shadow: inset 0 2px 4px #00000060;
+    box-shadow: inset 0 2px 4px #664d352b;
 }}
 .st-key-atlas_top_nav button:focus-visible {{
     outline: 3px solid {FOCUS} !important;
     outline-offset: 3px;
+    box-shadow: 0 0 0 2px #66543a !important;
 }}
 @media (prefers-reduced-motion: reduce) {{
     .st-key-atlas_top_nav button {{transition: none;}}
