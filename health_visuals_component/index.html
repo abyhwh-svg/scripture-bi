@@ -311,6 +311,7 @@ details p{padding:4px 12px 12px;margin:0}
     if(signature===lastData){resizeFrame();return;}
     lastData=signature;data=payload;labels=payload.labels;
     document.title=labels.studioTitle;
+    document.documentElement.lang=payload.locale||"en";
     for(const el of document.querySelectorAll('[data-t]'))el.textContent=labels[el.dataset.t]||'';
     for(const el of document.querySelectorAll('[data-component]'))el.textContent=data.components.find(x=>x.id===el.dataset.component)?.title||'';
     for(const b of document.querySelectorAll('.tube [data-part]')){
