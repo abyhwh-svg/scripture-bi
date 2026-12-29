@@ -127,24 +127,36 @@ def timeline_panel(key="bible_message"):
             st.session_state[selected_key] = choice
             st.rerun()
     m = by_id[selected]
-    # Image of the exact selected topic, from the existing artwork collection.
-    # Preserve original charts, no external image hotlinks or downloads.
-    st.markdown("""<style>.st-key-bible_message_preview [data-testid=stImage] img {
-        max-height: 300px; object-fit:contain; width:100%; border-radius:10px;
+    # Full-width overview for the twelve-son nucleus; other previews stay compact.
+    height = "none" if m.get("supporting_asset") else "300px"
+    st.markdown(f"""<style>.st-key-{key}_preview [data-testid=stImage] img {{
+        max-height: {height}; object-fit:contain; width:100%; border-radius:10px;
         background:#101f2e;
-        }</style>""", unsafe_allow_html=True)
+        }}</style>""", unsafe_allow_html=True)
+
+    def show_art(asset, title=None, note=None):
+        path = ROOT / asset
+        if title:
+            st.markdown("**" + tr(title) + "**")
+        if path.is_file():
+            st.image(str(path), use_container_width=True)
+            if asset.startswith("assets/study/"):
+                st.caption(tr("Original English artwork"))
+            elif asset == "assets/archaeology/pasargadae.webp":
+                st.caption("A. Davey · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cyrus_the_Great_Tomb,_Pasargadae.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Resized")
+            else:
+                st.caption(tr("Illustrated study preview"))
+        if note:
+            st.caption(local_digits(tr(note), locale))
+
     with st.container(key=f"{key}_preview", border=True):
-        image, detail = st.columns([1.05, 2], gap="large")
-        with image:
-            path = ROOT / m["asset"]
-            if path.is_file():
-                st.image(str(path), use_container_width=True)
-                if m["asset"].startswith("assets/study/"):
-                    st.caption(tr("Original English artwork"))
-                elif m["asset"] == "assets/archaeology/pasargadae.webp":
-                    st.caption("A. Davey · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cyrus_the_Great_Tomb,_Pasargadae.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · Resized")
-                else:
-                    st.caption(tr("Illustrated study preview"))
+        if m.get("supporting_asset"):
+            show_art(m["asset"], m["asset_title"], m["asset_note"])
+            detail = st.container()
+        else:
+            image, detail = st.columns([1.05, 2], gap="large")
+            with image:
+                show_art(m["asset"])
         with detail:
             section_color = {"hebrew":"#e3b65a","greek":"#91c8fa","history":"#adbbc6"}[SECTIONS[m["section"]]]
             st.markdown(f'<div style="color:{section_color};font-weight:650">{escape(tr(m["section"]))} · {escape(local_digits(tr(m["period"]),locale))}</div>',unsafe_allow_html=True)
@@ -161,5 +173,12 @@ def timeline_panel(key="bible_message"):
                              use_container_width=True):
                     open_route(st.session_state, route)
                     st.rerun()
+        if m.get("supporting_asset"):
+            with st.expander(tr(m["supporting_title"]), expanded=False):
+                show_art(m["supporting_asset"])
+        if selected in ("rebellion", "kingdom"):
+            from testament_study import STYLE, IDENTITY_ROW, chart_html
+            st.markdown(STYLE + chart_html(locale, network_translate, rows=(IDENTITY_ROW,)),
+                        unsafe_allow_html=True)
     if not translation_complete(locale):
         st.caption(tr("Translation of new timeline text is incomplete in this language."))

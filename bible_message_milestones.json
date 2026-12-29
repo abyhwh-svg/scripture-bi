@@ -75,6 +75,11 @@
         "1–15"
       ],
       [
+        "Daniel",
+        12,
+        "1"
+      ],
+      [
         "Romans",
         5,
         "12"
@@ -82,7 +87,7 @@
       [
         "Revelation",
         12,
-        "9"
+        "7–9"
       ]
     ],
     "asset": "assets/prophecy/Woman.jpg",
@@ -142,6 +147,21 @@
       ],
       [
         "Genesis",
+        35,
+        "22–26"
+      ],
+      [
+        "Genesis",
+        49,
+        "1–28"
+      ],
+      [
+        "1 Chronicles",
+        5,
+        "1–2"
+      ],
+      [
+        "Genesis",
         49,
         "10"
       ],
@@ -151,14 +171,18 @@
         "16"
       ]
     ],
-    "asset": "assets/study/originals/50-judah-family-and-leadership.webp",
+    "asset": "assets/study/originals/36-jacob-s-final-words-to-his-sons.webp",
     "primary": [
       "Book study",
       "Genesis"
     ],
     "secondary": [
       "Messianic lineage and people"
-    ]
+    ],
+    "asset_title": "Jacob's final words to his sons",
+    "asset_note": "Artwork correction: Genesis 49:5–7 addresses Simeon and Levi together; verses 8–12 address Judah. Reuben lost his firstborn rights, not his place among the tribes (1 Chronicles 5:1–2; Numbers 1:20–21). Simeon received towns within Judah (Joshua 19:1–9); Levi received towns among the tribes (Joshua 21).",
+    "supporting_asset": "assets/study/originals/50-judah-family-and-leadership.webp",
+    "supporting_title": "Judah — family and leadership"
   },
   {
     "id": "law",
@@ -480,7 +504,7 @@
       [
         "Revelation",
         12,
-        "10"
+        "7–10"
       ]
     ],
     "asset": "assets/study/originals/80-human-kingdoms-and-pure-worship.webp",

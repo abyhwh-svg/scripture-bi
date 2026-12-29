@@ -71,6 +71,10 @@ def visual_sources(key, *, book=None, ids=None):
         path = ASSETS / entry["asset"]
         if path.is_file():
             st.image(str(path), use_container_width=True)
+            if entry.get("correction"):
+                from bible_message_timeline import translator
+                locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
+                st.caption(translator(locale, t)(entry["correction"]))
         else:
             st.warning(t("The original artwork is temporarily unavailable. The textual research and references remain accessible."))
 

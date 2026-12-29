@@ -27,6 +27,11 @@ PASSAGES = {
 
 
 def woman_offspring_panel(art_path):
+    import streamlit as st
+    from network_language import translate
+    from testament_study import STYLE, IDENTITY_ROW, chart_html
+    locale = st.query_params.get("lang", st.session_state.get("ns_network_language", "en"))
+    st.markdown(STYLE + chart_html(locale, translate, rows=(IDENTITY_ROW,)), unsafe_allow_html=True)
     passage_sequence(
         PASSAGES, art_path, key="woman_offspring_passage",
         art_caption="Artwork for the woman and offspring",
