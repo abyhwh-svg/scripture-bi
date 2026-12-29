@@ -36,6 +36,6 @@ def photo_archive():
     st.subheader("Archaeology photo archive")
     site = st.selectbox(
         "Choose an archaeological site", PHOTOS,
-        format_func=lambda site: PHOTOS[site][0],
+        format_func=lambda site: PHOTOS[site][0], key="archaeology_photo_site",
     )
     site_photo(site)
